@@ -55,8 +55,8 @@ public static class AtlasSchema {
         ;WITH SourceDates AS (
             SELECT UserId, TRY_CONVERT(uniqueidentifier,EntityId) AS GroupId,
                    TRY_CONVERT(date,COALESCE(
-                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE N'{}' END,'$.ReferenceDate'),
-                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE N'{}' END,'$.referenceDate')
+                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE (NCHAR(123) + NCHAR(125)) END,'$.ReferenceDate'),
+                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE (NCHAR(123) + NCHAR(125)) END,'$.referenceDate')
                    ),126) AS OriginalDate
             FROM dbo.AtlasFinAuditLog
             WHERE Action=N'CREATE' AND Entity=N'ExpenseInstallments' AND LEN(EntityId)=36
@@ -76,8 +76,8 @@ public static class AtlasSchema {
         ;WITH SourceDates AS (
             SELECT UserId, TRY_CONVERT(uniqueidentifier,EntityId) AS SeriesId,
                    TRY_CONVERT(date,COALESCE(
-                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE N'{}' END,'$.ReferenceDate'),
-                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE N'{}' END,'$.referenceDate')
+                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE (NCHAR(123) + NCHAR(125)) END,'$.ReferenceDate'),
+                     JSON_VALUE(CASE WHEN ISJSON(Details)=1 THEN Details ELSE (NCHAR(123) + NCHAR(125)) END,'$.referenceDate')
                    ),126) AS OriginalDate
             FROM dbo.AtlasFinAuditLog
             WHERE Action=N'CREATE' AND Entity=N'RecurringExpenseSeries' AND LEN(EntityId)=36
