@@ -1,0 +1,37 @@
+@model ExpenseInput
+@{ var edit=Model.Id.HasValue; ViewData["Title"]=edit?"Editar despesa":"Nova despesa"; }
+<div class="card form-card"><form asp-controller="Expenses" asp-action="@(edit?"Update":"Save")" asp-route-id="@Model.Id" method="post" asp-antiforgery="true" class="finance-form" id="expenseForm" data-edit="@(edit?"true":"false")" data-existing-recurring="@(Model.ExistingRecurring?"true":"false")" data-original-reference="@(Model.ReferenceDate?.ToString("yyyy-MM-dd")??"")">
+<div asp-validation-summary="All" class="validation"></div>
+<div class="field-grid">
+<div class="field full"><label asp-for="Description">Descrição <b>*</b></label><input asp-for="Description" required maxlength="250" placeholder="Ex.: Assinatura de software" /></div>
+<div class="field"><label asp-for="Category">Categoria <b>*</b></label><select asp-for="Category" id="categorySelect" required>
+@foreach(var cat in Model.Categories){<option value="@cat">@cat</option>}<option value="__new__">+ Criar nova categoria</option>
+</select></div>
+<div class="field hidden conditional" id="newCategoryField"><label asp-for="NewCategory">Nova categoria</label><input asp-for="NewCategory" maxlength="100" /></div>
+<div class="field"><label asp-for="ExpenseType">Tipo de despesa</label><select asp-for="ExpenseType"><option value="Fixa">Fixa</option><option value="Variável">Variável</option></select></div>
+<div class="field"><label asp-for="PaymentMethod">Forma de pagamento</label><select asp-for="PaymentMethod" id="expensePayment">
+@foreach(var p in new[]{"Pix","Dinheiro","Débito","Crédito","Transferência","Boleto"}){<option value="@p">@p</option>}
+</select></div>
+<div class="field"><div class="atlas-help-row"><label asp-for="ReferenceDate">Data de referência <b>*</b></label><details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: data de referência">?</summary><div class="atlas-help-panel">É a data da movimentação ou da compra. Para Pix e pagamentos à vista, o registro aparece neste mês. Compras no crédito entram no mês seguinte; boletos começam na data do primeiro boleto.</div></details></div><input asp-for="ReferenceDate" type="date" min="2000-01-01" max="2100-12-31" required /><small class="field-help">Escolha uma data passada, atual ou futura. Parcelas e repetições podem iniciar em outro mês, conforme a forma de pagamento.</small><span asp-validation-for="ReferenceDate" class="validation"></span></div>
+<div class="field"><label id="expenseAmountLabel" asp-for="Amount">Valor</label><div class="currency-input"><span>R$</span><input asp-for="Amount" type="text" inputmode="decimal" autocomplete="off" data-money-input maxlength="48" placeholder="Ex.: 1.250,50" required /></div>
+<small class="field-help" id="amountHelp">Valor desta movimentação. Aceita 1250,50 ou 1.250,50.</small><span asp-validation-for="Amount" class="validation"></span></div>
+@if(!edit){
+<div class="field" id="installmentsField"><label asp-for="Installments">Quantidade de parcelas</label><input asp-for="Installments" type="number" min="1" max="120" required /><small class="field-help">Use 1 para um lançamento único. Qualquer forma de pagamento aceita mais parcelas.</small><span asp-validation-for="Installments" class="validation"></span></div>
+<div class="field conditional hidden" id="billDateField"><label asp-for="FirstBillDate">Data do primeiro boleto</label><input asp-for="FirstBillDate" type="date" /></div>
+}
+<div class="field"><div class="atlas-help-row"><label asp-for="DueDate">Data de vencimento (opcional)</label><details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: vencimento">?</summary><div class="atlas-help-panel">É a data limite para pagar a conta. Pode ser diferente do mês de referência usado nos indicadores financeiros.</div></details></div><input asp-for="DueDate" type="date" /><small class="field-help">O vencimento pode ser diferente do mês de referência. Em parcelas, informe o primeiro vencimento; os seguintes serão mensais.</small></div>
+<div class="field full"><label asp-for="Notes">Observações</label><textarea asp-for="Notes" rows="3" maxlength="1000" placeholder="Opcional"></textarea></div>
+</div><div class="form-divider"></div>
+@if(!edit){
+<div class="atlas-toggle-with-help"><label class="toggle-row"><input asp-for="IsRecurring" id="isRecurring" type="checkbox" /><span><strong>Repetir esta despesa todo mês</strong><small>Cria lançamentos mensais até você parar a repetição.</small></span></label><details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: repetição mensal">?</summary><div class="atlas-help-panel">O ATLAS cria um novo lançamento a cada mês. Quando você parar a repetição, os registros anteriores serão preservados e as ocorrências futuras já criadas serão removidas.</div></details></div>
+<label class="toggle-row hidden" id="expenseHistoricalConfirmation"><input asp-for="ConfirmHistoricalRecurrence" id="expenseHistoricalConsent" type="checkbox" /><span><strong>Confirmo os lançamentos mensais em meses anteriores</strong><small>Esta repetição começa antes do mês atual. Ao consultar os períodos, o ATLAS poderá gerar as ocorrências mensais desde o início selecionado.</small></span></label>
+}
+<label class="toggle-row" id="paidRow"><input asp-for="Paid" id="isPaid" type="checkbox" /><span><strong id="expensePaidLabel">Já está paga</strong><small id="expensePaidHelp">Esta despesa será considerada paga nos indicadores. Se ainda não pagou, deixe desmarcado.</small></span></label>
+@if(edit&&Model.ExistingRecurring){<div class="field full"><label for="recurringScopeExpense">Aplicar alterações</label><select id="recurringScopeExpense" name="scope" required><option value="single">Somente neste mês</option><option value="future">Neste mês e nos seguintes</option></select><small class="field-help">Os meses anteriores e o status de pagamento de outros meses permanecem inalterados.</small></div>}
+<div class="finance-date-preview" id="expenseReferencePreview" aria-live="polite">
+  <strong>Prévia dos lançamentos</strong>
+  <p id="expenseReferenceSummary">Selecione a data de referência para visualizar o mês do registro.</p>
+  <details class="finance-schedule-details hidden" id="expenseScheduleDetails"><summary>Ver calendário completo</summary><ol id="expenseScheduleList"></ol></details>
+</div>
+<div class="form-actions"><a class="btn ghost" asp-action="Index">Cancelar</a><button class="btn dark">@(edit?"Salvar alterações":"Registrar despesa")</button></div>
+</form></div>

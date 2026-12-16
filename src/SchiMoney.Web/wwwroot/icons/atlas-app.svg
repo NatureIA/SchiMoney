@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ATLAS">
+<defs><linearGradient id="lavender" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BBA7FF"/><stop offset="100%" stop-color="#9668FA"/></linearGradient></defs>
+<rect width="512" height="512" fill="#21193C"/>
+<g transform="translate(58,91) scale(.762)"><g transform="translate(-509,-172)">
+<path d="M1027,592 L769,172 L509,594 L619,594 L749,376 L769,345 L775,353 L918,594 L1027,594Z" fill="url(#lavender)"/>
+<path d="M860,571 L769,421 L678,572Z" fill="#7242C8"/>
+</g></g></svg>

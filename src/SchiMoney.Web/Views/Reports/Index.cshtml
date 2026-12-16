@@ -1,0 +1,24 @@
+@model ReportVm
+@{ ViewData["Title"]="Relatórios"; }
+<div class="section-heading"><div><div class="eyebrow">HISTÓRICO ANUAL</div><h2>Uma visão completa do ano.</h2><p class="muted">Todas as despesas registradas no ano, com valores pagos e pendentes separados.</p></div>
+<div class="period-picker"><a asp-action="Index" asp-route-year="@(Model.Year-1)">‹</a><strong>@Model.Year</strong><a asp-action="Index" asp-route-year="@(Model.Year+1)">›</a></div></div>
+<div class="metrics-grid">
+<div class="metric-card metric-primary"><div class="metric-label">Resultado anual</div><strong class="metric-number">@Model.Profit.ToString("C")</strong><small>Receitas menos todas as despesas do ano</small></div>
+<div class="metric-card"><div class="metric-label">Receitas do ano (faturamento)</div><strong class="metric-number">@Model.Revenue.ToString("C")</strong></div>
+<div class="metric-card"><div class="metric-label">Despesas totais</div><strong class="metric-number">@Model.Expenses.ToString("C")</strong><small>Pagas e pendentes</small></div>
+<div class="metric-card"><div class="metric-label">Margem após despesas</div><strong class="metric-number">@Model.Margin.ToString("N1")%</strong><small>@Model.SourceCount origens com faturamento</small></div>
+</div>
+<div class="report-payment-summary">
+  <div class="report-payment-stat"><span>Receitas recebidas</span><strong>@Model.ReceivedRevenue.ToString("C")</strong><small>Entradas confirmadas no ano de referência</small></div>
+  <div class="report-payment-stat"><span>Receitas a receber</span><strong>@Model.PendingRevenue.ToString("C")</strong><small>Valores registrados ainda não recebidos</small></div>
+</div>
+<div class="report-payment-summary">
+  <div class="report-payment-stat"><span>Despesas pagas</span><strong>@Model.PaidExpenses.ToString("C")</strong><small>Compromissos já quitados no ano</small></div>
+  <div class="report-payment-stat"><span>Despesas pendentes</span><strong>@Model.PendingExpenses.ToString("C")</strong><small>Compromissos ainda não quitados no ano</small></div>
+</div>
+<section class="card"><div class="card-title"><div><div class="eyebrow">JANEIRO A DEZEMBRO</div><h3>Projeção financeira mensal</h3></div></div><partial name="_PerformanceChart" model="Model.Months" /></section>
+<div class="content-grid thirds">
+<section class="card"><div class="card-title"><div><div class="eyebrow">RECEITAS / FATURAMENTO</div><h3>Por item de receita</h3></div></div><partial name="_Ranking" model="Model.Sources" /></section>
+<section class="card"><div class="card-title"><div><div class="eyebrow">CUSTOS</div><h3>Despesas por categoria</h3></div></div><partial name="_Ranking" model="Model.Categories" /></section>
+<section class="card"><div class="card-title"><div><div class="eyebrow">RECEBIMENTOS</div><h3>Formas de pagamento</h3></div></div><partial name="_Ranking" model="Model.Methods" /></section>
+</div>

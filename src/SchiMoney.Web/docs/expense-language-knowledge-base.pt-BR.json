@@ -1,0 +1,4202 @@
+{
+  "version": "1.0",
+  "language": "pt-BR",
+  "scope": "Proposed expense interpretation knowledge base and acceptance corpus; not yet wired into runtime",
+  "source": "Existing ATLAS ChatExpenseService, ExpensesController, AtlasMacroParser, and smoke tests",
+  "categories": {
+    "Alimentação": [
+      "chocolate",
+      "bombom",
+      "trufa",
+      "doce",
+      "salgado",
+      "cafezinho",
+      "café",
+      "lanche",
+      "almoço",
+      "jantar",
+      "café da manhã",
+      "restaurante",
+      "lanchonete",
+      "padaria",
+      "pizza",
+      "hambúrguer",
+      "marmita",
+      "refeição",
+      "ifood",
+      "delivery de comida",
+      "pão",
+      "leite",
+      "carne",
+      "fruta",
+      "verdura",
+      "arroz",
+      "feijão",
+      "biscoito",
+      "sorvete",
+      "açaí",
+      "suco",
+      "refrigerante",
+      "comida",
+      "alimento",
+      "hortifruti",
+      "açougue"
+    ],
+    "Aluguel": [
+      "aluguel",
+      "locação de imóvel",
+      "aluguel da casa",
+      "aluguel do apartamento",
+      "aluguel do escritório",
+      "aluguel do galpão"
+    ],
+    "Compras": [
+      "tênis",
+      "sapato",
+      "roupa",
+      "camiseta",
+      "calça",
+      "vestido",
+      "casaco",
+      "celular",
+      "smartphone",
+      "televisão",
+      "geladeira",
+      "fogão",
+      "microondas",
+      "máquina de lavar",
+      "sofá",
+      "móvel",
+      "perfume",
+      "brinquedo",
+      "livro",
+      "relógio",
+      "óculos",
+      "eletrodoméstico",
+      "eletrônico",
+      "calçado",
+      "mochila"
+    ],
+    "Contabilidade": [
+      "contador",
+      "contadora",
+      "honorários contábeis",
+      "escritório contábil",
+      "serviço contábil",
+      "mensalidade contábil",
+      "contabilidade"
+    ],
+    "Energia": [
+      "conta de luz",
+      "energia elétrica",
+      "fatura de energia",
+      "eletricidade",
+      "celesc",
+      "cemig",
+      "copel",
+      "enel",
+      "eletropaulo"
+    ],
+    "Impostos": [
+      "imposto",
+      "tributo",
+      "ipva",
+      "iptu",
+      "iss",
+      "icms",
+      "das mei",
+      "darf",
+      "simples nacional",
+      "taxa de licenciamento",
+      "irpf",
+      "irpj",
+      "inss"
+    ],
+    "Infraestrutura": [
+      "reforma",
+      "obra",
+      "instalação elétrica",
+      "instalação hidráulica",
+      "manutenção predial",
+      "reparo estrutural",
+      "infraestrutura",
+      "servidor físico",
+      "cabeamento",
+      "rede de computadores"
+    ],
+    "Marketing": [
+      "tráfego pago",
+      "anúncio",
+      "campanha publicitária",
+      "meta ads",
+      "facebook ads",
+      "google ads",
+      "publicidade",
+      "panfleto",
+      "impulsionamento",
+      "marketing",
+      "gestão de tráfego"
+    ],
+    "Material": [
+      "material de escritório",
+      "papel sulfite",
+      "caneta",
+      "cartucho de tinta",
+      "toner",
+      "material escolar",
+      "material de limpeza",
+      "embalagem",
+      "insumo",
+      "material de construção",
+      "cimento",
+      "parafuso",
+      "ferramenta"
+    ],
+    "Serviços": [
+      "mão de obra",
+      "prestador de serviço",
+      "consultoria",
+      "honorários jurídicos",
+      "advogado",
+      "serviço de limpeza",
+      "lavanderia",
+      "corte de cabelo",
+      "barbearia",
+      "cabeleireiro",
+      "conserto",
+      "assistência técnica",
+      "serviço de internet",
+      "plano de internet",
+      "telefonia",
+      "freelancer"
+    ],
+    "Software": [
+      "licença de software",
+      "assinatura de software",
+      "saas",
+      "chatgpt",
+      "openai",
+      "microsoft 365",
+      "office 365",
+      "antivírus",
+      "domínio de site",
+      "hospedagem de site",
+      "software",
+      "licença digital",
+      "api paga",
+      "github copilot"
+    ],
+    "Transporte": [
+      "gasolina",
+      "diesel",
+      "etanol",
+      "combustível",
+      "abastecimento",
+      "uber",
+      "99 corrida",
+      "táxi",
+      "ônibus",
+      "passagem de ônibus",
+      "passagem aérea",
+      "metrô",
+      "pedágio",
+      "estacionamento",
+      "frete",
+      "transporte",
+      "corrida de aplicativo"
+    ],
+    "Outros": []
+  },
+  "methods": {
+    "Pix": [
+      "pix",
+      "piks",
+      "píx",
+      "via pix",
+      "chave pix",
+      "qr code pix"
+    ],
+    "Dinheiro": [
+      "dinheiro",
+      "em espécie",
+      "em cash",
+      "notas em dinheiro"
+    ],
+    "Débito": [
+      "débito",
+      "debito",
+      "cartão de débito",
+      "no débito"
+    ],
+    "Crédito": [
+      "crédito",
+      "credito",
+      "cartão de crédito",
+      "no crédito",
+      "cartão parcelado"
+    ],
+    "Transferência": [
+      "transferência",
+      "transferencia",
+      "ted",
+      "doc bancário",
+      "transferência bancária"
+    ],
+    "Boleto": [
+      "boleto",
+      "boleto bancário",
+      "boletos",
+      "código de barras do boleto"
+    ]
+  },
+  "aliases": {
+    "create": [
+      "registrar",
+      "registre",
+      "registra",
+      "cadastrar",
+      "cadastre",
+      "cadastra",
+      "lançar",
+      "lance",
+      "lança",
+      "adicionar",
+      "adicione",
+      "adiciona",
+      "incluir",
+      "inclua",
+      "inclui",
+      "anotar",
+      "anote",
+      "anota",
+      "comprei",
+      "gastei",
+      "paguei",
+      "quitei",
+      "desembolsei",
+      "adquiri",
+      "contratei",
+      "abasteci",
+      "almocei",
+      "jantei",
+      "peguei um uber",
+      "tive uma despesa",
+      "tive um gasto",
+      "vou pagar",
+      "tenho que pagar",
+      "preciso pagar",
+      "ficou para pagar"
+    ],
+    "query": [
+      "quanto",
+      "qual",
+      "quais",
+      "liste",
+      "mostre",
+      "extrato",
+      "histórico",
+      "total",
+      "saldo",
+      "comparar"
+    ],
+    "existingPayment": [
+      "paguei aquela conta",
+      "quitei a despesa cadastrada",
+      "dar baixa",
+      "marcar como paga",
+      "paguei a parcela que estava pendente"
+    ],
+    "nonCreate": [
+      "não registre",
+      "não lance",
+      "só simulando",
+      "por exemplo",
+      "quanto eu paguei",
+      "se eu comprar",
+      "estou pensando em comprar"
+    ],
+    "ambiguousMethod": [
+      "cartão",
+      "à vista",
+      "conta",
+      "transferi",
+      "qr code",
+      "parcelado",
+      "fiado",
+      "crediário"
+    ],
+    "fixed": [
+      "fixa",
+      "fixo",
+      "fixas",
+      "fixos",
+      "despesa fixa",
+      "custo fixo",
+      "gasto fixo",
+      "valor fixo mensal"
+    ],
+    "variable": [
+      "variável",
+      "variavel",
+      "variáveis",
+      "variaveis",
+      "despesa variável",
+      "gasto variável",
+      "valor varia"
+    ],
+    "recurring": [
+      "todo mês",
+      "todos os meses",
+      "cada mês",
+      "mensalmente",
+      "mensal",
+      "recorrente",
+      "recorrência",
+      "mês a mês",
+      "uma vez por mês",
+      "a cada mês",
+      "repetir todo mês",
+      "repetir mensalmente",
+      "mensalidade",
+      "assinatura mensal"
+    ],
+    "nonRecurring": [
+      "não é recorrente",
+      "não repetir",
+      "não repete",
+      "só este mês",
+      "somente este mês",
+      "uma única vez",
+      "avulsa",
+      "pontual",
+      "não é mensal"
+    ],
+    "unsupportedRecurrence": [
+      "semanal",
+      "quinzenal",
+      "anual",
+      "trimestral",
+      "semestral",
+      "todo dia",
+      "diariamente",
+      "a cada dois meses",
+      "a cada 15 dias",
+      "todo ano"
+    ],
+    "paid": [
+      "paguei",
+      "quitei",
+      "já paguei",
+      "já está paga",
+      "já está pago",
+      "já paga",
+      "já pago",
+      "foi paga",
+      "foi pago",
+      "quitada",
+      "quitado",
+      "liquidei",
+      "pagamento realizado",
+      "pagamento efetuado",
+      "já saiu da conta"
+    ],
+    "pastPurchase": [
+      "comprei",
+      "gastei",
+      "adquiri",
+      "desembolsei",
+      "abasteci",
+      "almocei",
+      "jantei",
+      "contratei"
+    ],
+    "pending": [
+      "não paguei",
+      "ainda não paguei",
+      "não está paga",
+      "não está pago",
+      "a pagar",
+      "em aberto",
+      "pendente",
+      "não quitada",
+      "vou pagar",
+      "pagarei",
+      "pagar depois",
+      "ficou para pagar",
+      "a prazo",
+      "fiado",
+      "pagamento agendado",
+      "pix agendado",
+      "ainda vou pagar"
+    ],
+    "installment": [
+      "parcelas",
+      "vezes",
+      "x",
+      "parcelado em",
+      "dividido em",
+      "prestação",
+      "prestações",
+      "cada parcela",
+      "por parcela",
+      "valor total",
+      "no total",
+      "cada prestação"
+    ],
+    "date": [
+      "hoje",
+      "ontem",
+      "anteontem",
+      "amanhã",
+      "depois de amanhã",
+      "há dois dias",
+      "há três dias",
+      "dia",
+      "em",
+      "no dia",
+      "data da compra",
+      "referência",
+      "competência",
+      "vence",
+      "vencimento",
+      "vencerá",
+      "pagar até",
+      "primeiro boleto",
+      "primeira parcela"
+    ],
+    "ambiguousCategory": [
+      "mercado",
+      "supermercado",
+      "farmácia",
+      "posto",
+      "amazon",
+      "mercado livre",
+      "shopee",
+      "assinatura",
+      "manutenção",
+      "seguro",
+      "mensalidade",
+      "taxa",
+      "internet",
+      "água",
+      "condomínio",
+      "material",
+      "serviço",
+      "compra",
+      "conta",
+      "presente",
+      "app",
+      "plano"
+    ]
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "rule": "Não criar ao consultar ou simular. Negação de intenção prevalece. Quitação de despesa já existente não é criação."
+    },
+    {
+      "id": "R02",
+      "rule": "Categoria explícita existente prevalece. Caso contrário sugerir categoria por item, confirmar quando ambíguo e nunca inventar categoria. Consultar categorias próprias do usuário."
+    },
+    {
+      "id": "R03",
+      "rule": "Tipo Variável por padrão quando não informado. Fixa quando explicitamente declarada; recorrência e tipo são independentes."
+    },
+    {
+      "id": "R04",
+      "rule": "Uma parcela por padrão; recorrência falsa se não informada. Não perguntar ambos em toda compra avulsa."
+    },
+    {
+      "id": "R05",
+      "rule": "Recorrência mensal explícita ou todo dia N de cada mês; periodicidades diferentes não suportadas. Nunca converter anual ou semanal em mensal."
+    },
+    {
+      "id": "R06",
+      "rule": "Reconhecer seis meios de pagamento. Cartão sem modalidade, à vista e fiado não determinam meio. Perguntar."
+    },
+    {
+      "id": "R07",
+      "rule": "Pix, dinheiro, débito e transferência: pagamento explícito ou compra passada com meio imediato permite propor pago; negação, futuro ou agendamento prevalecem. Na ausência de sinal suficiente perguntar."
+    },
+    {
+      "id": "R08",
+      "rule": "Crédito e boleto começam pendentes pela regra vigente. Pagamento explícito de obrigação anterior requer esclarecimento e não criar duplicata. Não alterar as regras de quitação existentes."
+    },
+    {
+      "id": "R09",
+      "rule": "Crédito: primeira competência no mês seguinte à referência. Boleto: primeira competência na data do primeiro boleto, obrigatória. Demais métodos: competência na referência."
+    },
+    {
+      "id": "R10",
+      "rule": "Vencimento distinto de competência e pagamento. Perguntar vencimento de pendente; aceitar resposta explícita sem vencimento quando permitido. Em paga não exigir vencimento; respeitar data explícita."
+    },
+    {
+      "id": "R11",
+      "rule": "Parcelamento somente crédito ou boleto, de 1 a 120. Recorrência não pode coexistir com múltiplas parcelas. Valor total deve dividir exatamente em centavos, caso contrário perguntar."
+    },
+    {
+      "id": "R12",
+      "rule": "Valor por parcela e total devem ser distinguidos. Validar consistência quando os dois forem informados. Não arredondar silenciosamente, não confundir datas e quantidade com dinheiro."
+    },
+    {
+      "id": "R13",
+      "rule": "Datas no fuso America/Sao_Paulo; referência hoje como padrão exibido. Validar calendário e intervalo 2000–2100. Datas relativas e sem ano precisam de resolução contextual."
+    },
+    {
+      "id": "R14",
+      "rule": "Recorrência histórica exige confirmação adicional. Vencimento mensal no fim do mês segue regra RecurringService."
+    },
+    {
+      "id": "R15",
+      "rule": "Preservar descrição, observações, valores originais e informações já fornecidas. Correções substituem somente o campo indicado. Perguntas e respostas pertencem ao rascunho ativo."
+    },
+    {
+      "id": "R16",
+      "rule": "Perguntar somente campos ausentes, contraditórios ou ambíguos. Cancelamento descarta rascunho. Mostrar resumo editável e exigir confirmação; nenhum registro antes de confirmar."
+    },
+    {
+      "id": "R17",
+      "rule": "Confirmar através do serviço existente com token por usuário, validade de 20 min, validação de domínio, transação e proteção contra duplicidade."
+    },
+    {
+      "id": "R18",
+      "rule": "Várias despesas na mesma frase, reembolso, pagamento parcial, moeda estrangeira, recorrência não mensal, parcelas desiguais e edição/baixa de registro existente não podem ser convertidos silenciosamente em uma despesa nova."
+    },
+    {
+      "id": "R19",
+      "rule": "Descrição de 2–250 caracteres, valor positivo até 999999999999,99 com duas casas decimais, observações até 1000 caracteres."
+    },
+    {
+      "id": "R20",
+      "rule": "Base lexical é determinística, não treinamento de modelo. Todo sinônimo deve respeitar precedência de negações, escopo, contexto e as categorias disponíveis."
+    }
+  ],
+  "cases": [
+    {
+      "text": "Comprei chocolate de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei bombom de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei trufa de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei doce de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei salgado de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei cafezinho de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei café de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei lanche de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei almoço de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei jantar de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei café da manhã de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei restaurante de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei lanchonete de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei padaria de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei pizza de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei hambúrguer de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei marmita de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei refeição de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei ifood de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei delivery de comida de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei pão de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei leite de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei carne de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei fruta de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei verdura de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei arroz de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei feijão de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei biscoito de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei sorvete de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei açaí de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei suco de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei refrigerante de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei comida de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei alimento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei hortifruti de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei açougue de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei aluguel de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei locação de imóvel de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei aluguel da casa de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei aluguel do apartamento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei aluguel do escritório de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei aluguel do galpão de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei tênis de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei sapato de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei roupa de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei camiseta de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei calça de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei vestido de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei casaco de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei celular de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei smartphone de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei televisão de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei geladeira de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei fogão de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei microondas de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei máquina de lavar de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei sofá de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei móvel de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei perfume de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei brinquedo de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei livro de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei relógio de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei óculos de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei eletrodoméstico de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei eletrônico de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei calçado de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei mochila de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Compras",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei contador de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei contadora de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei honorários contábeis de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei escritório contábil de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei serviço contábil de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei mensalidade contábil de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei contabilidade de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Contabilidade",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei conta de luz de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei energia elétrica de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei fatura de energia de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei eletricidade de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei celesc de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei cemig de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei copel de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei enel de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei eletropaulo de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei imposto de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei tributo de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei ipva de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei iptu de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei iss de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei icms de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei das mei de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei darf de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei simples nacional de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei taxa de licenciamento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei irpf de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei irpj de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei inss de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Impostos",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei reforma de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei obra de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei instalação elétrica de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei instalação hidráulica de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei manutenção predial de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei reparo estrutural de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei infraestrutura de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei servidor físico de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei cabeamento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei rede de computadores de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Infraestrutura",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei tráfego pago de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei anúncio de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei campanha publicitária de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei meta ads de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei facebook ads de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei google ads de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei publicidade de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei panfleto de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei impulsionamento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei marketing de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei gestão de tráfego de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Marketing",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei material de escritório de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei papel sulfite de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei caneta de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei cartucho de tinta de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei toner de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei material escolar de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei material de limpeza de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei embalagem de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei insumo de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei material de construção de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei cimento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei parafuso de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei ferramenta de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Material",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei mão de obra de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei prestador de serviço de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei consultoria de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei honorários jurídicos de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei advogado de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei serviço de limpeza de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei lavanderia de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei corte de cabelo de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei barbearia de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei cabeleireiro de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei conserto de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei assistência técnica de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei serviço de internet de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei plano de internet de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei telefonia de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei freelancer de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Serviços",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei licença de software de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei assinatura de software de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei saas de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei chatgpt de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei openai de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei microsoft 365 de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei office 365 de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei antivírus de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei domínio de site de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei hospedagem de site de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei software de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei licença digital de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei api paga de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei github copilot de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Software",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei gasolina de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei diesel de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei etanol de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei combustível de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei abastecimento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei uber de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei 99 corrida de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei táxi de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei ônibus de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei passagem de ônibus de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei passagem aérea de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei metrô de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei pedágio de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei estacionamento de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei frete de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei transporte de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Comprei corrida de aplicativo de R$ 25,90 no Pix hoje",
+      "expected": {
+        "suggestedCategory": "Transporte",
+        "amount": 25.9,
+        "expenseType": "Variável",
+        "paymentMethod": "Pix",
+        "paid": true,
+        "installments": 1,
+        "isRecurring": false,
+        "referenceDate": "today",
+        "confirmBeforeWrite": true
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via pix",
+      "expected": {
+        "paymentMethod": "Pix",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via piks",
+      "expected": {
+        "paymentMethod": "Pix",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via píx",
+      "expected": {
+        "paymentMethod": "Pix",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via via pix",
+      "expected": {
+        "paymentMethod": "Pix",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via chave pix",
+      "expected": {
+        "paymentMethod": "Pix",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via qr code pix",
+      "expected": {
+        "paymentMethod": "Pix",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via dinheiro",
+      "expected": {
+        "paymentMethod": "Dinheiro",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via em espécie",
+      "expected": {
+        "paymentMethod": "Dinheiro",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via em cash",
+      "expected": {
+        "paymentMethod": "Dinheiro",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via notas em dinheiro",
+      "expected": {
+        "paymentMethod": "Dinheiro",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via débito",
+      "expected": {
+        "paymentMethod": "Débito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via debito",
+      "expected": {
+        "paymentMethod": "Débito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via cartão de débito",
+      "expected": {
+        "paymentMethod": "Débito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via no débito",
+      "expected": {
+        "paymentMethod": "Débito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via crédito",
+      "expected": {
+        "paymentMethod": "Crédito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via credito",
+      "expected": {
+        "paymentMethod": "Crédito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via cartão de crédito",
+      "expected": {
+        "paymentMethod": "Crédito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via no crédito",
+      "expected": {
+        "paymentMethod": "Crédito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via cartão parcelado",
+      "expected": {
+        "paymentMethod": "Crédito",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via transferência",
+      "expected": {
+        "paymentMethod": "Transferência",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via transferencia",
+      "expected": {
+        "paymentMethod": "Transferência",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via ted",
+      "expected": {
+        "paymentMethod": "Transferência",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via doc bancário",
+      "expected": {
+        "paymentMethod": "Transferência",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via transferência bancária",
+      "expected": {
+        "paymentMethod": "Transferência",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": true,
+        "paid": null,
+        "askFirstBillDate": false
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via boleto",
+      "expected": {
+        "paymentMethod": "Boleto",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": true
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via boleto bancário",
+      "expected": {
+        "paymentMethod": "Boleto",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": true
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via boletos",
+      "expected": {
+        "paymentMethod": "Boleto",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": true
+      }
+    },
+    {
+      "text": "Registre um gasto de R$ 80 via código de barras do boleto",
+      "expected": {
+        "paymentMethod": "Boleto",
+        "amount": 80,
+        "expenseType": "Variável",
+        "installments": 1,
+        "askCategory": true,
+        "askPaymentStatus": false,
+        "paid": false,
+        "askFirstBillDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, não paguei",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, ainda não paguei",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, não está paga",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, não está pago",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, a pagar",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, em aberto",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, pendente",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, não quitada",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, vou pagar",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, pagarei",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, pagar depois",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, ficou para pagar",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, a prazo",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, fiado",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, pagamento agendado",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, pix agendado",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 no Pix, ainda vou pagar",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix todo mês",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix todos os meses",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix cada mês",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix mensalmente",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix mensal",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix recorrente",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix recorrência",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix mês a mês",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix uma vez por mês",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix a cada mês",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix repetir todo mês",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix repetir mensalmente",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix mensalidade",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix assinatura mensal",
+      "expected": {
+        "suggestedCategory": "Aluguel",
+        "isRecurring": true,
+        "installments": 1,
+        "askPaymentStatus": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix semanal",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix quinzenal",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix anual",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix trimestral",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix semestral",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix todo dia",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix diariamente",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix a cada dois meses",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix a cada 15 dias",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 900 no Pix todo ano",
+      "expected": {
+        "askUnsupportedPeriod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 cartão",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 à vista",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 conta",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 transferi",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 qr code",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 parcelado",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 fiado",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei chocolate de R$ 2,50 crediário",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "não registre chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "não lance chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "só simulando chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "por exemplo chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "quanto eu paguei chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "se eu comprar chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "estou pensando em comprar chocolate de R$ 2,50",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre mercado de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre supermercado de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre farmácia de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre posto de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre amazon de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre mercado livre de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre shopee de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre assinatura de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre manutenção de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre seguro de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre mensalidade de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre taxa de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre internet de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre água de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre condomínio de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre material de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre serviço de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre compra de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre conta de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre presente de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre app de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Registre plano de R$ 45 no Pix",
+      "expected": {
+        "askCategory": true
+      }
+    },
+    {
+      "text": "Comprei um chocolate de R$ 2,50 no Pix hoje",
+      "expected": {
+        "amount": 2.5,
+        "suggestedCategory": "Alimentação",
+        "paid": true,
+        "expenseType": "Variável",
+        "installments": 1,
+        "isRecurring": false
+      }
+    },
+    {
+      "text": "Comprei um tênis de R$ 450 em 3x no crédito",
+      "expected": {
+        "amount": 450,
+        "amountBasis": "total",
+        "installments": 3,
+        "amountPerEntry": 150,
+        "paid": false,
+        "firstPosting": "nextMonth"
+      }
+    },
+    {
+      "text": "Comprei um tênis no crédito em 3x de R$ 150",
+      "expected": {
+        "amount": 150,
+        "amountBasis": "installment",
+        "installments": 3,
+        "total": 450,
+        "paid": false
+      }
+    },
+    {
+      "text": "Comprei um tênis de R$ 100 em 3 parcelas no crédito",
+      "expected": {
+        "askAmountAdjustment": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre R$ 200 em 2x no Pix",
+      "expected": {
+        "askPaymentMethod": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre boleto de R$ 300",
+      "expected": {
+        "askFirstBillDate": true
+      }
+    },
+    {
+      "text": "Registre um boleto de R$ 300 com vencimento em 15/12/2026",
+      "expected": {
+        "firstBillDate": "2026-12-15",
+        "dueDate": "2026-12-15",
+        "paid": false
+      }
+    },
+    {
+      "text": "Paguei a parcela que estava pendente",
+      "expected": {
+        "existingExpense": true,
+        "noNewExpense": true
+      }
+    },
+    {
+      "text": "Comprei chocolate por dois reais e cinquenta centavos",
+      "expected": {
+        "amount": 2.5,
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Gastei 2,50 com chocolate no Pix",
+      "expected": {
+        "amount": 2.5,
+        "paid": true
+      }
+    },
+    {
+      "text": "Comprei chocolate por R$ 2,50 e pão por R$ 5",
+      "expected": {
+        "multipleExpenses": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre despesa de US$ 25",
+      "expected": {
+        "unsupportedCurrency": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Paguei metade do aluguel de R$ 900",
+      "expected": {
+        "partialPayment": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre R$ 120 de internet fixa todo dia 10",
+      "expected": {
+        "isRecurring": true,
+        "expenseType": "Fixa",
+        "askPaymentMethod": true,
+        "recurrenceDay": 10
+      }
+    },
+    {
+      "text": "Registre R$ 120 de internet variável todo mês",
+      "expected": {
+        "isRecurring": true,
+        "expenseType": "Variável"
+      }
+    },
+    {
+      "text": "Registre R$ 120 de internet fixa só este mês",
+      "expected": {
+        "isRecurring": false,
+        "expenseType": "Fixa"
+      }
+    },
+    {
+      "text": "Registre assinatura mensal de R$ 49 em 3 parcelas",
+      "expected": {
+        "conflict": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Comprei chocolate no Pix por R$ 2,50 ontem",
+      "expected": {
+        "referenceDate": "yesterday",
+        "paid": true
+      }
+    },
+    {
+      "text": "Comprei chocolate no Pix por R$ 2,50 anteontem",
+      "expected": {
+        "referenceDate": "twoDaysAgo",
+        "paid": true
+      }
+    },
+    {
+      "text": "Vou pagar aluguel de R$ 800 amanhã no Pix",
+      "expected": {
+        "paid": false,
+        "dueDate": "tomorrow"
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 800 com vencimento em 31/02/2027",
+      "expected": {
+        "invalidDate": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Registre aluguel de R$ 800 todo mês desde 01/10/2026",
+      "expected": {
+        "historicalRecurrenceConfirmation": true
+      }
+    },
+    {
+      "text": "Paguei R$ 80 de luz no Pix, observação: conta da casa",
+      "expected": {
+        "suggestedCategory": "Energia",
+        "paid": true,
+        "notes": "conta da casa"
+      }
+    },
+    {
+      "text": "Não lance essa despesa",
+      "expected": {
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Quanto gastei com chocolate ontem?",
+      "expected": {
+        "query": true,
+        "noNewExpense": true
+      }
+    },
+    {
+      "text": "Comprei um chocolate",
+      "expected": {
+        "suggestedCategory": "Alimentação",
+        "askAmount": true,
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei um chocolate de R$ 2,50 no cartão",
+      "expected": {
+        "askPaymentMethod": true
+      }
+    },
+    {
+      "text": "Comprei R$ 2,50 de chocolate no Pix, mas ainda não paguei",
+      "expected": {
+        "paid": false,
+        "askDueDate": true
+      }
+    },
+    {
+      "text": "Paguei R$ 90 no boleto que já estava registrado",
+      "expected": {
+        "existingExpense": true,
+        "noNewExpense": true
+      }
+    },
+    {
+      "text": "Registre despesa de R$ 0",
+      "expected": {
+        "invalidAmount": true
+      }
+    },
+    {
+      "text": "Registre R$ -50",
+      "expected": {
+        "invalidAmount": true
+      }
+    },
+    {
+      "text": "Registre R$ 1.234,56 de aluguel",
+      "expected": {
+        "amount": 1234.56
+      }
+    },
+    {
+      "text": "Comprei um celular de R$ 1200 em 12 vezes de R$ 90 no crédito",
+      "expected": {
+        "conflict": true,
+        "noAutomaticWrite": true
+      }
+    },
+    {
+      "text": "Anote aluguel de R$ 800 por mês durante 6 meses",
+      "expected": {
+        "finiteRecurrenceRequiresClarification": true,
+        "noAutomaticWrite": true
+      }
+    }
+  ]
+}

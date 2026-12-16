@@ -66,7 +66,7 @@ jobs:
               if ($response.StatusCode -eq 200) {
                 $body = $response.Content | ConvertFrom-Json
                 if ($body.status -eq "healthy" -and $body.database -eq "connected" -and $body.schema -eq "ready") {
-                  Write-Host "SchiMoney publicado com HTTPS válido e banco validado."
+                  Write-Host "ATLAS Work publicado com HTTPS válido e banco validado."
                   break
                 }
               }
@@ -76,7 +76,7 @@ jobs:
             }
 
             if ($attempt -eq $maxAttempts) {
-              throw "SchiMoney foi publicado, mas HTTPS ainda não está válido."
+              throw "ATLAS Work foi publicado, mas HTTPS ainda não está válido."
             }
 
             Start-Sleep -Seconds 10
@@ -116,8 +116,8 @@ jobs:
           if ($manifestResponse.Headers["Content-Type"] -notlike "application/manifest+json*") {
             throw "Manifest com MIME incorreto: $($manifestResponse.Headers["Content-Type"])"
           }
-          if ($manifestBody.name -ne "SchiMoney") { throw "Manifest sem nome válido." }
-          if ($manifestBody.short_name -ne "SchiMoney") { throw "Manifest sem short_name válido." }
+          if ($manifestBody.name -ne "ATLAS Work — Gestão Financeira") { throw "Manifest sem nome válido." }
+          if ($manifestBody.short_name -ne "ATLAS Work") { throw "Manifest sem short_name válido." }
           if ($manifestBody.id -ne "/schimoney-app-v2") { throw "Manifest com id inválido." }
           if ($manifestBody.start_url -ne "/") { throw "Manifest com start_url inválido." }
           if ($manifestBody.scope -ne "/") { throw "Manifest com scope inválido." }
@@ -135,10 +135,10 @@ jobs:
             [string]$loginPage.Content
           }
           if ($loginPage.StatusCode -ne 200) { throw "Raiz do PWA não respondeu HTTP 200." }
-          if ($loginText -notmatch 'rel="manifest" href="/manifest.webmanifest\?v=20261007-2"') {
+          if ($loginText -notmatch 'rel="manifest" href="/manifest.webmanifest"') {
             throw "Raiz do PWA não referencia manifest.webmanifest."
           }
 
-          Write-Host "PWA validado no padrão ROUTINE: HTTPS, manifest, MIME, start_url, scope, ícones e service worker."
+          Write-Host "PWA ATLAS Work validado: HTTPS, manifest, MIME, start_url, scope, ícones e service worker."
 
 

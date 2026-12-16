@@ -1,0 +1,1046 @@
+/* ATLAS theme system — light theme remains untouched.
+   Neutral dark surfaces with restrained financial and identity accents. */
+.atlas-theme-toggle{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 15px;border:1px solid #ffffff45;border-radius:11px;background:#ffffff15;color:#fff;text-align:left;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}
+.atlas-theme-toggle:hover{background:#ffffff28;border-color:#ffffff80}
+.atlas-theme-toggle:focus-visible{outline:2px solid #d4ff24;outline-offset:3px}
+.atlas-theme-toggle .theme-toggle-icon{font-size:17px;line-height:1;width:21px;text-align:center}
+.atlas-theme-toggle .theme-toggle-text{flex:1}
+.atlas-theme-toggle .theme-toggle-state{font-size:10px;opacity:.8}
+html[data-atlas-theme="dark"]{color-scheme:dark;--bg:#08090b;--surface:#141518;--surface2:#202226;--text:#f2f3f5;--muted:#b3b6bd;--line:#34363c;--dark:#08090b;--green:#77b89a;--violet:#b6a5e3;--lavender:#302b3a;--red:#d1848c;--amber:#c7ab7b;--atlas-elevated:#2d3035;--atlas-inset:#101114;--atlas-action:#f2f3f5;--atlas-action-hover:#dfe1e5;--atlas-action-ink:#141518;--atlas-focus:#b6a5e3;--atlas-muted-strong:#c9cbd0;--atlas-green-surface:#1c3027;--atlas-red-surface:#34252a;--atlas-amber-surface:#352d23;--atlas-chart-result:#b6a5e3;--atlas-chart-received:#9aafc6}
+html[data-atlas-theme="dark"] body.app-body{background:var(--bg);color:var(--text)}
+html[data-atlas-theme="dark"] .sidebar{background:linear-gradient(170deg,var(--bg) 0%,var(--bg) 74%);border-right:1px solid var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .sidebar .brand,.atlas-theme-toggle{color:#fff}
+html[data-atlas-theme="dark"] .sidebar .brand-mark{background:var(--surface2);color:var(--text);box-shadow:0 0 26px #00000055}
+html[data-atlas-theme="dark"] .sidebar .brand small,
+html[data-atlas-theme="dark"] .sidebar .nav-caption,
+html[data-atlas-theme="dark"] .sidebar .sidebar-foot small{color:var(--muted)}
+html[data-atlas-theme="dark"] .sidebar .main-nav a{color:var(--muted)}
+html[data-atlas-theme="dark"] .sidebar .main-nav .nav-icon{color:var(--muted)}
+html[data-atlas-theme="dark"] .sidebar .main-nav a:hover{background:rgba(255,255,255,0.212);color:var(--text)}
+html[data-atlas-theme="dark"] .sidebar .main-nav a.selected{background:var(--lavender);color:var(--text);box-shadow:0 5px 18px #00000044}
+html[data-atlas-theme="dark"] .sidebar .main-nav a.selected .nav-icon{color:var(--text)}
+html[data-atlas-theme="dark"] .sidebar .sidebar-foot{border-color:var(--line)}
+html[data-atlas-theme="dark"] .sidebar .sidebar-status{color:var(--text)}
+html[data-atlas-theme="dark"] .sidebar .status-dot{background:var(--green);box-shadow:0 0 12px #00000066}
+html[data-atlas-theme="dark"] .atlas-theme-toggle{background:var(--surface);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-theme-toggle:hover{background:var(--lavender)}
+html[data-atlas-theme="dark"] .atlas-theme-toggle .theme-toggle-icon{color:var(--text)}
+html[data-atlas-theme="dark"] .topbar{background:rgba(8,9,11,.94);border-bottom:1px solid var(--line)}
+html[data-atlas-theme="dark"] .topbar h1,
+html[data-atlas-theme="dark"] .topbar .account-name{color:var(--text)}
+html[data-atlas-theme="dark"] .eyebrow{color:var(--muted)}
+html[data-atlas-theme="dark"] .eyebrow-divider{color:var(--atlas-muted-strong)}
+html[data-atlas-theme="dark"] .avatar{background:var(--surface2);color:var(--text)}
+html[data-atlas-theme="dark"] .signout{color:var(--muted)}
+html[data-atlas-theme="dark"] .signout:hover{color:var(--text)}
+html[data-atlas-theme="dark"] .mobile-menu{background:var(--atlas-elevated);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .section-heading h2,
+html[data-atlas-theme="dark"] .card-title h3,
+html[data-atlas-theme="dark"] .rank-head,
+html[data-atlas-theme="dark"] .summary-secondary strong,
+html[data-atlas-theme="dark"] .catalog-title strong,
+html[data-atlas-theme="dark"] .goal-entry strong{color:var(--text)}
+html[data-atlas-theme="dark"] .card,
+html[data-atlas-theme="dark"] .metric-card,
+html[data-atlas-theme="dark"] .summary-secondary,
+html[data-atlas-theme="dark"] .period-picker,
+html[data-atlas-theme="dark"] .report-payment-stat,
+html[data-atlas-theme="dark"] .installment-summary,
+html[data-atlas-theme="dark"] .installment-preview,
+html[data-atlas-theme="dark"] .inline-form{background:var(--surface2);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .metric-primary{background:linear-gradient(135deg,var(--surface2),var(--surface2));border-color:var(--line)}
+html[data-atlas-theme="dark"] .metric-primary .metric-label,
+html[data-atlas-theme="dark"] .metric-primary small{color:var(--text)}
+html[data-atlas-theme="dark"] .metric-primary .metric-number{color:var(--text)}
+html[data-atlas-theme="dark"] .metric-arrow{background:var(--surface2);color:var(--text)}
+html[data-atlas-theme="dark"] .metric-number{color:var(--text)}
+html[data-atlas-theme="dark"] .metric-card .metric-label,
+html[data-atlas-theme="dark"] .metric-card small,
+html[data-atlas-theme="dark"] .summary-secondary small,
+html[data-atlas-theme="dark"] .muted,
+html[data-atlas-theme="dark"] .card-meta,
+html[data-atlas-theme="dark"] .field-help,
+html[data-atlas-theme="dark"] .small-note,
+html[data-atlas-theme="dark"] .empty-inline,
+html[data-atlas-theme="dark"] .empty{color:var(--muted)}
+html[data-atlas-theme="dark"] .insight-card{background:linear-gradient(100deg,var(--surface2),var(--surface2));border-color:var(--line)}
+html[data-atlas-theme="dark"] .insight-icon,
+html[data-atlas-theme="dark"] .recent-symbol{background:var(--surface2);color:var(--text)}
+html[data-atlas-theme="dark"] .insight-side{color:var(--muted)}
+html[data-atlas-theme="dark"] .text-link,
+html[data-atlas-theme="dark"] .trend-up,
+html[data-atlas-theme="dark"] .recent-row b,
+html[data-atlas-theme="dark"] .link-action.success-text{color:var(--green)}
+html[data-atlas-theme="dark"] .summary-secondary>div+div,
+html[data-atlas-theme="dark"] .summary-secondary>div:nth-child(n+3),
+html[data-atlas-theme="dark"] .summary-secondary>div:nth-child(n+4),
+html[data-atlas-theme="dark"] .recent-row,
+html[data-atlas-theme="dark"] .catalog-entry,
+html[data-atlas-theme="dark"] .goal-entry{border-color:var(--line)}
+html[data-atlas-theme="dark"] .chart-bars{border-color:var(--line)}
+html[data-atlas-theme="dark"] .bar.revenue,
+html[data-atlas-theme="dark"] .legend-revenue,
+html[data-atlas-theme="dark"] .rank-fill{background:var(--green)}
+html[data-atlas-theme="dark"] .bar.expense,
+html[data-atlas-theme="dark"] .legend-expense{background:var(--red)}
+html[data-atlas-theme="dark"] .rank-track{background:var(--surface2)}
+html[data-atlas-theme="dark"] .recent-row:hover strong{color:var(--text)}
+html[data-atlas-theme="dark"] .btn.dark,
+html[data-atlas-theme="dark"] .atlas-install-button{background:var(--atlas-action);color:var(--atlas-action-ink);box-shadow:0 5px 17px #00000025}
+html[data-atlas-theme="dark"] .btn.dark:hover,
+html[data-atlas-theme="dark"] .atlas-install-button:hover{background:var(--atlas-action-hover)}
+html[data-atlas-theme="dark"] .btn.secondary{background:var(--surface2);color:var(--text)}
+html[data-atlas-theme="dark"] .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .period-picker a{color:var(--muted)}
+html[data-atlas-theme="dark"] .period-picker a:hover{background:var(--lavender);color:var(--text)}
+html[data-atlas-theme="dark"] .field label,
+html[data-atlas-theme="dark"] .stack-form label,
+html[data-atlas-theme="dark"] .toggle-row strong{color:var(--text)}
+html[data-atlas-theme="dark"] input:not([type=checkbox]),
+html[data-atlas-theme="dark"] select,
+html[data-atlas-theme="dark"] textarea{background:var(--atlas-inset);border:1px solid var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] input:not([type=checkbox]):focus,
+html[data-atlas-theme="dark"] select:focus,
+html[data-atlas-theme="dark"] textarea:focus{border-color:#777184;box-shadow:0 0 0 3px #00000043}
+html[data-atlas-theme="dark"] input::placeholder,
+html[data-atlas-theme="dark"] textarea::placeholder{color:var(--muted)}
+html[data-atlas-theme="dark"] input[type=checkbox]{accent-color:var(--atlas-focus)}
+html[data-atlas-theme="dark"] .table-scroll th{background:var(--surface);color:var(--muted);border-color:var(--line)}
+html[data-atlas-theme="dark"] .table-scroll td{color:var(--muted);border-color:var(--line)}
+html[data-atlas-theme="dark"] .table-scroll .strong-cell,
+html[data-atlas-theme="dark"] .table-scroll .amount-negative{color:var(--text)!important}
+html[data-atlas-theme="dark"] .table-scroll tbody tr:hover{background:var(--lavender)}
+html[data-atlas-theme="dark"] .subcell,
+html[data-atlas-theme="dark"] .recent-row small{color:var(--muted)}
+html[data-atlas-theme="dark"] .amount-positive{color:var(--green)!important}
+html[data-atlas-theme="dark"] .pill.lavender{background:var(--lavender);color:var(--violet)}
+html[data-atlas-theme="dark"] .pill.neutral{background:var(--surface);color:var(--muted)}
+html[data-atlas-theme="dark"] .pill.paid{background:var(--atlas-green-surface);color:var(--green)}
+html[data-atlas-theme="dark"] .pill.pending{background:var(--atlas-amber-surface);color:var(--amber)}
+html[data-atlas-theme="dark"] .link-action{color:var(--muted)}
+html[data-atlas-theme="dark"] .form-divider{background:var(--surface)}
+html[data-atlas-theme="dark"] .notice-inline{background:var(--surface);color:var(--muted);border-color:var(--line)}
+html[data-atlas-theme="dark"] .report-flag{background:var(--surface2);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .report-flag:has(input:not(:checked)){opacity:.65}
+html[data-atlas-theme="dark"] .report-performance-note,
+html[data-atlas-theme="dark"] .report-performance-month-label,
+html[data-atlas-theme="dark"] .report-performance-empty{color:var(--muted)}
+html[data-atlas-theme="dark"] .report-area-tooltip{background:var(--atlas-elevated);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .report-area-tooltip-row b{color:var(--text)}
+html[data-atlas-theme="dark"] .report-payment-stat span,
+html[data-atlas-theme="dark"] .report-payment-stat small,
+html[data-atlas-theme="dark"] .installment-summary small,
+html[data-atlas-theme="dark"] .installment-preview small{color:var(--muted)}
+html[data-atlas-theme="dark"] .report-payment-stat strong,
+html[data-atlas-theme="dark"] .installment-summary strong,
+html[data-atlas-theme="dark"] .installment-preview strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-install-help{background:var(--atlas-elevated);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-install-help button{background:var(--atlas-action);color:var(--atlas-action-ink)}
+html[data-atlas-theme="dark"] .toast.success{background:var(--atlas-green-surface);color:var(--green);border-color:#3a5949}
+html[data-atlas-theme="dark"] .toast.error{background:var(--atlas-red-surface);color:var(--red);border-color:#594049}
+@media (prefers-reduced-motion:reduce){.atlas-theme-toggle{transition:none}}
+
+/* Financial report and installment details */
+html[data-atlas-theme="dark"] .installment-summary>div{background:var(--surface2);border-color:var(--line)}
+html[data-atlas-theme="dark"] .report-performance-flags legend{color:var(--muted)}
+html[data-atlas-theme="dark"] .report-flag-revenue .report-flag-mark{background:var(--green)}
+html[data-atlas-theme="dark"] .report-flag-expense .report-flag-mark{background:var(--red)}
+html[data-atlas-theme="dark"] .report-flag-result .report-flag-mark{background:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .report-flag input{accent-color:var(--atlas-focus)}
+html[data-atlas-theme="dark"] .report-area-tooltip>strong{color:var(--text)}
+html[data-atlas-theme="dark"] .report-area-tooltip-row{color:var(--muted)}
+html[data-atlas-theme="dark"] .chart-month>span,
+html[data-atlas-theme="dark"] .chart-legend,
+html[data-atlas-theme="dark"] .rank-item small,
+html[data-atlas-theme="dark"] .catalog-title small,
+html[data-atlas-theme="dark"] .goal-entry small,
+html[data-atlas-theme="dark"] .toggle-row small{color:var(--muted)}
+html[data-atlas-theme="dark"] .currency-input>span{color:var(--muted)}
+html[data-atlas-theme="dark"] .report-performance-positive{border-bottom-color:var(--line)}
+html[data-atlas-theme="dark"] .report-bar-revenue{background:var(--green)}
+html[data-atlas-theme="dark"] .report-bar-expense{background:var(--red)}
+html[data-atlas-theme="dark"] .report-bar-result{background:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .report-performance-placeholder{color:var(--muted)}
+html[data-atlas-theme="dark"] .topbar .eyebrow{color:var(--muted)}
+html[data-atlas-theme="dark"] .metric-card small,
+html[data-atlas-theme="dark"] .summary-secondary small{color:var(--muted)}
+html[data-atlas-theme="dark"] .metric-primary small{color:var(--text)}
+html[data-atlas-theme="dark"] .table-scroll .link-action{color:var(--muted)}
+html[data-atlas-theme="dark"] .table-scroll .link-action.danger{color:var(--red)}
+html[data-atlas-theme="dark"] .table-scroll .link-action.success-text{color:var(--green)}
+
+/* Dashboard comparison chart — financial semantic colors. */
+html[data-atlas-theme="dark"] .dashboard-chart-filters legend{color:var(--muted)}
+html[data-atlas-theme="dark"] .dashboard-chart-filter{background:var(--surface2);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .dashboard-chart-filter:has(input:not(:checked)){background:var(--atlas-inset);opacity:.62}
+html[data-atlas-theme="dark"] .dashboard-chart-filter input{accent-color:var(--atlas-focus)}
+html[data-atlas-theme="dark"] .dashboard-chart-filter-revenue .dashboard-chart-swatch,
+html[data-atlas-theme="dark"] .dashboard-chart-bar.revenue{background:var(--green)}
+html[data-atlas-theme="dark"] .dashboard-chart-filter-expense .dashboard-chart-swatch,
+html[data-atlas-theme="dark"] .dashboard-chart-bar.expense{background:var(--red)}
+html[data-atlas-theme="dark"] .dashboard-chart-filter-result .dashboard-chart-swatch,
+html[data-atlas-theme="dark"] .dashboard-chart-bar.result{background:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .dashboard-chart-bar.loss{background:var(--red)}
+html[data-atlas-theme="dark"] .dashboard-chart-positive{border-color:var(--line)}
+html[data-atlas-theme="dark"] .dashboard-chart-month-label,
+html[data-atlas-theme="dark"] .dashboard-chart-note,
+html[data-atlas-theme="dark"] .dashboard-chart-empty{color:var(--muted)}
+
+/* Sidebar Web Push opt-in: consistent in both palettes. */
+.atlas-push-settings{margin-bottom:8px;min-width:0}
+.atlas-push-toggle{margin:0}
+.atlas-push-toggle[hidden]{display:none!important}
+.atlas-push-toggle[disabled]{cursor:wait;opacity:.65}
+.atlas-push-status{display:block;padding:7px 10px 0;font-size:10px;line-height:1.5;color:#e0dbff}
+html[data-atlas-theme="dark"] .atlas-push-status{color:var(--muted)}
+
+/* Consentimento contextual: convite automático e permissão nativa após toque. */
+.atlas-push-invite[hidden]{display:none!important}
+.atlas-push-invite{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#071023ad;backdrop-filter:blur(5px)}
+.atlas-push-invite-panel{width:min(100%,440px);padding:30px;border-radius:20px;background:#fff;color:#1e2432;box-shadow:0 28px 80px #05071a66;border:1px solid #dce2f1}
+.atlas-push-invite-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#1558c9;color:#fff;font-weight:800;font-size:24px;margin-bottom:22px}
+.atlas-push-invite-panel h2{font-size:23px;letter-spacing:-.04em;margin:0 0 13px;color:#181d2a}
+.atlas-push-invite-panel p{font-size:12.5px;line-height:1.7;color:#5f6d83;margin:0 0 20px}
+.atlas-push-invite-feedback{min-height:1em;color:#1558c9!important;margin-bottom:10px!important}
+.atlas-push-invite-actions{display:flex;flex-wrap:wrap;gap:10px}
+.atlas-push-invite-actions .btn{flex:1;min-width:140px}
+.atlas-push-invite-actions .btn.dark{background:#1558c9;color:#fff}
+.atlas-push-invite-actions .btn.dark:disabled{opacity:.6;cursor:wait}
+.atlas-push-invite-open{overflow:hidden}
+html[data-atlas-theme="dark"] .atlas-push-invite-panel{background:var(--atlas-elevated);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-push-invite-panel h2{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-push-invite-panel p{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-push-invite-feedback{color:var(--text)!important}
+html[data-atlas-theme="dark"] .atlas-push-invite-actions .btn.dark{background:var(--atlas-action);color:var(--atlas-action-ink)}
+@media(max-width:480px){.atlas-push-invite-panel{padding:24px}.atlas-push-invite-actions{flex-direction:column}.atlas-push-invite-actions .btn{width:100%}}
+
+
+/* Expense due-date command center: midnight palette. */
+html[data-atlas-theme="dark"] .expense-due-heading h3{color:var(--text)}
+html[data-atlas-theme="dark"] .expense-due-reset{color:var(--muted)}
+html[data-atlas-theme="dark"] .expense-due-card{background:var(--surface);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .expense-due-card:hover{border-color:#777184;box-shadow:0 10px 25px #0005}
+html[data-atlas-theme="dark"] .expense-due-card.selected{background:var(--atlas-inset);border-color:#777184;box-shadow:inset 0 0 0 1px #00000066}
+html[data-atlas-theme="dark"] .expense-due-hint{color:var(--muted)}
+html[data-atlas-theme="dark"] .expense-due-card.selected .expense-due-hint{color:var(--text)}
+
+
+/* Collapsible expense filters - ATLAS dark theme. */
+html[data-atlas-theme="dark"] .expense-filter-trigger{background:var(--surface);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .expense-filter-trigger:hover{border-color:#777184}
+html[data-atlas-theme="dark"] .expense-filter-trigger-icon{color:var(--text)}
+html[data-atlas-theme="dark"] .expense-filter-active{background:var(--surface2);color:var(--muted)}
+html[data-atlas-theme="dark"] .expense-filter-chevron{color:var(--muted)}
+html[data-atlas-theme="dark"] .expense-filter-disclosure[open] .expense-filter-trigger{border-bottom-color:transparent}
+
+html[data-atlas-theme="dark"] .expense-due-period{color:var(--muted)}
+
+
+html[data-atlas-theme="dark"] .revenue-receipt-summary-card{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .revenue-receipt-summary-card small{color:var(--muted)}
+html[data-atlas-theme="dark"] .revenue-receipt-summary-card:hover{border-color:#777184}
+
+
+html[data-atlas-theme="dark"] .revenue-cashflow-title h3{color:var(--text)}
+html[data-atlas-theme="dark"] .revenue-cashflow-title small,
+html[data-atlas-theme="dark"] .revenue-cashflow-note,
+html[data-atlas-theme="dark"] .revenue-cashflow-stat small,
+html[data-atlas-theme="dark"] .revenue-cashflow-stat span{color:var(--muted)}
+html[data-atlas-theme="dark"] .revenue-cashflow-stat{background:var(--surface);border-color:var(--line);color:var(--text)}
+
+
+/* ATLAS personal intelligence overview: dark palette parity. */
+html[data-atlas-theme="dark"] .atlas-overview-section-title,
+html[data-atlas-theme="dark"] .atlas-period-controls strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-period-controls a,
+html[data-atlas-theme="dark"] .atlas-overview-metric,
+html[data-atlas-theme="dark"] .atlas-attention-item,
+html[data-atlas-theme="dark"] .atlas-small-link,
+html[data-atlas-theme="dark"] .atlas-cashflow-grid>div,
+html[data-atlas-theme="dark"] .atlas-cashflow-chart,
+html[data-atlas-theme="dark"] .atlas-overview-details{background:var(--surface);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-overview-metric-emphasis,
+html[data-atlas-theme="dark"] .atlas-small-link[aria-current="page"]{background:var(--lavender);border-color:#777184}
+html[data-atlas-theme="dark"] .atlas-overview-metric-accumulated{background:var(--surface);border-color:#494354}
+html[data-atlas-theme="dark"] .atlas-overview-metric-accumulated strong{color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-overview-metric strong.atlas-negative-value{color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-overview-metric small,
+html[data-atlas-theme="dark"] .atlas-attention-item small,
+html[data-atlas-theme="dark"] .atlas-overview-footnote,
+html[data-atlas-theme="dark"] .atlas-overview-section-heading>span,
+html[data-atlas-theme="dark"] .atlas-overview-detail-state,
+html[data-atlas-theme="dark"] .atlas-cashflow-grid small{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-insight-simple{background:var(--surface2);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-insight-mark{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-horizon button{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-horizon button[aria-pressed="true"]{background:var(--atlas-action);color:var(--atlas-action-ink);border-color:var(--atlas-action)}
+html[data-atlas-theme="dark"] .atlas-overview-extra>div{background:var(--surface2)}
+html[data-atlas-theme="dark"] .atlas-overview-extra small{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-overview .dashboard-chart-filter-received .dashboard-chart-swatch,
+html[data-atlas-theme="dark"] .atlas-overview .dashboard-chart-bar.received{background:var(--atlas-chart-received)}
+
+
+/* Monthly cashflow forecast: dark theme. */
+html[data-atlas-theme="dark"] .atlas-month-forecast-chart,
+html[data-atlas-theme="dark"] .atlas-month-forecast-detail{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-month-forecast-column{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-month-forecast-column:hover{background:var(--lavender)}
+html[data-atlas-theme="dark"] .atlas-month-forecast-column.selected{background:var(--atlas-inset);border-color:#777184}
+html[data-atlas-theme="dark"] .atlas-month-forecast-result,
+html[data-atlas-theme="dark"] .atlas-month-forecast-legend,
+html[data-atlas-theme="dark"] .atlas-month-forecast-detail-title span,
+html[data-atlas-theme="dark"] .atlas-month-forecast-entries a small{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-month-forecast-entries a{color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-month-forecast-bars{border-color:var(--line)}
+html[data-atlas-theme="dark"] .forecast-income-swatch,
+html[data-atlas-theme="dark"] .atlas-month-forecast-bar.forecast-income-bar{background:var(--green)}
+html[data-atlas-theme="dark"] .forecast-expense-swatch,
+html[data-atlas-theme="dark"] .atlas-month-forecast-bar.forecast-expense-bar{background:var(--red)}
+
+
+/* Mobile transaction cards, dark theme only. */
+@media (max-width:760px){
+  html[data-atlas-theme="dark"] .mobile-transaction-table tbody tr,
+  html[data-atlas-theme="dark"] .mobile-transaction-table tbody tr:hover{
+    background:var(--lavender);box-shadow:0 7px 22px #0004
+  }
+  html[data-atlas-theme="dark"] .mobile-transaction-table tbody td.mobile-entry-title{color:var(--text)}
+  html[data-atlas-theme="dark"] .mobile-transaction-table tbody td::before{color:var(--muted)}
+  html[data-atlas-theme="dark"] .mobile-transaction-table tbody td.mobile-entry-actions{border-top-color:var(--line)}
+  html[data-atlas-theme="dark"] .mobile-transaction-table .mobile-entry-actions .link-action{
+    background:var(--surface2);color:var(--text)
+  }
+  html[data-atlas-theme="dark"] .mobile-transaction-table .mobile-entry-actions .link-action.success-text{
+    background:var(--atlas-green-surface);color:var(--green)
+  }
+  html[data-atlas-theme="dark"] .mobile-transaction-table .mobile-entry-actions .link-action.danger{
+    background:var(--atlas-red-surface);color:var(--red)
+  }
+}
+
+/* Keep undo action visible inside success messages in dark mode. */
+html[data-atlas-theme="dark"] .atlas-undo-button{border-color:#3a5949;color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-undo-button:hover{background:rgba(255,255,255,0.102)}
+
+
+/* Contextual finance help, dark theme. */
+html[data-atlas-theme="dark"] .atlas-help>summary{
+  background:var(--surface2);border-color:var(--line);color:var(--text)
+}
+html[data-atlas-theme="dark"] .atlas-help>summary:hover,
+html[data-atlas-theme="dark"] .atlas-help[open]>summary{background:var(--lavender);border-color:#777184}
+html[data-atlas-theme="dark"] .atlas-help-panel{
+  background:var(--atlas-elevated);border-color:var(--line);color:var(--text);box-shadow:0 14px 32px #0007
+}
+
+
+/* Reference-date preview in dark mode. */
+html[data-atlas-theme="dark"] .finance-date-preview{background:var(--surface2);border-color:var(--line)}
+html[data-atlas-theme="dark"] .finance-date-preview>strong{color:var(--text)}
+html[data-atlas-theme="dark"] .finance-date-preview>p{color:var(--muted)}
+html[data-atlas-theme="dark"] .finance-schedule-details{border-top-color:var(--line)}
+html[data-atlas-theme="dark"] .finance-schedule-details>summary{color:var(--muted)}
+html[data-atlas-theme="dark"] .finance-schedule-details>ol{color:var(--muted)}
+
+
+/* Notification inbox and device preferences in dark theme. */
+html[data-atlas-theme="dark"] .atlas-notification-bell{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-notification-bell:hover{background:var(--lavender);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-notification-total{background:var(--lavender);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-notification-section-head,
+html[data-atlas-theme="dark"] .atlas-notification-option,
+html[data-atlas-theme="dark"] .atlas-notification-option-push,
+html[data-atlas-theme="dark"] .atlas-notification-item{border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-notification-item{background:var(--surface)}
+html[data-atlas-theme="dark"] .atlas-notification-item.unread{background:var(--surface2)}
+html[data-atlas-theme="dark"] .atlas-notification-item-title strong,
+html[data-atlas-theme="dark"] .atlas-notification-option strong,
+html[data-atlas-theme="dark"] .atlas-notification-device-title strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-notification-copy p,
+html[data-atlas-theme="dark"] .atlas-notification-empty p,
+html[data-atlas-theme="dark"] .atlas-notification-device small,
+html[data-atlas-theme="dark"] .atlas-notification-copy time,
+html[data-atlas-theme="dark"] .atlas-notification-option small,
+html[data-atlas-theme="dark"] .atlas-notification-note,
+html[data-atlas-theme="dark"] .atlas-notification-section-head small{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-notification-item-actions a,
+html[data-atlas-theme="dark"] .atlas-notification-item-actions button{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-notification-device{background:var(--surface2);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-notification-device-status{background:var(--surface2);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-notification-disable{background:var(--atlas-red-surface);border-color:#594049;color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-notification-warning{background:var(--atlas-amber-surface);color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-notification-symbol.expense{background:var(--surface2);color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-notification-symbol.urgent{background:var(--atlas-red-surface);color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-notification-symbol.revenue{background:var(--atlas-green-surface);color:var(--green)}
+ 
+/* Centered contextual help in dark mode. */
+html[data-atlas-theme="dark"] .atlas-help-dialog{
+  background:var(--atlas-elevated);border-color:var(--line);color:var(--text)
+}
+html[data-atlas-theme="dark"] .atlas-help-dialog h2{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-help-dialog p{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-help-dialog-close{background:var(--atlas-action);color:var(--atlas-action-ink)}
+html[data-atlas-theme="dark"] .atlas-help-dialog-close:hover{background:var(--atlas-action-hover)}
+
+
+/* UX enhancement: shortcuts and navigable KPIs in dark mode. */
+html[data-atlas-theme="dark"] .atlas-quick-actions{background:var(--surface);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-quick-label{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-overview-metric-link:hover{border-color:#777184;box-shadow:0 6px 22px #0004}
+html[data-atlas-theme="dark"] .atlas-card-link-cue{background:var(--lavender);color:var(--violet)}
+
+
+/* Unified 2026 overview — full dark-theme parity without changing global chrome. */
+html[data-atlas-theme="dark"] .atlas-v2-balance{
+  background:linear-gradient(115deg,var(--surface),var(--surface2) 72%,var(--surface2));
+  border-color:#494354;color:var(--text)
+}
+html[data-atlas-theme="dark"] .atlas-v2-balance-icon{background:var(--lavender);border-color:#494354;color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-v2-balance-content>small{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-revenue{background:linear-gradient(125deg,var(--surface),var(--surface));border-color:#3a5949;color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-expense{background:linear-gradient(125deg,var(--surface),var(--surface));border-color:#594049;color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-content .atlas-v2-kicker{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-content small{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-revenue .atlas-v2-finance-icon{background:var(--atlas-green-surface);color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-expense .atlas-v2-finance-icon{background:var(--atlas-red-surface);color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-accumulated{background:var(--surface2);border-color:#494354;color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-accumulated .atlas-v2-kicker{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-pending{background:var(--surface);border-color:#584b37;color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-copy strong,
+html[data-atlas-theme="dark"] .atlas-v2-analysis-title strong{color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-copy small,
+html[data-atlas-theme="dark"] .atlas-v2-analysis-title small{color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-row{border-color:#584b37}
+html[data-atlas-theme="dark"] .atlas-v2-pending-body>p{color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-row>span small{color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-v2-muted-link{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-analysis{background:var(--surface);border-color:#494354}
+html[data-atlas-theme="dark"] .atlas-v2-analysis>summary{background:linear-gradient(105deg,var(--surface2),var(--surface2))}
+html[data-atlas-theme="dark"] .atlas-v2-analysis[open]>summary{border-color:#777184}
+html[data-atlas-theme="dark"] .atlas-v2-analysis-icon{background:var(--lavender);color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-v2-year-card,
+html[data-atlas-theme="dark"] .atlas-v2-category-card{background:var(--surface);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-v2-card-top h2{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-v2-eyebrow,
+html[data-atlas-theme="dark"] .atlas-v2-year-context,
+html[data-atlas-theme="dark"] .atlas-v2-finance-note{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-legend{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-zero-line{stroke:#51545b}
+html[data-atlas-theme="dark"] .atlas-v2-month-group:hover .atlas-v2-month-hit,
+html[data-atlas-theme="dark"] .atlas-v2-month-group.is-selected .atlas-v2-month-hit{fill:var(--lavender)}
+html[data-atlas-theme="dark"] .atlas-v2-month-label{fill:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-result-line{stroke:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .atlas-v2-result-point{fill:var(--surface2);stroke:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .atlas-v2-selected-month{background:var(--atlas-inset);border-color:#777184}
+html[data-atlas-theme="dark"] .atlas-v2-selected-heading strong,
+html[data-atlas-theme="dark"] .atlas-v2-selected-figures strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-v2-selected-heading span,
+html[data-atlas-theme="dark"] .atlas-v2-selected-figures span{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-selected-figures>div:first-child strong{color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-selected-figures>div:nth-child(2) strong{color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-selected-links a{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-v2-category-header{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-v2-category-header strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-v2-category-track{background:var(--surface2)}
+html[data-atlas-theme="dark"] .atlas-v2-category-row small{color:var(--muted)}
+
+/* Expense multi-filters and filtered totals: night theme readability. */
+html[data-atlas-theme="dark"] .expense-filter-choice>summary{background:var(--atlas-inset);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .expense-filter-choice>summary span{color:var(--muted)}
+html[data-atlas-theme="dark"] .expense-filter-choice-panel{background:var(--atlas-elevated);border-color:var(--line)}
+html[data-atlas-theme="dark"] .expense-filter-choice-panel>p,html[data-atlas-theme="dark"] .expense-filter-hint{color:var(--muted)}
+html[data-atlas-theme="dark"] .expense-filter-checklist label{color:var(--text)}
+html[data-atlas-theme="dark"] .expense-filter-checklist label:hover{background:var(--lavender)}
+html[data-atlas-theme="dark"] .expense-filter-results>div{background:var(--surface);border-color:#494354}
+html[data-atlas-theme="dark"] .expense-filter-results small,html[data-atlas-theme="dark"] .expense-filter-results-primary span{color:var(--violet)}
+html[data-atlas-theme="dark"] .expense-filter-results strong{color:var(--violet)}
+html[data-atlas-theme="dark"] .expense-filter-results-primary{background:var(--surface2)!important;border-color:#494354!important}
+html[data-atlas-theme="dark"] .expense-filter-results-primary strong{color:var(--violet)}
+
+
+/* Mobile navigation only: reuse the existing sidebar links and theme control. */
+@media(max-width:760px){
+  .app-body{--atlas-mobile-nav-height:76px}
+  .app-body .sidebar{
+    inset:auto 0 0 0;width:100%;height:calc(var(--atlas-mobile-nav-height) + env(safe-area-inset-bottom,0px));
+    padding:5px max(6px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+    flex-direction:row;align-items:stretch;gap:4px;overflow-x:auto;overflow-y:hidden;
+    border-right:0;border-top:1px solid #ffffff30;box-shadow:0 -3px 16px #0002;transition:none;
+    scrollbar-width:thin
+  }
+  .app-body .sidebar .brand.atlas-brand-identity,.app-body .sidebar-spacer,.app-body .mobile-menu,.app-body .menu-backdrop.visible{display:none}
+  .app-body .sidebar .main-nav{flex:1 0 auto;flex-direction:row;align-items:stretch;gap:3px}
+  .app-body .sidebar .main-nav a{flex:1 0 62px;min-width:62px;max-width:100px;flex-direction:column;justify-content:center;gap:4px;padding:4px 3px;text-align:center;font-size:10px;line-height:1.15;border-radius:8px}
+  .app-body .sidebar .main-nav .nav-icon{width:23px;height:23px;flex:none}
+  .app-body .sidebar .main-nav .nav-icon svg{width:22px;height:22px}
+  .app-body .sidebar .atlas-theme-toggle{flex:0 0 64px;width:64px;min-width:64px;margin:0;padding:4px 3px;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:10px;line-height:1.15;border-radius:8px}
+  .app-body .sidebar .atlas-theme-toggle .theme-toggle-text{flex:none}
+  .app-body .sidebar .atlas-theme-toggle .theme-toggle-state{display:none}
+  .app-body .workspace{padding-bottom:calc(var(--atlas-mobile-nav-height) + env(safe-area-inset-bottom,0px))}
+  .app-body .atlas-install-button{bottom:calc(16px + var(--atlas-mobile-nav-height) + env(safe-area-inset-bottom,0px))}
+  .app-body .atlas-install-help{bottom:calc(72px + var(--atlas-mobile-nav-height) + env(safe-area-inset-bottom,0px))}
+  html[data-atlas-theme="dark"] .app-body .sidebar{border-right:0;border-top-color:var(--line)}
+}
+
+/* Neutral mobile bottom navigation; desktop sidebar palette is unchanged. */
+@media(max-width:760px){
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar{background:#fff;color:#25312a;border-top-color:var(--line)}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a{color:#626c66}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav .nav-icon{color:inherit}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a:hover{background:#f5f6f4;color:#25312a}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a.selected{background:#f0f3ef;color:#1b241e}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a.selected .nav-icon{color:inherit}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .atlas-theme-toggle{background:#f5f6f4;color:#25312a;border-color:var(--line)}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .atlas-theme-toggle:hover{background:#e9ece8}
+  html[data-atlas-theme="dark"] .app-body .sidebar{background:var(--bg)}
+}
+
+/* Mobile-only header theme control and four primary navigation destinations. */
+.atlas-mobile-theme-toggle{display:none}
+@media(max-width:760px){
+  .app-body .sidebar .atlas-theme-toggle,.app-body .sidebar .main-nav a[href^="/Notifications" i]{display:none}
+  .app-body .sidebar .main-nav{flex:1 1 100%;min-width:0}
+  .app-body .sidebar .main-nav a{flex:1 1 0;min-width:0;max-width:none}
+  .app-body .atlas-mobile-theme-toggle{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text)}
+  .app-body .atlas-mobile-theme-toggle .atlas-theme-sun{display:none}
+  html[data-atlas-theme="dark"] .app-body .atlas-mobile-theme-toggle .atlas-theme-moon{display:none}
+  html[data-atlas-theme="dark"] .app-body .atlas-mobile-theme-toggle .atlas-theme-sun{display:block}
+}
+
+/* Floating glass navigation: mobile only. Keep the existing 76px occupied
+   bottom envelope so toasts, install controls and scroll clearance stay aligned. */
+@media(max-width:760px){
+  .app-body .sidebar,.app-body .sidebar.open{
+    position:fixed;
+    inset:auto max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+    width:auto;height:66px;padding:5px;
+    border:1px solid rgba(255,255,255,.88);border-radius:999px;
+    overflow:visible;
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    backdrop-filter:blur(22px) saturate(160%);
+  }
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar{
+    background:rgba(255,255,255,.92);border-color:rgba(255,255,255,.95);
+    box-shadow:0 8px 26px rgba(22,28,35,.17),inset 0 1px 1px rgba(255,255,255,.95),0 0 0 1px rgba(25,31,39,.07);
+  }
+  html[data-atlas-theme="dark"] .app-body .sidebar{
+    background:rgba(16,18,23,.94);border-color:rgba(255,255,255,.19);
+    box-shadow:0 8px 28px rgba(0,0,0,.48),inset 0 1px 1px rgba(255,255,255,.09);
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    html:not([data-atlas-theme="dark"]) .app-body .sidebar{background:rgba(255,255,255,.72)}
+    html[data-atlas-theme="dark"] .app-body .sidebar{background:rgba(16,18,23,.72)}
+  }
+  .app-body .sidebar .main-nav{gap:2px;align-items:stretch}
+  .app-body .sidebar .main-nav a{
+    min-height:44px;border-radius:999px;gap:3px;padding:4px 2px;
+    font-size:10px;white-space:nowrap;
+    transition:background .18s ease,color .18s ease,transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .app-body .sidebar .main-nav a:active{transform:scale(.95)}
+  .app-body .sidebar .main-nav .nav-icon{opacity:1}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a{color:#41464b}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a:hover{background:rgba(35,42,51,.06);color:#20252a}
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar .main-nav a.selected{
+    background:rgba(35,42,51,.10);color:#171b20;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55);
+  }
+  html[data-atlas-theme="dark"] .app-body .sidebar .main-nav a{color:var(--muted)}
+  html[data-atlas-theme="dark"] .app-body .sidebar .main-nav a:hover{background:rgba(255,255,255,.10);color:var(--text)}
+  html[data-atlas-theme="dark"] .app-body .sidebar .main-nav a.selected{
+    background:rgba(255,255,255,.16);color:var(--text);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.15);
+  }
+  html[data-atlas-theme="dark"] .app-body .sidebar .main-nav .nav-icon,
+  html[data-atlas-theme="dark"] .app-body .sidebar .main-nav a.selected .nav-icon{color:inherit}
+  .app-body .sidebar .main-nav a.selected{animation:atlas-glass-selected .22s ease-out}
+  @keyframes atlas-glass-selected{from{transform:scale(.94)}to{transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){
+    .app-body .sidebar .main-nav a,.app-body .sidebar .main-nav a.selected{transition:none;animation:none}
+    .app-body .sidebar .main-nav a:active{transform:none}
+  }
+}
+
+/* Account hub. Navigation and header changes apply exclusively to mobile. */
+.atlas-mobile-account-button,.atlas-mobile-account-panel{display:none}
+.atlas-profile-avatar{display:inline-grid;place-items:center;position:relative;flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;background:#e4e7ec;color:#252b34;font-weight:750;font-size:16px}
+.atlas-profile-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.atlas-profile-avatar img[hidden],.atlas-mobile-account-panel [hidden]{display:none!important}
+html[data-atlas-theme="dark"] .atlas-profile-avatar{background:var(--surface2);color:var(--text)}
+.atlas-profile-card{max-width:560px}
+.atlas-profile-photo-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.atlas-profile-photo-row .atlas-profile-avatar{width:82px;height:82px;font-size:30px}
+.atlas-profile-card .atlas-profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.atlas-profile-card .atlas-profile-details{display:grid;gap:15px;margin-top:24px}
+.atlas-profile-details div{display:grid;gap:5px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.atlas-profile-details dt{color:var(--muted);font-size:12px}
+.atlas-profile-details dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.atlas-profile-card .atlas-profile-error{color:var(--red);font-size:12px;line-height:1.5}
+@media(max-width:760px){
+  .app-body .topbar .account>.avatar,.app-body .topbar .account>.account-name,
+  .app-body .topbar .account>.atlas-desktop-account-logout,
+  .app-body .topbar .account>.atlas-mobile-theme-toggle{display:none}
+  .app-body .sidebar .main-nav{gap:2px}
+  .app-body .sidebar .main-nav a{font-size:clamp(9px,2.55vw,10px)}
+  .app-body .sidebar .main-nav .atlas-mobile-account-button{
+    display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;
+    padding:2px;border:0;border-radius:999px;color:inherit;background:transparent;
+    -webkit-tap-highlight-color:transparent;transition:background .18s ease;
+  }
+  .app-body .sidebar .main-nav .atlas-mobile-account-button[aria-expanded="true"]{background:rgba(35,42,51,.10)}
+  html[data-atlas-theme="dark"] .app-body .sidebar .main-nav .atlas-mobile-account-button[aria-expanded="true"]{background:rgba(255,255,255,.16)}
+  .app-body .sidebar .main-nav .atlas-mobile-account-button .atlas-profile-avatar{width:34px;height:34px;font-size:15px}
+  .atlas-mobile-account-panel:not([hidden]){
+    display:block;position:fixed;z-index:120;right:max(12px,env(safe-area-inset-right,0px));
+    bottom:calc(var(--atlas-mobile-nav-height,76px) + 12px + env(safe-area-inset-bottom,0px));
+    width:min(270px,calc(100% - 24px));max-height:calc(100dvh - 106px - env(safe-area-inset-bottom,0px));overflow:auto;
+    padding:10px;border-radius:24px;border:1px solid rgba(255,255,255,.95);
+    color:#20252a;background:rgba(255,255,255,.96);box-shadow:0 10px 34px #12192232;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    animation:atlas-account-enter .18s ease-out;
+  }
+  html[data-atlas-theme="dark"] .atlas-mobile-account-panel:not([hidden]){
+    background:rgba(16,18,23,.96);color:var(--text);border-color:rgba(255,255,255,.19);box-shadow:0 10px 34px #0007;
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .atlas-mobile-account-panel:not([hidden]){background:rgba(255,255,255,.82)}
+    html[data-atlas-theme="dark"] .atlas-mobile-account-panel:not([hidden]){background:rgba(16,18,23,.83)}
+  }
+  .atlas-mobile-account-panel .atlas-account-heading{display:flex;align-items:center;gap:10px;padding:8px 10px 12px;font-size:14px;font-weight:750}
+  .atlas-mobile-account-panel .atlas-account-separator{height:1px;background:currentColor;opacity:.12;margin:4px 6px}
+  .atlas-mobile-account-panel .atlas-account-option{
+    width:100%;min-height:48px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;
+    border:0;border-radius:14px;background:transparent;color:inherit;font-weight:600;font-size:13px;cursor:pointer;
+  }
+  .atlas-mobile-account-panel .atlas-account-option svg{width:20px;height:20px;flex:none}
+  .atlas-mobile-account-panel .atlas-account-option .atlas-account-chevron{width:16px;height:16px;margin-left:auto;opacity:.65}
+  .atlas-mobile-account-panel .atlas-account-option:hover,.atlas-mobile-account-panel .atlas-account-option[aria-pressed="true"]{background:#80808021}
+  .atlas-mobile-account-panel .atlas-account-option[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:800}
+  .atlas-mobile-account-panel .atlas-account-logout{color:#c62828}
+  html[data-atlas-theme="dark"] .atlas-mobile-account-panel .atlas-account-logout{color:var(--red)}
+  .atlas-mobile-account-panel .atlas-account-help{color:var(--muted);padding:6px 12px;font-size:11px;line-height:1.5;margin:0}
+  @keyframes atlas-account-enter{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(prefers-reduced-motion:reduce){.atlas-mobile-account-panel:not([hidden]){animation:none}}
+}
+
+/* Unified mobile glass material: translucent surfaces, fully opaque controls.
+   Keep navigation geometry, sticky header and account-menu behavior unchanged. */
+@media(max-width:760px){
+  .app-body{
+    --atlas-glass-fallback:rgba(250,251,252,.96);
+    --atlas-glass-tint:rgba(255,255,255,.25);
+    --atlas-glass-highlight:rgba(255,255,255,.10);
+    --atlas-glass-edge:rgba(255,255,255,.85);
+    --atlas-glass-rim:rgba(255,255,255,.92);
+    --atlas-glass-shadow:rgba(22,28,35,.16);
+    --atlas-glass-outline:rgba(25,31,39,.08);
+  }
+  html[data-atlas-theme="dark"] .app-body{
+    --atlas-glass-fallback:rgba(32,34,38,.96);
+    --atlas-glass-tint:rgba(20,21,24,.30);
+    --atlas-glass-highlight:rgba(255,255,255,.055);
+    --atlas-glass-edge:rgba(255,255,255,.21);
+    --atlas-glass-rim:rgba(255,255,255,.16);
+    --atlas-glass-shadow:rgba(0,0,0,.42);
+    --atlas-glass-outline:rgba(0,0,0,.16);
+  }
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar,
+  html[data-atlas-theme="dark"] .app-body .sidebar,
+  html:not([data-atlas-theme="dark"]) .app-body .atlas-mobile-account-panel:not([hidden]),
+  html[data-atlas-theme="dark"] .app-body .atlas-mobile-account-panel:not([hidden]),
+  html:not([data-atlas-theme="dark"]) .app-body .topbar,
+  html[data-atlas-theme="dark"] .app-body .topbar{
+    background:var(--atlas-glass-fallback);
+    border-color:var(--atlas-glass-edge);
+    -webkit-backdrop-filter:blur(12px) saturate(180%);
+    backdrop-filter:blur(12px) saturate(180%);
+  }
+  html:not([data-atlas-theme="dark"]) .app-body .sidebar,
+  html[data-atlas-theme="dark"] .app-body .sidebar,
+  html:not([data-atlas-theme="dark"]) .app-body .atlas-mobile-account-panel:not([hidden]),
+  html[data-atlas-theme="dark"] .app-body .atlas-mobile-account-panel:not([hidden]){
+    box-shadow:0 8px 28px var(--atlas-glass-shadow),inset 0 1px 1px var(--atlas-glass-rim),0 0 0 1px var(--atlas-glass-outline);
+  }
+  html:not([data-atlas-theme="dark"]) .app-body .topbar,
+  html[data-atlas-theme="dark"] .app-body .topbar{
+    box-shadow:0 3px 16px var(--atlas-glass-shadow),inset 0 -1px 0 var(--atlas-glass-rim);
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    html:not([data-atlas-theme="dark"]) .app-body .sidebar,
+    html[data-atlas-theme="dark"] .app-body .sidebar,
+    html:not([data-atlas-theme="dark"]) .app-body .atlas-mobile-account-panel:not([hidden]),
+    html[data-atlas-theme="dark"] .app-body .atlas-mobile-account-panel:not([hidden]),
+    html:not([data-atlas-theme="dark"]) .app-body .topbar,
+    html[data-atlas-theme="dark"] .app-body .topbar{
+      background:linear-gradient(155deg,var(--atlas-glass-highlight),transparent 62%),var(--atlas-glass-tint);
+    }
+  }
+  html:not([data-atlas-theme="dark"]) .app-body .topbar .atlas-notification-bell{
+    background:rgba(255,255,255,.22);border-color:var(--atlas-glass-edge);
+    box-shadow:inset 0 1px 1px var(--atlas-glass-rim);
+  }
+  html[data-atlas-theme="dark"] .app-body .topbar .atlas-notification-bell{
+    background:rgba(255,255,255,.07);border-color:var(--atlas-glass-edge);
+  }
+  @media(prefers-reduced-transparency:reduce){
+    html:not([data-atlas-theme="dark"]) .app-body .sidebar,
+    html[data-atlas-theme="dark"] .app-body .sidebar,
+    html:not([data-atlas-theme="dark"]) .app-body .atlas-mobile-account-panel:not([hidden]),
+    html[data-atlas-theme="dark"] .app-body .atlas-mobile-account-panel:not([hidden]),
+    html:not([data-atlas-theme="dark"]) .app-body .topbar,
+    html[data-atlas-theme="dark"] .app-body .topbar{
+      background:var(--atlas-glass-fallback);
+      -webkit-backdrop-filter:none;backdrop-filter:none;
+    }
+  }
+}
+
+/* Mobile profile already has its title in the sticky topbar and navigation below. */
+@media(max-width:760px){
+  .app-body .atlas-profile-page-heading{display:none}
+}
+/* Mobile profile photo picker: preview the exact locally cropped photo before upload. */
+.atlas-profile-mobile-picker,.atlas-profile-mobile-cancel,.atlas-profile-card .atlas-profile-details .atlas-profile-mobile-details-heading{display:none}
+@media(max-width:760px){
+  .app-body .atlas-profile-card[data-photo-enhanced="true"]{
+    background:transparent;border:0;box-shadow:none;padding:0;max-width:none;
+  }
+  .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-section,
+  .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{
+    padding:22px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;
+  }
+  html[data-atlas-theme="dark"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-section,
+  html[data-atlas-theme="dark"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{background:var(--surface);border-color:var(--line)}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-section>h3{text-align:center;margin:0 0 20px}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-row{justify-content:center;margin:0 0 18px}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-row .atlas-profile-avatar{width:108px;height:108px;font-size:36px}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-identity{display:none}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-native-picker{display:none}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-picker{display:grid;gap:12px}
+  .atlas-profile-photo-status,.atlas-profile-photo-hint{text-align:center;font-size:13px;line-height:1.5;margin:0;color:var(--muted)}
+  .atlas-profile-card[data-photo-state="selected"] .atlas-profile-photo-status,
+  .atlas-profile-card[data-has-photo="true"][data-photo-state="idle"] .atlas-profile-photo-status{color:#087f5b;font-weight:700}
+  html[data-atlas-theme="dark"] .atlas-profile-card[data-photo-state="selected"] .atlas-profile-photo-status,
+  html[data-atlas-theme="dark"] .atlas-profile-card[data-has-photo="true"][data-photo-state="idle"] .atlas-profile-photo-status{color:var(--green)}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-choose,
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-save-actions>.btn,
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-cancel,
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-remove-form .btn{width:100%;min-height:48px;font-size:13px;white-space:normal}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-save-actions{display:none}
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-save-actions,
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-save-actions{display:flex}
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-mobile-picker,
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-mobile-picker{display:flex;flex-direction:column}
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-choose,
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-choose{background:transparent!important;color:var(--text)!important;border:1px solid var(--line);box-shadow:none;order:3}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-cancel:not([hidden]){display:flex;margin-top:9px;background:transparent}
+  .atlas-profile-card[data-photo-enhanced="true"]:not([data-photo-state="idle"]) .atlas-profile-remove-form{display:none}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-remove-form .btn{color:var(--red);background:transparent;border-color:transparent}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{margin:16px 0 0}
+  .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details .atlas-profile-mobile-details-heading{display:block;padding:0;border:0}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-details-heading h3{margin:0 0 4px}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details div:last-child{border:0;padding-bottom:0}
+  .atlas-profile-card[data-photo-enhanced="true"] #atlasProfilePhotoForm{display:flex;flex-direction:column;gap:10px}
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-mobile-picker,
+  .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-mobile-picker{display:contents}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-save-actions{order:2;margin-top:0}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-choose{order:3}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-cancel{order:4;margin-top:0}
+  .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-error{margin:0}
+  .atlas-profile-card [hidden]{display:none!important}
+}
+
+/* Desktop parity: modern desktop is the only portal layout. Mobile rules above are untouched. */
+.atlas-desktop-account-button{display:none}
+@media(min-width:761px){
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-desktop-account-logout,
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .atlas-theme-toggle{display:none}
+  .app-body .atlas-mobile-account-panel:not([hidden]){
+    display:block;position:fixed;z-index:120;top:88px;right:28px;width:280px;
+    max-height:calc(100dvh - 110px);overflow:auto;padding:10px;border-radius:24px;
+    border:1px solid rgba(255,255,255,.85);color:#20252a;background:rgba(250,251,252,.97);
+    box-shadow:0 12px 34px rgba(22,28,35,.18);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
+  }
+  html[data-atlas-theme="dark"] .app-body .atlas-mobile-account-panel:not([hidden]){color:var(--text);background:rgba(16,18,23,.97);border-color:rgba(255,255,255,.21);box-shadow:0 12px 34px #0007}
+  .atlas-mobile-account-panel .atlas-account-heading{display:flex;align-items:center;gap:10px;padding:8px 10px 12px;font-size:14px;font-weight:750}
+  .atlas-mobile-account-panel .atlas-account-separator{height:1px;background:currentColor;opacity:.12;margin:4px 6px}
+  .atlas-mobile-account-panel .atlas-account-option{
+    width:100%;min-height:48px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;
+    border:0;border-radius:14px;background:transparent;color:inherit;font-weight:600;font-size:13px;cursor:pointer;
+  }
+  .atlas-mobile-account-panel .atlas-account-option svg{width:20px;height:20px;flex:none}
+  .atlas-mobile-account-panel .atlas-account-option .atlas-account-chevron{width:16px;height:16px;margin-left:auto;opacity:.65}
+  .atlas-mobile-account-panel .atlas-account-option:hover,.atlas-mobile-account-panel .atlas-account-option[aria-pressed="true"]{background:#80808021}
+  .atlas-mobile-account-panel .atlas-account-option[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:800}
+  .atlas-mobile-account-panel .atlas-account-logout{color:#c62828}
+  html[data-atlas-theme="dark"] .atlas-mobile-account-panel .atlas-account-logout{color:var(--red)}
+  .atlas-mobile-account-panel .atlas-account-help{color:var(--muted);padding:6px 12px;font-size:11px;line-height:1.5;margin:0}
+
+  html[data-atlas-desktop-layout="modern"] .app-body{
+    --desktop-glass-base:rgba(250,251,252,.96);--desktop-glass-tint:rgba(255,255,255,.25);
+    --desktop-glass-shine:rgba(255,255,255,.10);--desktop-glass-edge:rgba(255,255,255,.85);
+    --desktop-glass-shadow:rgba(22,28,35,.14);--desktop-glass-rim:rgba(255,255,255,.92);
+    --desktop-nav-text:#41464b;--desktop-nav-active:#22262d;--desktop-nav-hover:rgba(35,42,51,.06);--desktop-nav-selected:rgba(35,42,51,.10);
+  }
+  html[data-atlas-desktop-layout="modern"][data-atlas-theme="dark"] .app-body{
+    --desktop-glass-base:rgba(32,34,38,.96);--desktop-glass-tint:rgba(20,21,24,.30);
+    --desktop-glass-shine:rgba(255,255,255,.055);--desktop-glass-edge:rgba(255,255,255,.21);
+    --desktop-glass-shadow:rgba(0,0,0,.40);--desktop-glass-rim:rgba(255,255,255,.16);
+    --desktop-nav-text:#d0d3da;--desktop-nav-active:#fff;--desktop-nav-hover:rgba(255,255,255,.10);--desktop-nav-selected:rgba(255,255,255,.16);
+  }
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar{
+    position:fixed;inset:14px auto 14px 14px;width:220px;height:auto;padding:24px 12px 12px;
+    border-radius:24px;overflow:auto;transition:none;
+  }
+  html[data-atlas-desktop-layout="modern"] .app-body .workspace{margin-left:248px;min-width:0;padding-right:14px}
+  html[data-atlas-desktop-layout="modern"] .app-body .topbar{top:14px;margin-top:14px;height:72px;border-radius:20px}
+  html[data-atlas-desktop-layout="modern"] .app-body .topbar-content{padding:0 24px}
+  html[data-atlas-desktop-layout="modern"] .app-body .content{padding:24px 0 65px}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar,
+  html[data-atlas-desktop-layout="modern"] .app-body .topbar,
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-mobile-account-panel:not([hidden]){
+    background:var(--desktop-glass-base);border:1px solid var(--desktop-glass-edge);color:var(--desktop-nav-active);
+    box-shadow:0 8px 28px var(--desktop-glass-shadow),inset 0 1px 1px var(--desktop-glass-rim),0 0 0 1px rgba(127,127,127,.08);
+    -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    html[data-atlas-desktop-layout="modern"] .app-body .sidebar,
+    html[data-atlas-desktop-layout="modern"] .app-body .topbar,
+    html[data-atlas-desktop-layout="modern"] .app-body .atlas-mobile-account-panel:not([hidden]){
+      background:linear-gradient(155deg,var(--desktop-glass-shine),transparent 62%),var(--desktop-glass-tint);
+    }
+  }
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-mobile-account-panel:not([hidden]){top:auto;right:auto;left:248px;bottom:14px;max-height:calc(100dvh - 28px)}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .brand.atlas-brand-identity{margin:0 0 28px;padding:8px}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .atlas-brand-lockup{width:108px}
+  html[data-atlas-desktop-layout="modern"]:not([data-atlas-theme="dark"]) .app-body .sidebar .atlas-brand-lockup{content:url("/icons/atlas-lockup-light.svg")}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .main-nav{gap:6px}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .main-nav a{padding:14px 12px;border-radius:15px;color:var(--desktop-nav-text);font-size:13px}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .main-nav a:hover{background:var(--desktop-nav-hover);color:var(--desktop-nav-active)}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .main-nav a.selected{background:var(--desktop-nav-selected);color:var(--desktop-nav-active);box-shadow:inset 0 1px 1px var(--desktop-glass-rim)}
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .main-nav .nav-icon,
+  html[data-atlas-desktop-layout="modern"] .app-body .sidebar .main-nav a.selected .nav-icon{color:inherit;opacity:1}
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-desktop-account-button{
+    display:flex;align-items:center;gap:10px;min-height:64px;flex:none;width:100%;padding:10px;
+    color:var(--desktop-nav-active);background:var(--desktop-nav-hover);border:1px solid var(--desktop-glass-edge);border-radius:17px;text-align:left;
+  }
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-desktop-account-button:hover,
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-desktop-account-button[aria-expanded="true"]{background:var(--desktop-nav-selected)}
+  .atlas-desktop-account-copy{display:grid;gap:3px;flex:1;min-width:0}
+  .atlas-desktop-account-copy strong{font-size:13px}
+  .atlas-desktop-account-copy small{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html[data-atlas-desktop-layout="modern"] .app-body .topbar .atlas-notification-bell{background:var(--desktop-nav-hover);border-color:var(--desktop-glass-edge);color:var(--desktop-nav-active)}
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-page-heading{display:none}
+
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"]{
+    background:transparent;border:0;box-shadow:none;padding:0;max-width:none;
+  }
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-section,
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{
+    padding:22px 20px;border:1px solid var(--line);border-radius:22px;background:#fff;
+  }
+  html[data-atlas-desktop-layout="modern"][data-atlas-theme="dark"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-section,
+  html[data-atlas-desktop-layout="modern"][data-atlas-theme="dark"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{background:var(--surface);border-color:var(--line)}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-section>h3{text-align:center;margin:0 0 20px}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-row{justify-content:center;margin:0 0 18px}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-row .atlas-profile-avatar{width:108px;height:108px;font-size:36px}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-photo-identity{display:none}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-native-picker{display:none}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-picker{display:grid;gap:12px}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-photo-status,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-photo-hint{text-align:center;font-size:13px;line-height:1.5;margin:0;color:var(--muted)}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-state="selected"] .atlas-profile-photo-status,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-has-photo="true"][data-photo-state="idle"] .atlas-profile-photo-status{color:#087f5b;font-weight:700}
+  html[data-atlas-desktop-layout="modern"][data-atlas-theme="dark"] .atlas-profile-card[data-photo-state="selected"] .atlas-profile-photo-status,
+  html[data-atlas-desktop-layout="modern"][data-atlas-theme="dark"] .atlas-profile-card[data-has-photo="true"][data-photo-state="idle"] .atlas-profile-photo-status{color:var(--green)}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-choose,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-save-actions>.btn,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-cancel,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-remove-form .btn{width:100%;min-height:48px;font-size:13px;white-space:normal}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-save-actions{display:none}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-save-actions,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-save-actions{display:flex}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-mobile-picker,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-mobile-picker{display:flex;flex-direction:column}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-choose,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-choose{background:transparent!important;color:var(--text)!important;border:1px solid var(--line);box-shadow:none;order:3}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-cancel:not([hidden]){display:flex;margin-top:9px;background:transparent}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"]:not([data-photo-state="idle"]) .atlas-profile-remove-form{display:none}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-remove-form .btn{color:var(--red);background:transparent;border-color:transparent}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{margin:16px 0 0}
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details .atlas-profile-mobile-details-heading{display:block;padding:0;border:0}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-details-heading h3{margin:0 0 4px}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details div:last-child{border:0;padding-bottom:0}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] #atlasProfilePhotoForm{display:flex;flex-direction:column;gap:10px}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="selected"] .atlas-profile-mobile-picker,
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"][data-photo-state="saving"] .atlas-profile-mobile-picker{display:contents}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-save-actions{order:2;margin-top:0}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-choose{order:3}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-mobile-cancel{order:4;margin-top:0}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-error{margin:0}
+  html[data-atlas-desktop-layout="modern"] .atlas-profile-card [hidden]{display:none!important}
+
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"]{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start;max-width:950px}
+  html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"] .atlas-profile-details{margin:0;align-content:start}
+  @media(max-width:1000px){html[data-atlas-desktop-layout="modern"] .app-body .atlas-profile-card[data-photo-enhanced="true"]{grid-template-columns:minmax(0,1fr);max-width:560px}}
+  @media(prefers-reduced-transparency:reduce){
+    html[data-atlas-desktop-layout="modern"] .app-body .sidebar,
+    html[data-atlas-desktop-layout="modern"] .app-body .topbar,
+    html[data-atlas-desktop-layout="modern"] .app-body .atlas-mobile-account-panel:not([hidden]){
+      background:var(--desktop-glass-base);-webkit-backdrop-filter:none;backdrop-filter:none;
+    }
+  }
+}
+
+/* Manual Inteligente: scoped only to guidance replies, not financial reports. */
+.atlas-ai-bubble.atlas-manual-reply{
+  --manual-accent:#5340c7;--manual-accent-soft:#efebff;--manual-tip-bg:#edf6f2;--manual-tip-ink:#24654e;
+  --manual-warning-bg:#fff5e4;--manual-warning-ink:#80551c;
+  width:fit-content;max-width:min(100%,680px);padding:18px 20px;background:var(--surface);border-radius:18px;
+  box-shadow:0 4px 18px rgba(34,24,63,.045);animation:atlas-manual-enter .24s ease-out both;
+}
+html[data-atlas-theme="dark"] .atlas-ai-bubble.atlas-manual-reply{
+  --manual-accent:var(--violet);--manual-accent-soft:var(--lavender);--manual-tip-bg:var(--atlas-green-surface);--manual-tip-ink:var(--green);
+  --manual-warning-bg:var(--atlas-amber-surface);--manual-warning-ink:var(--amber);
+}
+.atlas-manual-reply .atlas-manual-heading{display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.atlas-manual-reply .atlas-manual-symbol{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:9px;background:var(--manual-accent-soft);color:var(--manual-accent);font-size:16px;line-height:1}
+.atlas-manual-reply .atlas-manual-title{margin:0;color:var(--text);font-size:15px;font-weight:750;letter-spacing:-.015em;line-height:1.35}
+.atlas-manual-reply .atlas-manual-intro{margin:0 0 13px;color:var(--muted);line-height:1.55}
+.atlas-manual-reply strong{font-weight:730;color:var(--text)}
+.atlas-manual-reply .atlas-manual-paragraph+.atlas-manual-paragraph{margin-top:8px}
+.atlas-manual-reply .atlas-manual-steps{display:grid;gap:11px;list-style:none;margin:12px 0 0;padding:0}
+.atlas-manual-reply .atlas-manual-step{display:flex;align-items:flex-start;gap:10px;margin:0;padding:0;line-height:1.55}
+.atlas-manual-reply .atlas-manual-step-number{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:var(--manual-accent-soft);color:var(--manual-accent);font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.atlas-manual-reply .atlas-manual-step-text{min-width:0;padding-top:1px}
+.atlas-manual-reply .atlas-manual-note{margin-top:15px;padding:11px 13px;border-radius:12px;background:var(--manual-tip-bg);color:var(--manual-tip-ink)}
+.atlas-manual-reply .atlas-manual-note-important{background:var(--manual-warning-bg);color:var(--manual-warning-ink)}
+.atlas-manual-reply .atlas-manual-note-title{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:12px}
+.atlas-manual-reply .atlas-manual-note-icon{display:grid;place-items:center;width:17px;height:17px;flex:none;border:1px solid currentColor;border-radius:50%;font-size:11px;font-weight:800;line-height:1}
+.atlas-manual-reply .atlas-manual-note strong{color:inherit}
+.atlas-manual-reply .atlas-manual-note p{font-size:12px;line-height:1.55}
+@keyframes atlas-manual-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .atlas-ai-bubble.atlas-manual-reply{padding:13px 12px;border-radius:15px;max-width:100%;font-size:12px}
+  .atlas-manual-reply .atlas-manual-title{font-size:14px}
+  .atlas-manual-reply .atlas-manual-steps{gap:9px}
+  .atlas-manual-reply .atlas-manual-step{gap:8px}
+  .atlas-manual-reply .atlas-manual-step-number{width:21px;height:21px}
+  .atlas-manual-reply .atlas-manual-note{padding:10px;margin-top:12px}
+  .atlas-manual-reply .atlas-manual-note p{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.atlas-ai-bubble.atlas-manual-reply{animation:none}}
+
+
+/* Dark Mode Refinement: same geometry, controls and hierarchy as light mode.
+   Neutral surfaces gain lightness with elevation; accent colors carry meaning. */
+html[data-atlas-theme="dark"] .atlas-theme-toggle:focus-visible{outline-color:var(--atlas-focus)}
+html[data-atlas-theme="dark"] .btn.dark,
+html[data-atlas-theme="dark"] .atlas-install-button,
+html[data-atlas-theme="dark"] .atlas-ai-inputline button,
+html[data-atlas-theme="dark"] .atlas-ai-expense-confirm,
+html[data-atlas-theme="dark"] .atlas-help-dialog-close,
+html[data-atlas-theme="dark"] .atlas-push-invite-actions .btn.dark{
+  background:var(--atlas-action);color:var(--atlas-action-ink);border-color:var(--atlas-action);box-shadow:0 5px 17px #0003
+}
+html[data-atlas-theme="dark"] .btn.dark:hover,
+html[data-atlas-theme="dark"] .atlas-ai-inputline button:hover,
+html[data-atlas-theme="dark"] .atlas-help-dialog-close:hover{background:var(--atlas-action-hover)}
+html[data-atlas-theme="dark"] .btn.secondary,
+html[data-atlas-theme="dark"] .btn.ghost{background:var(--surface2);color:var(--text);border-color:var(--line)}
+html[data-atlas-theme="dark"] .text-link,
+html[data-atlas-theme="dark"] .link-action,
+html[data-atlas-theme="dark"] .table-scroll .link-action,
+html[data-atlas-theme="dark"] .atlas-ai-clear,
+html[data-atlas-theme="dark"] .atlas-notification-item-actions a,
+html[data-atlas-theme="dark"] .atlas-notification-item-actions button,
+html[data-atlas-theme="dark"] .finance-schedule-details>summary,
+html[data-atlas-theme="dark"] .expense-due-reset{color:var(--violet)}
+html[data-atlas-theme="dark"] .table-scroll .link-action.success-text,
+html[data-atlas-theme="dark"] .amount-positive,
+html[data-atlas-theme="dark"] .atlas-ai-statement-positive{color:var(--green)!important}
+html[data-atlas-theme="dark"] .table-scroll .link-action.danger,
+html[data-atlas-theme="dark"] .atlas-ai-statement-negative,
+html[data-atlas-theme="dark"] .atlas-v2-negative{color:var(--red)!important}
+html[data-atlas-theme="dark"] .table-scroll .amount-negative{color:var(--text)!important}
+html[data-atlas-theme="dark"] .validation,
+html[data-atlas-theme="dark"] .validation-summary-errors,
+html[data-atlas-theme="dark"] .field-validation-error{color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-balance{background:linear-gradient(112deg,#18191d 0%,#202126 67%,#27282e 100%);border-color:var(--line);color:var(--text)}
+@supports (background:linear-gradient(90deg in oklch,#18191d,#27282e)){
+  html[data-atlas-theme="dark"] .atlas-v2-balance{background:linear-gradient(112deg in oklch,#18191d 0%,#202126 67%,#27282e 100%)}
+}
+html[data-atlas-theme="dark"] .atlas-v2-balance-icon,
+html[data-atlas-theme="dark"] .atlas-v2-analysis-icon,
+html[data-atlas-theme="dark"] .atlas-v2-accumulated{background:var(--surface2);border-color:var(--line);color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-v2-balance-watermark{opacity:.32}
+html[data-atlas-theme="dark"] .atlas-v2-finance-revenue,
+html[data-atlas-theme="dark"] .atlas-v2-finance-expense,
+html[data-atlas-theme="dark"] .atlas-v2-pending,
+html[data-atlas-theme="dark"] .atlas-v2-analysis{background:var(--surface);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-revenue{color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-expense{color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-revenue .atlas-v2-finance-icon{background:var(--atlas-green-surface);color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-finance-expense .atlas-v2-finance-icon{background:var(--atlas-red-surface);color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-icon{background:var(--atlas-amber-surface);color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-v2-analysis>summary{background:var(--surface2)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-row{border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-v2-pending-copy strong,
+html[data-atlas-theme="dark"] .atlas-v2-analysis-title strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-v2-chevron,
+html[data-atlas-theme="dark"] .atlas-v2-muted-link,
+html[data-atlas-theme="dark"] .atlas-v2-selected-links a{color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-v2-year-card,
+html[data-atlas-theme="dark"] .atlas-v2-category-card,
+html[data-atlas-theme="dark"] .atlas-v2-selected-month{background:var(--surface2);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-v2-legend-revenue,
+html[data-atlas-theme="dark"] .atlas-v2-category-track>span{background:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-legend-expense{background:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-legend-result{background:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .atlas-v2-bar-income{fill:var(--green)}
+html[data-atlas-theme="dark"] .atlas-v2-bar-expense{fill:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-result-line{stroke:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .atlas-v2-result-point{fill:var(--surface2);stroke:var(--atlas-chart-result)}
+html[data-atlas-theme="dark"] .atlas-v2-result-point.negative{stroke:var(--red)}
+html[data-atlas-theme="dark"] .atlas-v2-month-group:focus-visible .atlas-v2-month-hit{fill:var(--lavender);stroke:var(--atlas-focus)}
+html[data-atlas-theme="dark"] .atlas-v2-category-track{background:var(--atlas-elevated)}
+html[data-atlas-theme="dark"] .atlas-v2-empty,
+html[data-atlas-theme="dark"] .atlas-v2 .atlas-v2-quick .atlas-quick-label,
+html[data-atlas-theme="dark"] .atlas-notification-read,
+html[data-atlas-theme="dark"] .atlas-notification-pagination span,
+html[data-atlas-theme="dark"] .atlas-notification-action-feedback{color:var(--muted)}
+html[data-atlas-theme="dark"] .atlas-notification-symbol{background:var(--atlas-green-surface);color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-notification-symbol.expense{background:var(--lavender);color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-notification-symbol.urgent{background:var(--atlas-red-surface);color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-notification-badge{background:var(--red);color:var(--atlas-action-ink)}
+html[data-atlas-theme="dark"] .atlas-notification-unread-dot{background:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-notification-disable:hover{background:var(--atlas-red-surface);color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-push-invite-symbol,
+html[data-atlas-theme="dark"] .atlas-ai-symbol,
+html[data-atlas-theme="dark"] .atlas-ai-assistant-icon{background:var(--lavender);color:var(--violet)}
+html[data-atlas-theme="dark"] .atlas-ai-message.user .atlas-ai-bubble{background:var(--atlas-elevated);border-color:var(--line);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-ai-bubble.atlas-manual-reply{background:var(--surface2);border-color:var(--line)}
+html[data-atlas-theme="dark"] .atlas-ai-inputline:focus-within{border-color:var(--atlas-focus);box-shadow:0 0 0 2px #b6a5e32c}
+html[data-atlas-theme="dark"] .atlas-ai-notice{border-color:#584b37;border-left-color:var(--amber)}
+html[data-atlas-theme="dark"] .atlas-ai-expense-check input,
+html[data-atlas-theme="dark"] .expense-filter-checklist input[type=checkbox],
+html[data-atlas-theme="dark"] .atlas-notification-option input{accent-color:var(--atlas-focus)}
+html[data-atlas-theme="dark"] .atlas-ai-statement-scroll:focus-visible,
+html[data-atlas-theme="dark"] .atlas-ai-expense-field input:focus-visible,
+html[data-atlas-theme="dark"] .atlas-ai-expense-field select:focus-visible{outline-color:var(--atlas-focus)}
+html[data-atlas-theme="dark"] input:not([type=checkbox]):focus,
+html[data-atlas-theme="dark"] select:focus,
+html[data-atlas-theme="dark"] textarea:focus{border-color:var(--atlas-focus);box-shadow:0 0 0 3px #b6a5e32c}
+html[data-atlas-theme="dark"] .expense-due-card.selected{background:var(--surface2);border-color:var(--atlas-focus);box-shadow:inset 0 0 0 1px var(--atlas-focus)}
+html[data-atlas-theme="dark"] .expense-due-card.selected .expense-due-hint,
+html[data-atlas-theme="dark"] .expense-filter-choice>summary::after{color:var(--violet)}
+html[data-atlas-theme="dark"] .expense-filter-results-primary{background:var(--surface2)!important;border-color:var(--line)!important}
+html[data-atlas-theme="dark"] .expense-filter-results-primary strong{color:var(--text)}
+html[data-atlas-theme="dark"] .finance-date-preview>strong{color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-undo-button{border-color:#507460;color:var(--green)}
+html[data-atlas-theme="dark"] .atlas-undo-button:hover{background:#ffffff10}
+html[data-atlas-theme="dark"] .atlas-mobile-account-panel .atlas-account-logout{color:var(--red)}
+html[data-atlas-theme="dark"] .atlas-mobile-account-panel:not([hidden]){color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-profile-avatar{background:var(--atlas-elevated);color:var(--text)}
+html[data-atlas-theme="dark"] .atlas-ai-message.user .atlas-ai-bubble strong{color:inherit}

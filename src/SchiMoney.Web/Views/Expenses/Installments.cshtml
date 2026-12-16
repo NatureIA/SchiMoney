@@ -1,0 +1,85 @@
+@model InstallmentGroupInput
+@{
+    ViewData["Title"]="Gerenciar parcelamento";
+    var fmt=System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+}
+<div class="card form-card">
+  <div class="installment-summary">
+    <div><small>PARCELAS ATUAIS</small><strong>@Model.CurrentInstallments</strong></div>
+    <div><small>JÁ PAGAS (PROTEGIDAS)</small><strong>@Model.PaidCount</strong></div>
+    <div><small>VALOR JÁ PAGO</small><strong>@Model.PaidAmountTotal.ToString("C",fmt)</strong></div>
+  </div>
+  @if(Model.PaidCount>0){
+    <div class="notice-inline">
+      As parcelas pagas permanecem com seus valores, datas, descrições e status originais.
+      É possível atualizar apenas as pendentes, adicionar novas parcelas ou remover parcelas finais não pagas.
+      A quantidade não pode ser inferior à última parcela paga (@Model.LastPaidNumber).
+    </div>
+  }
+  <form asp-controller="Expenses" asp-action="SaveInstallments" asp-route-id="@Model.GroupId"
+        method="post" asp-antiforgery="true" class="finance-form" id="installmentGroupForm"
+        data-paid-count="@Model.PaidCount" data-last-paid="@Model.LastPaidNumber"
+        data-paid-total="@Model.PaidAmountTotal.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+        data-confirm="Confirma a atualização de todo o parcelamento? Parcelas pagas serão preservadas.">
+    <div asp-validation-summary="All" class="validation"></div>
+    <div class="field-grid">
+      <div class="field full">
+        <label asp-for="Description">Descrição da compra <b>*</b></label>
+        <input asp-for="Description" maxlength="250" required />
+      </div>
+      <div class="field">
+        <label asp-for="Category">Categoria <b>*</b></label>
+        <select asp-for="Category" id="categorySelect" required>
+          @foreach(var cat in Model.Categories){<option value="@cat">@cat</option>}
+          <option value="__new__">+ Criar nova categoria</option>
+        </select>
+      </div>
+      <div class="field conditional hidden" id="newCategoryField">
+        <label asp-for="NewCategory">Nova categoria</label>
+        <input asp-for="NewCategory" maxlength="100" />
+      </div>
+      <div class="field">
+        <label asp-for="ExpenseType">Tipo de despesa</label>
+        <select asp-for="ExpenseType"><option value="Fixa">Fixa</option><option value="Variável">Variável</option></select>
+      </div>
+      <div class="field">
+        <label asp-for="PaymentMethod">Forma de pagamento</label>
+        <select asp-for="PaymentMethod">@foreach(var p in new[]{"Pix","Dinheiro","Débito","Crédito","Transferência","Boleto"}){<option value="@p">@p</option>}</select>
+      </div>
+      <div class="field">
+        <label asp-for="Amount">Valor por parcela <b>*</b></label>
+        <div class="currency-input"><span>R$</span><input asp-for="Amount" type="text" inputmode="decimal" autocomplete="off" data-money-input maxlength="48" placeholder="Ex.: 1.250,50" required /></div>
+        <small class="field-help">Informe o valor de cada parcela (ex.: 1250,50). Parcelas pagas não serão recalculadas.</small><span asp-validation-for="Amount" class="validation"></span>
+      </div>
+      <div class="field">
+        <label asp-for="Installments">Quantidade total de parcelas <b>*</b></label>
+        <input asp-for="Installments" type="number" min="1" max="120" required />
+        <small class="field-help">De 1 a 120. O sistema criará ou removerá parcelas pendentes automaticamente.</small>
+      </div>
+      <div class="field">
+        <label asp-for="ReferenceDate">Data de referência</label>
+        <input asp-for="ReferenceDate" type="date" min="2000-01-01" max="2100-12-31" />
+        @if(!Model.ReferenceDate.HasValue){<small class="field-help">Não informado. Informe a data da compra, se souber.</small>}
+        <span asp-validation-for="ReferenceDate" class="validation"></span>
+      </div>
+      <div class="field">
+        <label asp-for="FirstDueDate">Data de vencimento (opcional)</label>
+        <input asp-for="FirstDueDate" type="date" />
+        <small class="field-help">Os vencimentos das demais parcelas seguem mensalmente. Parcelas já pagas não são alteradas.</small>
+      </div>
+      <div class="field full">
+        <label asp-for="Notes">Observações</label>
+        <textarea asp-for="Notes" rows="3" maxlength="1000"></textarea>
+      </div>
+    </div>
+    <div class="installment-preview" aria-live="polite">
+      <div><small>TOTAL DO PARCELAMENTO APÓS A ALTERAÇÃO</small><strong id="installmentPreviewTotal">—</strong></div>
+      <p id="installmentPreviewDescription" class="muted"></p>
+    </div>
+    <div class="notice-inline">Todas as mudanças serão aplicadas em uma única transação no banco e registradas no histórico de auditoria. Pagamentos anteriores são preservados.</div>
+    <div class="form-actions">
+      <a class="btn ghost" asp-action="Index">Cancelar</a>
+      <button class="btn dark" type="submit">Salvar parcelamento completo</button>
+    </div>
+  </form>
+</div>

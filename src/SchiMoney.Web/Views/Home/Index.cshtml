@@ -1,37 +1,251 @@
+@model DashboardVm
 @{
-    ViewData["Title"] = "Escolha seu ambiente";
+  ViewData["Title"]="Visão geral";
+  var pt=CultureInfo.GetCultureInfo("pt-BR");
+  var selected=new DateTime(Model.Year,Model.Month==0?1:Model.Month,1);
+  var previous=selected.AddMonths(-1);
+  var following=selected.AddMonths(1);
+  var overdueExpenses=Model.Alerts.FirstOrDefault(x=>x.Key=="expense-late");
+  var overdueRevenues=Model.Alerts.FirstOrDefault(x=>x.Key=="revenue-late");
+  var lateExpenseCount=overdueExpenses?.Count??0;
+  var lateRevenueCount=overdueRevenues?.Count??0;
+  var allPending=Model.Alerts.Where(x=>x.Count>0).ToList();
+  var totalOverdue=lateExpenseCount+lateRevenueCount;
+  var annual=Model.AnnualHistory;
+  var annualMaximum=Math.Max(1m,annual.Max(x=>Math.Max(x.Income,Math.Max(x.Expense,x.Result))));
+  var annualMinimum=Math.Min(0m,annual.Min(x=>x.Result));
+  var annualRange=Math.Max(1m,annualMaximum-annualMinimum);
+  decimal PlotY(decimal amount)=>16m+(annualMaximum-amount)/annualRange*174m;
+  string Coordinate(decimal amount)=>amount.ToString("0.##",CultureInfo.InvariantCulture);
+  var baseline=PlotY(0m);
+  var resultPoints=string.Join(" ",annual.Select((point,index)=>
+      Coordinate(49m+95m*index)+","+Coordinate(PlotY(point.Result))));
+  var selectedAnnualIndex=Model.Month>0?Model.Month-1:
+      (Model.Year==Model.Today.Year?Model.Today.Month-1:11);
+  var selectedAnnual=annual[selectedAnnualIndex];
+  var previousActivity=Model.History.TakeLast(6).ToList();
+  string Spark(IEnumerable<decimal> series) {
+    var values=series.ToList();
+    if(values.Count==0)return "0,40 100,40";
+    var floor=values.Min();
+    var spread=Math.Max(1m,values.Max()-floor);
+    return string.Join(" ",values.Select((value,index)=>
+      Coordinate(values.Count==1?50m:index*100m/(values.Count-1))+","+
+      Coordinate(43m-(value-floor)/spread*30m)));
+  }
+  var revenueSpark=Spark(previousActivity.Select(x=>x.Income));
+  var expenseSpark=Spark(previousActivity.Select(x=>x.Expense));
 }
-<div class="module-screen">
-    <div class="module-top">
-        <div class="brand brand-large"><span class="brand-mark">S</span><span>SchiMoney</span></div>
-        <form asp-controller="Account" asp-action="Logout" method="post"><button class="ghost-btn" type="submit">Sair</button></form>
+<div class="atlas-overview atlas-v2" id="atlasOverview">
+  <div class="atlas-overview-head atlas-v2-head">
+    <div class="atlas-period-controls" aria-label="Período de referência">
+      @if(Model.FullYear){
+        @if(Model.Year>2000){<a asp-action="Index" asp-route-year="@(Model.Year-1)" asp-route-month="0" aria-label="Ano anterior">‹</a>}
+      }else{
+        @if(previous.Year>=2000){<a asp-action="Index" asp-route-year="@previous.Year" asp-route-month="@previous.Month" aria-label="Mês anterior">‹</a>}
+      }
+      <strong>@Model.PeriodLabel</strong>
+      <details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: período de referência">?</summary><div class="atlas-help-panel">As receitas e despesas deste resumo são agrupadas pela data de referência do lançamento. A previsão de pagamento ou recebimento pode ser diferente.</div></details>
+      @if(Model.FullYear){
+        @if(Model.Year<2099){<a asp-action="Index" asp-route-year="@(Model.Year+1)" asp-route-month="0" aria-label="Próximo ano">›</a>}
+      }else{
+        @if(following.Year<=2100){<a asp-action="Index" asp-route-year="@following.Year" asp-route-month="@following.Month" aria-label="Próximo mês">›</a>}
+      }
     </div>
-
-    <div class="module-hero">
-        <span class="eyebrow">Seu dinheiro, com clareza.</span>
-        <h1>Qual ambiente você quer acessar?</h1>
-        <p>Pessoal e Barbearia são módulos independentes. Cada um possui seus próprios dados, regras e indicadores.</p>
+    <div class="atlas-overview-shortcuts atlas-v2-shortcuts">
+      <a asp-action="Index" asp-route-year="@Model.Today.Year" asp-route-month="@Model.Today.Month" class="atlas-small-link" aria-current="@(!Model.FullYear&&Model.Month==Model.Today.Month&&Model.Year==Model.Today.Year?"page":null)">Mês atual</a>
+      <a asp-action="Index" asp-route-year="@Model.Year" asp-route-month="0" class="atlas-small-link" aria-current="@(Model.FullYear?"page":null)">Ano inteiro</a>
     </div>
+  </div>
 
-    <div class="module-grid">
-        <a class="module-card personal-card" asp-area="Personal" asp-controller="Dashboard" asp-action="Index">
-            <div class="module-card-icon">P</div>
-            <div>
-                <span class="eyebrow">Módulo</span>
-                <h2>Pessoal</h2>
-                <p>Receitas, despesas, compromissos, categorias e visão clara da sua vida financeira.</p>
+  <nav class="atlas-quick-actions atlas-v2-quick" aria-label="Registrar movimentação">
+    <span class="atlas-quick-label">REGISTRAR MOVIMENTAÇÃO</span>
+    <div class="atlas-quick-links">
+      <a asp-controller="Expenses" asp-action="Create" class="btn dark atlas-quick-link"><span aria-hidden="true">＋</span> Nova despesa</a>
+      <a asp-controller="Revenue" asp-action="Create" class="btn ghost atlas-quick-link"><span aria-hidden="true">＋</span> Nova receita</a>
+    </div>
+  </nav>
+
+  <section class="atlas-v2-balance" aria-label="Resultado financeiro do período">
+    <span class="atlas-v2-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></span>
+    <div class="atlas-v2-balance-content">
+      <span class="atlas-v2-kicker">Resultado do período</span>
+      <strong class="@(Model.Profit<0?"atlas-v2-negative":null)">@Model.Profit.ToString("C",pt)</strong>
+      <small>Receitas registradas menos despesas registradas</small>
+    </div>
+    <svg class="atlas-v2-balance-watermark" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 92 C45 90 47 66 88 70 S151 44 185 51 S253 6 320 12 L320 100 L0 100 Z" fill="#b6aaff" fill-opacity=".28"/>
+    </svg>
+  </section>
+
+  <div class="atlas-v2-summary" aria-label="Resumo de receitas e despesas">
+    <a asp-controller="Revenue" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month" class="atlas-v2-finance-card atlas-v2-finance-revenue">
+      <span class="atlas-v2-finance-icon" aria-hidden="true">↑</span>
+      <span class="atlas-v2-finance-content"><span class="atlas-v2-kicker">Receitas</span><strong>@Model.Revenue.ToString("C",pt)</strong><small>Registradas no período</small></span>
+      <svg class="atlas-v2-sparkline" viewBox="0 0 100 55" preserveAspectRatio="none" aria-hidden="true"><polyline points="@revenueSpark"/></svg>
+    </a>
+    @if(!Model.FullYear){
+      <a asp-controller="Expenses" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month" class="atlas-v2-finance-card atlas-v2-finance-expense">
+        <span class="atlas-v2-finance-icon" aria-hidden="true">↓</span>
+        <span class="atlas-v2-finance-content"><span class="atlas-v2-kicker">Despesas</span><strong>@Model.Expenses.ToString("C",pt)</strong><small>Pagas e pendentes</small></span>
+        <svg class="atlas-v2-sparkline" viewBox="0 0 100 55" preserveAspectRatio="none" aria-hidden="true"><polyline points="@expenseSpark"/></svg>
+      </a>
+    }else{
+      <div class="atlas-v2-finance-card atlas-v2-finance-expense">
+        <span class="atlas-v2-finance-icon" aria-hidden="true">↓</span>
+        <span class="atlas-v2-finance-content"><span class="atlas-v2-kicker">Despesas</span><strong>@Model.Expenses.ToString("C",pt)</strong><small>Total do ano selecionado</small></span>
+        <svg class="atlas-v2-sparkline" viewBox="0 0 100 55" preserveAspectRatio="none" aria-hidden="true"><polyline points="@expenseSpark"/></svg>
+      </div>
+    }
+  </div>
+
+  <section class="atlas-v2-accumulated" aria-label="Resultado acumulado">
+    <div class="atlas-help-row">
+      <span class="atlas-v2-kicker">Resultado acumulado</span>
+      <details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: resultado acumulado">?</summary><div class="atlas-help-panel">Soma das receitas menos as despesas desde o primeiro registro até o fim do período selecionado. Não é o saldo da conta bancária.</div></details>
+    </div>
+    <strong class="@(Model.AccumulatedResult<0?"atlas-v2-negative":null)">@Model.AccumulatedResult.ToString("C",pt)</strong>
+  </section>
+
+  <details class="atlas-v2-pending">
+    <summary>
+      <span class="atlas-v2-pending-icon" aria-hidden="true">!</span>
+      <span class="atlas-v2-pending-copy">
+        <strong>Pendências @(totalOverdue>0?$"({totalOverdue})":"")</strong>
+        <small>@(totalOverdue>0?$"{lateExpenseCount} despesa(s) vencida(s) e {lateRevenueCount} recebimento(s) atrasado(s)":
+           allPending.Count>0?"Sem atrasos. Existem compromissos previstos nos próximos 7 dias.":"Nenhuma pendência vencida no momento.")</small>
+      </span>
+      <span class="atlas-v2-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="atlas-v2-pending-body">
+      @if(allPending.Count==0){
+        <p>Você não possui compromissos vencidos ou previstos para os próximos 7 dias.</p>
+      }else{
+        @foreach(var alert in allPending){
+          <div class="atlas-v2-pending-row">
+            <span>@alert.Label <small>@alert.Count lançamento(s)</small></span>
+            <strong>@alert.Amount.ToString("C",pt)</strong>
+          </div>
+        }
+        <a asp-controller="Notifications" asp-action="Index" class="atlas-v2-muted-link">Ver Central de Notificações <span aria-hidden="true">↗</span></a>
+      }
+    </div>
+  </details>
+
+  <details class="atlas-v2-analysis" open>
+    <summary>
+      <span class="atlas-v2-analysis-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20v-7M12 20V8M19 20V3"/></svg></span>
+      <span class="atlas-v2-analysis-title"><strong>Analisar minhas finanças</strong><small>Receitas, despesas e resultado em cada mês do ano</small></span>
+      <span class="atlas-v2-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="atlas-v2-analysis-body">
+      <div class="atlas-v2-analysis-grid">
+        <section class="atlas-v2-year-card" aria-labelledby="atlasV2YearTitle">
+          <div class="atlas-v2-card-top">
+            <div><span class="atlas-v2-eyebrow">EVOLUÇÃO FINANCEIRA</span><h2 id="atlasV2YearTitle">Janeiro a dezembro de @Model.Year</h2></div>
+            <span class="atlas-v2-year-context">Registros por mês de referência</span>
+          </div>
+          <div class="atlas-v2-legend" aria-label="Legenda do gráfico">
+            <span><i class="atlas-v2-legend-revenue"></i>Receitas</span>
+            <span><i class="atlas-v2-legend-expense"></i>Despesas</span>
+            <span><i class="atlas-v2-legend-result"></i>Resultado</span>
+          </div>
+          <div class="atlas-v2-annual-scroll" role="region" aria-label="Gráfico de janeiro a dezembro, deslize para consultar todos os meses" tabindex="0">
+            <svg id="atlasV2AnnualChart" class="atlas-v2-annual-svg" viewBox="0 0 1160 240" role="group" aria-label="Comparação mensal de receitas, despesas e resultado">
+              <line x1="24" y1="@Coordinate(baseline)" x2="1150" y2="@Coordinate(baseline)" class="atlas-v2-zero-line"/>
+              @for(var i=0;i<annual.Count;i++){
+                var point=annual[i];
+                var x=49m+i*95m;
+                var incomeY=PlotY(point.Income);
+                var expenseY=PlotY(point.Expense);
+                var barIncome=baseline-incomeY;
+                var barExpense=baseline-expenseY;
+                <g class="atlas-v2-month-group @(i==selectedAnnualIndex?"is-selected":null)" data-atlas-annual-index="@i" tabindex="0" role="button"
+                   aria-label="@pt.DateTimeFormat.GetMonthName(point.Month) de @Model.Year: receitas @point.Income.ToString("C",pt), despesas @point.Expense.ToString("C",pt), resultado @point.Result.ToString("C",pt)">
+                  <rect class="atlas-v2-month-hit" x="@Coordinate(x-42m)" y="6" width="84" height="222" rx="9"/>
+                  <rect class="atlas-v2-bar-income" x="@Coordinate(x-29m)" y="@Coordinate(incomeY)" width="22" height="@Coordinate(Math.Max(0m,barIncome))" rx="3"/>
+                  <rect class="atlas-v2-bar-expense" x="@Coordinate(x+7m)" y="@Coordinate(expenseY)" width="22" height="@Coordinate(Math.Max(0m,barExpense))" rx="3"/>
+                  <text x="@Coordinate(x)" y="225" text-anchor="middle" class="atlas-v2-month-label">@point.Label</text>
+                </g>
+              }
+              <polyline points="@resultPoints" class="atlas-v2-result-line" aria-hidden="true"/>
+              @for(var i=0;i<annual.Count;i++){
+                var point=annual[i];var x=49m+i*95m;
+                <circle class="atlas-v2-result-point @(point.Result<0?"negative":null)" cx="@Coordinate(x)" cy="@Coordinate(PlotY(point.Result))" r="4" aria-hidden="true"/>
+              }
+            </svg>
+          </div>
+          <div class="atlas-v2-selected-month" id="atlasV2MonthDetail" aria-live="polite">
+            <div class="atlas-v2-selected-heading"><strong id="atlasV2SelectedLabel">@pt.DateTimeFormat.GetMonthName(selectedAnnual.Month) de @Model.Year</strong><span>Valores registrados</span></div>
+            <div class="atlas-v2-selected-figures">
+              <div><span>Receitas</span><strong id="atlasV2SelectedRevenue">@selectedAnnual.Income.ToString("C",pt)</strong></div>
+              <div><span>Despesas</span><strong id="atlasV2SelectedExpenses">@selectedAnnual.Expense.ToString("C",pt)</strong></div>
+              <div><span>Resultado</span><strong id="atlasV2SelectedResult" class="@(selectedAnnual.Result<0?"atlas-v2-negative":null)">@selectedAnnual.Result.ToString("C",pt)</strong></div>
             </div>
-            <span class="card-arrow">→</span>
-        </a>
-
-        <a class="module-card business-card" asp-area="Barbershop" asp-controller="Dashboard" asp-action="Index">
-            <div class="module-card-icon">B</div>
-            <div>
-                <span class="eyebrow">Módulo</span>
-                <h2>Barbearia</h2>
-                <p>Faturamento, vendas, despesas, serviços, margem, ticket médio e resultado operacional.</p>
+            <div class="atlas-v2-selected-links">
+              <a id="atlasV2RevenueLink" asp-controller="Revenue" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@selectedAnnual.Month">Ver receitas do mês</a>
+              <a id="atlasV2ExpensesLink" asp-controller="Expenses" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@selectedAnnual.Month">Ver despesas do mês</a>
             </div>
-            <span class="card-arrow">→</span>
-        </a>
+          </div>
+          <div id="atlasV2AnnualData" data-year="@Model.Year" data-initial-index="@selectedAnnualIndex" hidden>
+            @foreach(var point in annual){
+              <span data-month="@point.Month" data-label="@pt.DateTimeFormat.GetMonthName(point.Month)"
+                    data-revenue="@point.Income.ToString(CultureInfo.InvariantCulture)"
+                    data-expenses="@point.Expense.ToString(CultureInfo.InvariantCulture)"
+                    data-result="@point.Result.ToString(CultureInfo.InvariantCulture)"></span>
+            }
+          </div>
+          <p class="atlas-v2-finance-note">Dados registrados no ATLAS, recebidos/pagos ou pendentes. O resultado é receitas menos despesas; não representa o saldo bancário.</p>
+        </section>
+        <section class="atlas-v2-category-card" aria-labelledby="atlasV2CategoryTitle">
+          <div class="atlas-v2-card-top"><div><span class="atlas-v2-eyebrow">CUSTOS</span><h2 id="atlasV2CategoryTitle">Despesas por categoria</h2></div></div>
+          <p class="atlas-category-hint">Selecione uma categoria para ver suas despesas.</p>
+          <div id="atlasV2CategoryMonths" data-year="@Model.Year" data-details-url="@Url.Action("CategoryExpenses","Home")" aria-live="polite">
+            @foreach(var point in annual){
+              var categories=Model.AnnualCategories.TryGetValue(point.Month,out var monthlyCategories)
+                ?monthlyCategories:new List<NamedAmount>();
+              <div data-atlas-category-month="@point.Month" hidden="@(point.Month!=selectedAnnual.Month?"hidden":null)">
+                @if(categories.Count==0){
+                  <p class="atlas-v2-empty">Nenhuma despesa registrada no período selecionado.</p>
+                }else{
+                  <div class="atlas-v2-categories">
+                    @foreach(var category in categories){
+                      var percentage=point.Expense>0?Math.Min(100m,Math.Max(0m,category.Amount/point.Expense*100m)):0m;
+                      <button type="button" class="atlas-v2-category-row atlas-category-trigger" data-category="@category.Name" data-month="@point.Month" aria-haspopup="dialog" aria-controls="atlasCategoryDialog" aria-label="Ver despesas de @category.Name">
+                        <span class="atlas-v2-category-header"><span>@category.Name</span><strong>@category.Amount.ToString("C",pt)</strong><svg class="atlas-category-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+                        <span class="atlas-v2-category-track"><span style="width:@Coordinate(percentage)%"></span></span>
+                        <small>@percentage.ToString("N1",pt)% do total</small>
+                      </button>
+                    }
+                  </div>
+                }
+                <p class="atlas-v2-finance-note">Distribuição das despesas de @pt.DateTimeFormat.GetMonthName(point.Month) de @Model.Year.</p>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
     </div>
+  </details>
 </div>
+
+<dialog id="atlasCategoryDialog" class="atlas-category-dialog" aria-labelledby="atlasCategoryDialogTitle">
+  <header class="atlas-category-dialog-header">
+    <div class="atlas-category-handle" aria-hidden="true"></div>
+    <div class="atlas-category-dialog-heading">
+      <div><span class="atlas-v2-eyebrow">DETALHAMENTO DA CATEGORIA</span><h2 id="atlasCategoryDialogTitle"></h2><p id="atlasCategoryDialogPeriod"></p></div>
+      <button type="button" class="atlas-category-close" id="atlasCategoryClose" aria-label="Fechar detalhamento" autofocus>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="atlas-category-dialog-body">
+    <p id="atlasCategoryStatus" class="atlas-category-status" role="status" aria-live="polite"></p>
+    <button type="button" class="btn secondary" id="atlasCategoryRetry" hidden>Tentar novamente</button>
+    <section class="atlas-category-total" id="atlasCategoryTotalBox" hidden aria-label="Resumo da categoria">
+      <small>Total da categoria</small><strong id="atlasCategoryTotal"></strong><span id="atlasCategoryCount"></span>
+    </section>
+    <ul id="atlasCategoryEntries" class="atlas-category-entries" aria-label="Despesas da categoria"></ul>
+  </div>
+  <footer class="atlas-category-dialog-footer"><button type="button" class="btn secondary" id="atlasCategoryDone">Fechar</button></footer>
+</dialog>

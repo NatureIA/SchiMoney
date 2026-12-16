@@ -1,0 +1,211 @@
+@using Microsoft.AspNetCore.Http
+@model ExpenseListVm
+@{ ViewData["Title"]="Despesas"; var competenceLabel=new DateTime(Model.Year!.Value,Model.Month!.Value,1).ToString("MMMM yyyy",CultureInfo.GetCultureInfo("pt-BR")); }
+
+<style>
+  .expense-bulk-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin:0 26px 17px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+  .expense-bulk-selection,.expense-bulk-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  .expense-bulk-all{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer}
+  .expense-bulk-all input,.expense-bulk-check{width:17px;height:17px;accent-color:var(--violet);cursor:pointer;flex:none}
+  #expense-bulk-count{font-size:11px;color:var(--muted)}
+  .expense-bulk-actions .btn{padding:10px 14px}
+  .expense-bulk-actions .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .table-scroll th.expense-bulk-select-col,.table-scroll td.expense-bulk-select-col{width:55px;min-width:55px;text-align:center;padding-left:18px;padding-right:4px}
+  .table-scroll tbody tr.expense-bulk-selected{background:#f4f1ff}
+  @@media(max-width:760px){
+    .expense-bulk-toolbar{margin:0 12px 8px;padding:13px;align-items:stretch;flex-direction:column}
+    .expense-bulk-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .expense-bulk-actions .btn{min-width:0;white-space:normal;line-height:1.25;min-height:44px}
+    .mobile-transaction-table tbody td.expense-bulk-select-col{width:100%;order:-1;display:flex;justify-content:flex-start;align-items:center;gap:10px;text-align:left;padding:0 0 10px}
+    .mobile-transaction-table tbody td.expense-bulk-select-col::before{content:"Selecionar";flex:0 0 auto}
+    .mobile-transaction-table tbody tr.expense-bulk-selected{background:#f4f1ff}
+  }
+</style>
+<section class="expense-due-section" aria-label="Central de vencimentos">
+  <div class="expense-due-heading">
+    <div class="expense-due-title"><h3>Vencimentos</h3><span class="expense-due-period">@competenceLabel</span></div>
+    <div class="expense-due-actions"><a class="expense-due-reset" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month">Ver todas do mês</a><a class="btn dark" asp-action="Create">+ Nova despesa</a></div>
+  </div>
+  <div class="expense-due-grid">
+  @foreach(var bucket in Model.DueBuckets){
+    var active=Model.DueGroup==bucket.Key;
+    // Keep every multi-selection when a due-date shortcut is clicked.
+    // The shortcut itself always selects pending expenses.
+    var query=new List<KeyValuePair<string,string?>>{
+      new("year",Model.Year?.ToString()),new("month",Model.Month?.ToString()),
+      new("search",Model.Search),new("dueGroup",active?null:bucket.Key),
+      new("statuses","pending")
+    };
+    if(Model.CategoryFilterActive){
+      query.Add(new("categorySelection","true"));
+      foreach(var value in Model.SelectedCategories)query.Add(new("selectedCategories",value));
+    }
+    foreach(var value in Model.SelectedExpenseTypes)query.Add(new("expenseTypes",value));
+    foreach(var value in Model.SelectedPaymentMethods)query.Add(new("paymentMethods",value));
+    var cardUrl=(Url.Action("Index","Expenses")??"/Expenses")+QueryString.Create(query).ToString();
+    <a href="@cardUrl" class="expense-due-card @(active?"selected":"")" aria-current="@(active?"true":null)">
+      <span class="expense-due-label">@bucket.Label</span>
+      <strong class="expense-due-count">@bucket.Count</strong>
+      <span class="expense-due-amount">@bucket.Amount.ToString("C")</span>
+      <span class="expense-due-hint">@(active?"Filtro ativo":"Ver despesas") <span aria-hidden="true">↗</span></span>
+    </a>
+  }
+  </div>
+</section>
+@{ var extraFiltersActive=!string.IsNullOrWhiteSpace(Model.Search)||Model.SelectedStatuses.Count>0||
+   Model.CategoryFilterActive||
+   Model.SelectedExpenseTypes.Count>0||Model.SelectedPaymentMethods.Count>0||
+   !string.IsNullOrWhiteSpace(Model.DueGroup); }
+<details class="expense-filter-disclosure">
+  <summary class="expense-filter-trigger"><span class="expense-filter-trigger-name"><span class="expense-filter-trigger-icon" aria-hidden="true">☷</span> <span class="expense-filter-closed-label">Exibir filtros</span><span class="expense-filter-open-label">Ocultar filtros</span></span>@if(extraFiltersActive){<span class="expense-filter-active">Filtros ativos</span>}<span class="expense-filter-chevron" aria-hidden="true">⌄</span></summary>
+  <form method="get" class="card filter-card">
+    <input type="hidden" name="dueGroup" value="@Model.DueGroup" />
+    <div class="filter-grid expense-filter-multi-grid">
+      <div class="field"><label for="expense-search">Pesquisar</label><input id="expense-search" name="search" value="@Model.Search" placeholder="Descrição" /></div>
+      <div class="field">
+        <details class="expense-filter-choice">
+          <summary>Status <span>@(Model.SelectedStatuses.Count==0?"Todos":$"{Model.SelectedStatuses.Count} selecionado(s)")</span></summary>
+          <div class="expense-filter-choice-panel">
+            <p>Sem marcações: todos os status.</p>
+            <div class="expense-filter-checklist">
+              <label><input type="checkbox" name="statuses" value="paid" checked="@(Model.SelectedStatuses.Contains("paid"))" /> Pago</label>
+              <label><input type="checkbox" name="statuses" value="pending" checked="@(Model.SelectedStatuses.Contains("pending"))" /> Pendente</label>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="field">
+        <details class="expense-filter-choice" id="expense-category-filter">
+          <summary>Categorias <span id="expense-category-summary" aria-live="polite">@(Model.SelectedCategories.Count==0?"Nenhuma selecionada":Model.SelectedCategories.Count==Model.Categories.Count?"Todas selecionadas":$"{Model.SelectedCategories.Count} selecionada(s)")</span></summary>
+          <div class="expense-filter-choice-panel">
+            <input type="hidden" name="categorySelection" value="true" />
+            <div class="expense-filter-checklist">
+              <label><input id="expense-category-all" type="checkbox" checked="@(Model.Categories.Count>0&&Model.SelectedCategories.Count==Model.Categories.Count)" disabled="@(Model.Categories.Count==0)" /> <strong>Selecionar todas</strong></label>
+              @foreach(var cat in Model.Categories){
+                <label><input type="checkbox" name="selectedCategories" value="@cat" checked="@(Model.SelectedCategories.Contains(cat))" /> @cat</label>
+              }
+              @if(Model.Categories.Count==0){<p>Nenhuma categoria cadastrada.</p>}
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="field">
+        <details class="expense-filter-choice">
+          <summary>Tipo de despesa <span>@(Model.SelectedExpenseTypes.Count==0?"Todos":$"{Model.SelectedExpenseTypes.Count} selecionado(s)")</span></summary>
+          <div class="expense-filter-choice-panel">
+            <p>Sem marcações: fixas e variáveis.</p>
+            <div class="expense-filter-checklist">
+              @foreach(var type in new[]{"Fixa","Variável"}){
+                <label><input type="checkbox" name="expenseTypes" value="@type" checked="@(Model.SelectedExpenseTypes.Contains(type))" /> @type</label>
+              }
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="field">
+        <details class="expense-filter-choice">
+          <summary>Formas de pagamento <span>@(Model.SelectedPaymentMethods.Count==0?"Todas":$"{Model.SelectedPaymentMethods.Count} selecionada(s)")</span></summary>
+          <div class="expense-filter-choice-panel">
+            <p>Sem marcações: todas as formas de pagamento.</p>
+            <div class="expense-filter-checklist">
+              @foreach(var method in new[]{"Pix","Dinheiro","Débito","Crédito","Transferência","Boleto"}){
+                <label><input type="checkbox" name="paymentMethods" value="@method" checked="@(Model.SelectedPaymentMethods.Contains(method))" /> @method</label>
+              }
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="field"><label for="expense-year">Ano de referência</label><input id="expense-year" name="year" type="number" min="2000" max="2100" value="@Model.Year" required /></div>
+      <div class="field"><div class="atlas-help-row"><label for="expense-month">Mês de referência</label><details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: mês de referência">?</summary><div class="atlas-help-panel">É o mês ao qual a receita ou despesa pertence, mesmo que o pagamento aconteça em outra data. Este filtro não altera os lançamentos.</div></details></div><select id="expense-month" name="month" required>@for(var i=1;i<=12;i++){<option value="@i" selected="@(Model.Month==i)">@CultureInfo.GetCultureInfo("pt-BR").DateTimeFormat.GetMonthName(i)</option>}</select></div>
+    </div>
+    <p class="expense-filter-hint">Você pode combinar filtros e marcar várias opções. Apenas as categorias selecionadas entram no resultado.</p>
+    <div class="filter-actions"><button class="btn dark" type="submit">Aplicar filtros</button><a class="btn ghost" asp-action="Index">Mês atual / Limpar tudo</a></div>
+  </form>
+</details>
+<section class="expense-filter-results" aria-label="Resumo das despesas filtradas">
+  <div class="expense-filter-results-primary"><small>Total das despesas filtradas</small><strong>@Model.FilteredTotal.ToString("C")</strong><span>@Model.FilteredCount @(Model.FilteredCount==1?"despesa encontrada":"despesas encontradas")</span></div>
+  <div class="expense-filter-results-detail"><small>Pagas</small><strong>@Model.FilteredPaidTotal.ToString("C")</strong></div>
+  <div class="expense-filter-results-detail"><small>Pendentes</small><strong>@Model.FilteredPendingTotal.ToString("C")</strong></div>
+</section>
+<section class="card table-card"><div class="card-title"><div><div class="eyebrow">COMPROMISSOS</div><h3>Despesas registradas — @competenceLabel</h3></div><span class="card-meta">Exibindo @Model.Rows.Count de @Model.FilteredCount</span></div>
+@if(Model.Rows.Count>0){
+  <form id="expense-bulk-form" class="expense-bulk-toolbar" asp-controller="Expenses" asp-action="BulkUpdate" method="post" asp-antiforgery="true">
+    <input type="hidden" name="returnUrl" value="@(Context.Request.Path.ToString() + Context.Request.QueryString.ToString())" />
+    <div class="expense-bulk-selection">
+      <label class="expense-bulk-all"><input id="expense-select-all" type="checkbox" aria-label="Selecionar todas as despesas exibidas" /> Selecionar todas da lista</label>
+      <span id="expense-bulk-count" role="status" aria-live="polite">0 selecionadas</span>
+    </div>
+    <div class="expense-bulk-actions">
+      <button type="submit" class="btn dark small" name="operation" value="paid" disabled>Marcar como pagas</button>
+      <button type="submit" class="btn ghost small" name="operation" value="pending" disabled>Marcar como pendentes</button>
+    </div>
+  </form>
+}
+
+@if(Model.Rows.Count==0){<div class="empty-inline">Nenhuma despesa encontrada para os filtros selecionados.</div>}
+else{<div class="table-scroll mobile-transaction-scroll"><table class="mobile-transaction-table"><thead><tr><th class="expense-bulk-select-col">Selecionar</th><th>Descrição</th><th>Data de referência</th><th>Vencimento</th><th>Categoria</th><th>Pagamento</th><th>Tipo</th><th>Status</th><th class="align-right">Valor</th><th>Ações</th></tr></thead><tbody>
+@foreach(var row in Model.Rows){<tr><td class="expense-bulk-select-col" data-label="Selecionar"><input type="checkbox" class="expense-bulk-check expense-select" form="expense-bulk-form" name="ids" value="@row.Id" data-amount-cents="@decimal.ToInt64(row.Amount * 100m)" aria-label="Selecionar despesa @row.Description" /></td><td class="strong-cell mobile-entry-title" data-label="Descrição">@row.Description
+@if(row.InstallmentNumber.HasValue){<small class="subcell">Parcela @row.InstallmentNumber/@row.InstallmentTotal</small>}
+else if(row.RecurringSeriesId.HasValue){<small class="subcell">@(Model.ActiveSeries.Contains(row.RecurringSeriesId.Value)?"Repete mensalmente":"Repetição encerrada")</small>}
+</td><td data-label="Data de referência">@row.Date.ToString("dd/MM/yyyy")</td><td data-label="Vencimento">@(row.DueDate?.ToString("dd/MM/yyyy")??"Não informado")</td><td data-label="Categoria">@row.Category</td><td data-label="Pagamento">@row.PaymentMethod</td><td data-label="Tipo">@row.ExpenseType</td><td class="mobile-entry-status" data-label="Status"><span class="pill @(row.Paid?"paid":"pending")">@(row.Paid?"Pago":"Pendente")</span></td>
+<td class="align-right amount-negative mobile-entry-amount" data-label="Valor">@row.Amount.ToString("C")</td><td class="mobile-entry-actions" data-label="Ações"><div class="row-actions">
+@if(!row.Paid){<form asp-action="Pay" asp-route-id="@row.Id" method="post" asp-antiforgery="true" data-confirm="Esta despesa será marcada como paga e aparecerá entre as despesas quitadas. Você poderá desfazer depois. Confirmar?"><button class="link-action success-text" type="submit">Marcar como paga</button></form>}
+else{<form asp-action="UndoPay" asp-route-id="@row.Id" method="post" asp-antiforgery="true" data-confirm="Marcar a despesa como pendente novamente? Ela deixará de constar entre as despesas quitadas."><button class="link-action" type="submit">Marcar como pendente</button></form>}
+@if(row.InstallmentGroupId is Guid groupId){
+<a class="link-action" asp-action="Installments" asp-route-id="@groupId">Gerenciar parcelamento</a>
+}else{
+<a class="link-action" asp-action="Edit" asp-route-id="@row.Id">Editar</a>
+}
+@if(row.InstallmentGroupId is Guid){
+  @* Individual installment removal would corrupt the purchase. Use group editing. *@
+}else if(row.RecurringSeriesId is Guid sid){
+@if(Model.ActiveSeries.Contains(sid)){<form asp-action="End" asp-route-id="@sid" method="post" data-confirm="Parar lançamentos futuros? As despesas futuras desta repetição já criadas serão removidas. Os lançamentos anteriores serão preservados." ><button class="link-action danger">Parar lançamentos futuros</button></form>}
+}else{<form asp-action="Delete" asp-route-id="@row.Id" method="post" data-confirm="Excluir esta despesa?" ><button class="link-action danger">Excluir</button></form>}
+</div></td></tr>}
+</tbody></table></div>}
+</section>
+@section Scripts {
+<script>
+(() => {
+  const form = document.getElementById('expense-bulk-form');
+  if (!form) return;
+  const selectAll = document.getElementById('expense-select-all');
+  const checkboxes = Array.from(document.querySelectorAll('.expense-select'));
+  const countLabel = document.getElementById('expense-bulk-count');
+  const actions = Array.from(form.querySelectorAll('button[name="operation"]'));
+  function sync() {
+    const selected = checkboxes.filter(box => box.checked).length;
+    // Sum integer centavos to avoid floating-point rounding in the selection preview.
+    const cents = checkboxes.filter(box => box.checked)
+      .reduce((sum, box) => sum + BigInt(box.dataset.amountCents || '0'), 0n);
+    const formatted = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:0})
+      .format(cents / 100n) + ',' + String(cents % 100n).padStart(2, '0');
+    countLabel.textContent = selected + (selected === 1 ? ' selecionada' : ' selecionadas') + ' · R$ ' + formatted;
+    selectAll.checked = selected === checkboxes.length;
+    selectAll.indeterminate = selected > 0 && selected < checkboxes.length;
+    for (const button of actions) button.disabled = selected === 0;
+    for (const box of checkboxes) box.closest('tr')?.classList.toggle('expense-bulk-selected', box.checked);
+  }
+  selectAll.addEventListener('change', () => {
+    for (const box of checkboxes) box.checked = selectAll.checked;
+    sync();
+  });
+  for (const box of checkboxes) box.addEventListener('change', sync);
+  form.addEventListener('submit', (event) => {
+    const count = checkboxes.filter(box => box.checked).length;
+    const operation = event.submitter?.value;
+    if (!count || (operation !== 'paid' && operation !== 'pending')) {
+      event.preventDefault();
+      return;
+    }
+    const action = operation === 'paid' ? 'pagas' : 'pendentes';
+    if (!window.confirm('Deseja marcar ' + count + ' despesa(s) selecionada(s) como ' + action + '? Somente as ocorrências selecionadas serão alteradas.')) {
+      event.preventDefault();
+      return;
+    }
+    form.dataset.submitting = 'true';
+  });
+  sync();
+})();
+</script>
+}

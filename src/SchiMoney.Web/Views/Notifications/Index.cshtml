@@ -1,0 +1,116 @@
+@model AtlasNotificationCenterVm
+@{
+    ViewData["Title"]="Notificações";
+    var tz=TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
+    string Local(DateTime utc)=>TimeZoneInfo.ConvertTimeFromUtc(
+        DateTime.SpecifyKind(utc,DateTimeKind.Utc),tz).ToString("dd/MM/yyyy 'às' HH:mm");
+}
+<div class="section-heading atlas-notifications-heading">
+  <div><div class="eyebrow">ATLAS / CENTRAL FINANCEIRA</div><h2>Central de Notificações</h2>
+    <p class="muted">Seus avisos ficam disponíveis aqui mesmo quando o navegador ou celular não recebe notificações.</p></div>
+  <span class="atlas-notification-total">@Model.Unread não lida(s)</span>
+</div>
+<div class="atlas-notifications-layout">
+  <section class="card atlas-notification-inbox" aria-labelledby="notificationInboxTitle">
+    <div class="atlas-notification-section-head">
+      <div><div class="eyebrow">HISTÓRICO</div><h3 id="notificationInboxTitle">Meus avisos</h3>
+        <small>O histórico não é apagado quando você marca um aviso como lido.</small></div>
+      @if(Model.Unread>0){
+        <form asp-controller="Notifications" asp-action="MarkAllRead" method="post" asp-antiforgery="true">
+          <button class="btn ghost" type="submit">Marcar todas como lidas</button>
+        </form>
+      }
+    </div>
+    @if(Model.Items.Count==0){
+      <div class="atlas-notification-empty"><strong>Nenhum aviso por enquanto</strong>
+        <p>Quando houver contas vencendo, atrasadas ou recebimentos previstos, o ATLAS registrará os avisos nesta central, conforme suas preferências.</p>
+        <a asp-controller="Expenses" asp-action="Index" class="btn ghost">Ver minhas despesas</a></div>
+    }else{
+      <div class="atlas-notification-items">
+      @foreach(var item in Model.Items){
+        var unread=item.ReadAtUtc is null;
+        var expense=item.Kind.StartsWith("expense_",StringComparison.Ordinal);
+        var severe=item.Kind.EndsWith("_overdue",StringComparison.Ordinal);
+        <article class="atlas-notification-item @(unread?"unread":"")" aria-label="@(unread?"Notificação não lida":"Notificação lida")">
+          <div class="atlas-notification-symbol @(severe?"urgent":expense?"expense":"revenue")" aria-hidden="true">@(severe?"!":expense?"↓":"↑")</div>
+          <div class="atlas-notification-copy">
+            <div class="atlas-notification-item-title"><strong>@item.Title</strong>
+              @if(unread){<span class="atlas-notification-unread-dot" aria-label="Não lida"></span>}
+            </div>
+            <p>@item.Body</p>
+            <time datetime="@item.CreatedAtUtc.ToString("yyyy-MM-ddTHH:mm:ssZ")">@Local(item.CreatedAtUtc)</time>
+            <div class="atlas-notification-item-actions">
+              <a href="@item.Url">Abrir movimentação</a>
+              @if(unread){
+                <form asp-controller="Notifications" asp-action="MarkRead" asp-route-id="@item.Id" asp-route-page="@Model.Page" method="post" asp-antiforgery="true">
+                  <button type="submit">Marcar como lida</button>
+                </form>
+              }else{<span class="atlas-notification-read">Lida</span>}
+            </div>
+          </div>
+        </article>
+      }
+      </div>
+      @if(Model.TotalPages>1){
+        <nav class="atlas-notification-pagination" aria-label="Páginas das notificações">
+          @if(Model.Page>1){<a class="btn ghost" asp-action="Index" asp-route-page="@(Model.Page-1)">‹ Anterior</a>}
+          <span>Página @Model.Page de @Model.TotalPages</span>
+          @if(Model.Page<Model.TotalPages){<a class="btn ghost" asp-action="Index" asp-route-page="@(Model.Page+1)">Próxima ›</a>}
+        </nav>
+      }
+    }
+  </section>
+  <aside id="notificationPreferences" class="atlas-notification-settings" aria-label="Configurações das notificações">
+    <section class="card atlas-notification-panel">
+      <div class="eyebrow">PREFERÊNCIAS</div>
+      <h3>Quais avisos receber?</h3>
+      <p class="muted">Estas opções controlam novos avisos na central e nos resumos enviados ao dispositivo. Não alteram seus dados financeiros.</p>
+      <form asp-controller="Notifications" asp-action="SavePreferences" method="post" asp-antiforgery="true" class="atlas-notification-preferences">
+        <label class="atlas-notification-option"><span><strong>Despesas atrasadas</strong><small>Contas com vencimento anterior a hoje</small></span><input type="checkbox" name="ExpenseOverdue" value="true" checked="@Model.Preferences.ExpenseOverdue" /></label>
+        <label class="atlas-notification-option"><span><strong>Vencimentos de hoje</strong><small>Despesas que vencem no dia</small></span><input type="checkbox" name="ExpenseToday" value="true" checked="@Model.Preferences.ExpenseToday" /></label>
+        <label class="atlas-notification-option"><span><strong>Próximos vencimentos</strong><small>Despesas que vencem nos próximos 7 dias</small></span><input type="checkbox" name="ExpenseUpcoming" value="true" checked="@Model.Preferences.ExpenseUpcoming" /></label>
+        <label class="atlas-notification-option"><span><strong>Despesas sem vencimento</strong><small>Lançamentos pendentes sem data informada</small></span><input type="checkbox" name="ExpenseUndated" value="true" checked="@Model.Preferences.ExpenseUndated" /></label>
+        <label class="atlas-notification-option"><span><strong>Receitas a receber</strong><small>Recebimentos previstos ou atrasados</small></span><input type="checkbox" name="RevenuePending" value="true" checked="@Model.Preferences.RevenuePending" /></label>
+        <label class="atlas-notification-option atlas-notification-option-push"><span><strong>Notificações no dispositivo</strong><small>Permitir envio Web Push quando o navegador estiver autorizado</small></span><input type="checkbox" name="PushEnabled" value="true" checked="@Model.Preferences.PushEnabled" /></label>
+        <button class="btn dark" type="submit">Salvar preferências</button>
+      </form>
+      <p class="atlas-notification-note">Desativar uma categoria impede novos avisos daquele tipo; notificações anteriores continuam no histórico. Os resumos push mantêm os horários do ATLAS: 08h, 12h, 15h e 18h, quando há pendências relevantes.</p>
+    </section>
+    <section class="card atlas-notification-panel">
+      <div class="eyebrow">DISPOSITIVOS</div>
+      <h3>Entrega de notificações</h3>
+      <p class="muted">A aceitação pelo provedor de push não garante a exibição no celular. O ATLAS distingue essas etapas no diagnóstico.</p>
+      <div class="atlas-notification-device-status" id="atlasPushStatus" role="status">Consultando o status do envio…</div>
+      <div class="atlas-notification-device-actions">
+        <button type="button" class="btn ghost" id="atlasPushEnable" data-push-enabled="@(Model.Preferences.PushEnabled?"true":"false")">Ativar neste dispositivo</button>
+        <button type="button" class="btn ghost" id="atlasPushTest">Enviar teste</button>
+      </div>
+      <div id="atlasPushActionFeedback" class="atlas-notification-action-feedback" role="status"></div>
+      @if(!Model.PushConfigured){<div class="atlas-notification-warning">O Web Push ainda não está configurado no servidor. O histórico desta central continua funcionando normalmente.</div>}
+      @if(Model.Devices.Count==0){
+        <p class="atlas-notification-note">Nenhum dispositivo registrado. Para receber alertas fora do ATLAS, ative as notificações em um navegador compatível.</p>
+      }else{
+        <div class="atlas-notification-devices">
+          @foreach(var device in Model.Devices){
+            <article class="atlas-notification-device">
+              <div class="atlas-notification-device-title"><strong>Dispositivo #@device.Id</strong><span class="@(device.Active?"atlas-device-active":"atlas-device-off")">@(device.Active?"Ativo":"Desativado")</span></div>
+              <small>Registrado: @Local(device.CreatedAt)</small>
+              <small>Última tentativa: @(device.LastAttemptUtc.HasValue?Local(device.LastAttemptUtc.Value):"Não registrada")</small>
+              <small>Aceito pelo provedor: @(device.LastNotifiedUtc.HasValue?Local(device.LastNotifiedUtc.Value):"Ainda não confirmado")</small>
+              <small>Exibição informada pelo dispositivo: @(device.LastDisplayedUtc.HasValue?Local(device.LastDisplayedUtc.Value):"Ainda não confirmada")</small>
+              @if(device.LastFailureUtc.HasValue){
+                <small>Última falha: @Local(device.LastFailureUtc.Value) @(string.IsNullOrEmpty(device.LastFailureReason)?"":"· "+device.LastFailureReason)</small>
+              }
+              @if(device.Active){
+                <form asp-controller="Notifications" asp-action="DisableDevice" asp-route-id="@device.Id" method="post" asp-antiforgery="true" data-confirm="Desativar os avisos enviados para este dispositivo? O histórico no ATLAS continuará disponível.">
+                  <button class="atlas-notification-disable" type="submit">Desativar dispositivo</button>
+                </form>
+              }
+            </article>
+          }
+        </div>
+      }
+      <p class="atlas-notification-note">Se o navegador bloquear notificações, altere a permissão nas configurações do próprio dispositivo. Use “Ativar neste dispositivo” para registrar novamente um navegador desativado.</p>
+    </section>
+  </aside>
+</div>

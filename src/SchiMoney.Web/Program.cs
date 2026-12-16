@@ -1,11 +1,13 @@
 using System.Globalization;
-using Microsoft.AspNetCore.Identity;
+using Atlas.Data;
+using Atlas.Services;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 using SchiMoney.Web.Data;
 using SchiMoney.Web.Models;
-using SchiMoney.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +16,9 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
+
+builder.Services.AddDbContext<FinanceDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -43,9 +48,25 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.KnownProxies.Clear();
 });
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDataProtection();
+builder.Services.AddScoped<CurrentUser>();
+builder.Services.AddScoped<AuditService>();
+builder.Services.AddScoped<RecurringService>();
+builder.Services.AddScoped<FinancialService>();
+builder.Services.AddScoped<AtlasLocalQueryService>();
+builder.Services.AddScoped<ChatExpenseService>();
+builder.Services.AddScoped<ChatManagementService>();
+builder.Services.AddScoped<NotificationCenterService>();
+builder.Services.AddScoped<PushReminderService>();
+builder.Services.AddScoped<LegacySchiMoneyImporter>();
+
+// Serviços legados permanecem registrados para preservar compatibilidade dos dados e rotas antigas.
 builder.Services.AddScoped<BarbershopRecurringSaleService>();
 builder.Services.AddScoped<BarbershopRecurringExpenseService>();
+
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 var app = builder.Build();
 
@@ -57,12 +78,9 @@ if (!app.Environment.IsDevelopment())
 {
     if (string.IsNullOrWhiteSpace(app.Configuration["SCHIMONEY_ADMIN_EMAIL"]) ||
         string.IsNullOrWhiteSpace(app.Configuration["SCHIMONEY_ADMIN_PASSWORD"]))
-    {
-        throw new InvalidOperationException(
-            "Configure SCHIMONEY_ADMIN_EMAIL e SCHIMONEY_ADMIN_PASSWORD no ambiente de produção.");
-    }
+        throw new InvalidOperationException("Configure SCHIMONEY_ADMIN_EMAIL e SCHIMONEY_ADMIN_PASSWORD no ambiente de produção.");
 
-    app.UseExceptionHandler("/erro");
+    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
@@ -77,7 +95,6 @@ app.Use(async (context, next) =>
         context.Response.Redirect(target, permanent: true);
         return;
     }
-
     await next();
 });
 
@@ -85,7 +102,6 @@ app.UseHttpsRedirection();
 
 var staticContentTypes = new FileExtensionContentTypeProvider();
 staticContentTypes.Mappings[".webmanifest"] = "application/manifest+json";
-
 app.UseStaticFiles(new StaticFileOptions
 {
     ContentTypeProvider = staticContentTypes,
@@ -94,9 +110,7 @@ app.UseStaticFiles(new StaticFileOptions
         var path = context.Context.Request.Path.Value ?? "";
         if (path.EndsWith("manifest.webmanifest", StringComparison.OrdinalIgnoreCase) ||
             path.EndsWith("service-worker.js", StringComparison.OrdinalIgnoreCase))
-        {
             context.Context.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate";
-        }
     }
 });
 
@@ -104,27 +118,23 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", async (AppDbContext db) =>
+app.MapGet("/health", async (AppDbContext legacy, FinanceDbContext finance) =>
 {
     try
     {
-        if (!await db.Database.CanConnectAsync())
+        if (!await legacy.Database.CanConnectAsync() || !await finance.Database.CanConnectAsync())
             return Results.Json(new { status = "unhealthy", database = "unreachable" }, statusCode: 503);
 
-        await db.PersonalTransactions.AsNoTracking().AnyAsync();
-        await db.PersonalAccounts.AsNoTracking().AnyAsync();
-        await db.PersonalCreditCards.AsNoTracking().AnyAsync();
-        await db.BarbershopSales.AsNoTracking().AnyAsync();
-        await db.BarbershopRecurringSales.AsNoTracking().AnyAsync();
-        await db.BarbershopExpenses.AsNoTracking().AnyAsync();
-        await db.BarbershopRecurringExpenses.AsNoTracking().AnyAsync();
-        await db.BarbershopServices.AsNoTracking().AnyAsync();
-        await db.FinancialGoals.AsNoTracking().AnyAsync();
+        await finance.Revenues.AsNoTracking().AnyAsync();
+        await finance.Expenses.AsNoTracking().AnyAsync();
+        await finance.RevenueSeries.AsNoTracking().AnyAsync();
+        await finance.ExpenseSeries.AsNoTracking().AnyAsync();
 
         return Results.Ok(new
         {
             status = "healthy",
-            application = "SchiMoney",
+            application = "ATLAS Work",
+            repository = "SchiMoney",
             database = "connected",
             schema = "ready",
             utc = DateTime.UtcNow
@@ -132,12 +142,7 @@ app.MapGet("/health", async (AppDbContext db) =>
     }
     catch (Exception ex)
     {
-        return Results.Json(new
-        {
-            status = "unhealthy",
-            database = "error",
-            message = ex.GetType().Name
-        }, statusCode: 503);
+        return Results.Json(new { status = "unhealthy", database = "error", message = ex.GetType().Name }, statusCode: 503);
     }
 });
 
@@ -150,5 +155,12 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 await DbInitializer.InitializeAsync(app.Services, app.Configuration);
+
+using (var scope = app.Services.CreateScope())
+{
+    var finance = scope.ServiceProvider.GetRequiredService<FinanceDbContext>();
+    await AtlasSchema.EnsureAsync(finance);
+    await scope.ServiceProvider.GetRequiredService<LegacySchiMoneyImporter>().ImportAsync();
+}
 
 app.Run();

@@ -1,106 +1,133 @@
 @{
-    var area = ViewContext.RouteData.Values["area"]?.ToString();
-    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
-    var isPersonal = area == "Personal";
-    var isBarbershop = area == "Barbershop";
-    var title = ViewData["Title"]?.ToString() ?? "SchiMoney";
+  var path=Context.Request.Path.ToString().ToLowerInvariant();
+  var authenticated=User.Identity?.IsAuthenticated==true;
+  var title=ViewData["Title"]?.ToString()??"Visão geral";
+  var userName=User.Identity?.Name??"Usuário";
+  var initial=userName.Length>0?userName[0].ToString().ToUpperInvariant():"U";
+  var userId=User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value??"0";
+  var mobileThemeKey="atlas-work-mobile-ui-theme:"+userId;
 }
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-atlas-mobile-theme-key="@(authenticated?mobileThemeKey:"")" data-atlas-desktop-layout="@(authenticated?"modern":null)">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0c0d0e" />
-    <meta name="application-name" content="SchiMoney" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="SchiMoney" />
-    <title>@title · SchiMoney</title>
-    <link rel="manifest" href="/manifest.webmanifest?v=20261007-2" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#6350e8" />
+  <meta name="application-name" content="ATLAS Work" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ATLAS Work" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icons/atlas-app.svg" />
+  <link rel="apple-touch-icon" href="/icons/atlas-192.png" />
+  @if(authenticated){
+    <script>
+      try {
+        var desktopTheme = localStorage.getItem('atlas-ui-theme') || 'light';
+        var mobile = window.matchMedia('(max-width:760px)').matches;
+        var preference = mobile ? (localStorage.getItem(document.documentElement.dataset.atlasMobileThemeKey) || desktopTheme) : desktopTheme;
+        if (preference === 'dark' || (preference === 'auto' && window.matchMedia('(prefers-color-scheme:dark)').matches))
+          document.documentElement.setAttribute('data-atlas-theme', 'dark');
+      } catch (_) {}
+    </script>
+  }
+  <title>@title · ATLAS Work</title>
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
 </head>
-<body class="@(area is null ? "standalone" : "")">
-@if (User.Identity?.IsAuthenticated == true && area is not null)
-{
-    <div class="app-shell">
-        <aside class="sidebar" id="sidebar">
-            <a class="brand" asp-controller="Home" asp-action="Index" asp-area="">
-                <span class="brand-mark">S</span>
-                <span>SchiMoney</span>
-            </a>
-
-            <div class="module-label">
-                <span class="module-dot @(isPersonal ? "personal" : "business")"></span>
-                @(isPersonal ? "Pessoal" : "Barbearia")
-            </div>
-
-            <nav class="nav">
-                @if (isPersonal)
-                {
-                    <a class="@(controller=="Dashboard" ? "active" : "")" asp-area="Personal" asp-controller="Dashboard" asp-action="Index">Visão geral</a>
-                    <a class="@(controller=="Transactions" ? "active" : "")" asp-area="Personal" asp-controller="Transactions" asp-action="Index">Lançamentos</a>
-                    <a class="@(controller=="Accounts" ? "active" : "")" asp-area="Personal" asp-controller="Accounts" asp-action="Index">Contas e cartões</a>
-                    <a class="@(controller=="Goals" ? "active" : "")" asp-area="Personal" asp-controller="Goals" asp-action="Index">Metas</a>
-                    <a class="@(controller=="Reports" ? "active" : "")" asp-area="Personal" asp-controller="Reports" asp-action="Index">Relatórios</a>
-                }
-                else if (isBarbershop)
-                {
-                    <a class="@(controller=="Dashboard" ? "active" : "")" asp-area="Barbershop" asp-controller="Dashboard" asp-action="Index">Visão geral</a>
-                    <a class="@(controller=="Sales" ? "active" : "")" asp-area="Barbershop" asp-controller="Sales" asp-action="Index">Faturamento</a>
-                    <a class="@(controller=="Expenses" ? "active" : "")" asp-area="Barbershop" asp-controller="Expenses" asp-action="Index">Despesas</a>
-                    <a class="@(controller=="Services" ? "active" : "")" asp-area="Barbershop" asp-controller="Services" asp-action="Index">Serviços</a>
-                    <a class="@(controller=="Goals" ? "active" : "")" asp-area="Barbershop" asp-controller="Goals" asp-action="Index">Metas</a>
-                    <a class="@(controller=="Reports" ? "active" : "")" asp-area="Barbershop" asp-controller="Reports" asp-action="Index">Relatórios</a>
-                }
-            </nav>
-
-            <div class="sidebar-quick">
-                @if(isPersonal)
-                {
-                    <a asp-area="Personal" asp-controller="Transactions" asp-action="Create" asp-route-type="Despesa">+ Nova despesa</a>
-                    <a asp-area="Personal" asp-controller="Transactions" asp-action="Create" asp-route-type="Receita">+ Nova receita</a>
-                }
-                else
-                {
-                    <a asp-area="Barbershop" asp-controller="Sales" asp-action="Create">+ Nova venda</a>
-                    <a asp-area="Barbershop" asp-controller="Expenses" asp-action="Create">+ Nova despesa</a>
-                }
-            </div>
-
-            <div class="sidebar-bottom">
-                <a class="switch-module" asp-controller="Home" asp-action="Index" asp-area="">
-                    <span>Trocar módulo</span><span>↗</span>
-                </a>
-                <form asp-controller="Account" asp-action="Logout" asp-area="" method="post">
-                    <button class="logout" type="submit">Sair</button>
-                </form>
-            </div>
-        </aside>
-
-        <main class="main">
-            <header class="topbar">
-                <button class="menu-button" type="button" data-menu>☰</button>
-                <div>
-                    <div class="eyebrow">@(isPersonal ? "Finanças pessoais" : "Gestão da barbearia")</div>
-                    <h1>@title</h1>
-                </div>
-                <div class="user-chip">@User.Identity.Name</div>
-            </header>
-            <section class="content">
-                @RenderBody()
-            </section>
-        </main>
+<body class="@(authenticated?"app-body":"auth-body")">
+@if(authenticated){
+  <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="Fechar menu"></button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" asp-controller="Home" asp-action="Index" asp-area="">
+      <span class="brand-mark">A</span>
+      <span><strong>ATLAS</strong><small>WORK</small></span>
+    </a>
+    <div class="nav-caption">GESTÃO FINANCEIRA</div>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="@(path=="/"||path.StartsWith("/home")?"selected":"")" asp-controller="Home" asp-action="Index"><span class="nav-icon">⌂</span>Visão geral</a>
+      <a class="@(path.StartsWith("/intelligence")?"selected":"")" asp-controller="Intelligence" asp-action="Index"><span class="nav-icon">◇</span>Chat</a>
+      <a class="@(path.StartsWith("/revenue")?"selected":"")" asp-controller="Revenue" asp-action="Index"><span class="nav-icon">↗</span>Receitas</a>
+      <a class="@(path.StartsWith("/expenses")?"selected":"")" asp-controller="Expenses" asp-action="Index"><span class="nav-icon">↙</span>Despesas</a>
+      <a class="@(path.StartsWith("/items")?"selected":"")" asp-controller="Items" asp-action="Index"><span class="nav-icon">▦</span>Itens</a>
+      <a class="@(path.StartsWith("/goals")?"selected":"")" asp-controller="Goals" asp-action="Index"><span class="nav-icon">◎</span>Metas</a>
+      <a class="@(path.StartsWith("/reports")?"selected":"")" asp-controller="Reports" asp-action="Index"><span class="nav-icon">▥</span>Relatórios</a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <button id="atlasThemeToggle" class="atlas-theme-toggle" type="button" aria-pressed="false" aria-label="Ativar tema escuro">
+      <span class="theme-toggle-icon">☾</span><span class="theme-toggle-text">Tema escuro</span><span class="theme-toggle-state">CLARO</span>
+    </button>
+    <div class="sidebar-foot">
+      <span class="sidebar-status"><i class="status-dot"></i>ATLAS Work</span>
+      <small>@userName</small>
     </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-content">
+        <div class="topbar-left">
+          <button id="menuButton" class="mobile-menu" type="button" aria-label="Abrir navegação">☰</button>
+          <div><h1>@title</h1></div>
+        </div>
+        <div class="account">
+          <button id="atlasMobileThemeToggle" class="atlas-mobile-theme-toggle" type="button" aria-pressed="false" aria-label="Ativar tema escuro">☾</button>
+          <a class="atlas-notification-bell" asp-controller="Notifications" asp-action="Index" aria-label="Central de Notificações" title="Central de Notificações">
+            <span aria-hidden="true">●</span><span id="atlasNotificationBadge" class="atlas-notification-badge" hidden>0</span>
+          </a>
+          <span class="avatar">@initial</span>
+          <form asp-controller="Account" asp-action="Logout" asp-area="" method="post">
+            <button class="signout" type="submit">Sair</button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <section class="atlas-push-invite" id="atlasPushInvite" role="dialog" aria-modal="true" aria-labelledby="atlasPushInviteTitle" hidden>
+      <div class="atlas-push-invite-panel">
+        @Html.AntiForgeryToken()
+        <div class="atlas-push-invite-symbol" aria-hidden="true">A</div>
+        <h2 id="atlasPushInviteTitle">Receber alertas financeiros?</h2>
+        <p>O ATLAS Work pode avisar sobre despesas pendentes e recebimentos previstos mesmo quando o aplicativo estiver fechado.</p>
+        <p class="atlas-push-invite-feedback" id="atlasPushInviteFeedback" role="status"></p>
+        <div class="atlas-push-invite-actions">
+          <button type="button" id="atlasPushAccept" class="btn dark">Ativar notificações</button>
+          <button type="button" id="atlasPushLater" class="btn ghost">Agora não</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      @if(TempData["Success"] is string success){
+        <div role="status" class="toast success atlas-undo-toast">
+          <span>@success</span>
+          @if(TempData["UndoExpenseId"] is string undoExpenseId){
+            <form asp-controller="Expenses" asp-action="UndoPay" asp-route-id="@undoExpenseId" method="post">
+              <button class="atlas-undo-button" type="submit">Desfazer pagamento</button>
+            </form>
+          }
+          @if(TempData["UndoRevenueId"] is string undoRevenueId){
+            <form asp-controller="Revenue" asp-action="UndoReceive" asp-route-id="@undoRevenueId" method="post">
+              <button class="atlas-undo-button" type="submit">Desfazer recebimento</button>
+            </form>
+          }
+        </div>
+      }
+      @if(TempData["Error"] is string error){<div role="alert" class="toast error">@error</div>}
+      @RenderBody()
+    </main>
+  </div>
+}else{
+  <main class="auth-container">@RenderBody()</main>
 }
-else
-{
-    @RenderBody()
-}
+<script src="~/js/notifications.js" asp-append-version="true"></script>
+<script src="~/js/notification-center.js" asp-append-version="true"></script>
+<script src="~/js/theme.js" asp-append-version="true"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/js/toast.js" asp-append-version="true"></script>
 <script src="~/js/pwa.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts", required: false)
+@await RenderSectionAsync("Scripts",required:false)
 </body>
 </html>
