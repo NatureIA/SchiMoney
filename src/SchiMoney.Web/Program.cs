@@ -121,7 +121,7 @@ app.UseAuthorization();
 
 string? atlasStartupIssue = null;
 
-app.MapGet("/health", async (AppDbContext legacy, FinanceDbContext finance) =>
+app.MapGet("/health", async (IServiceProvider services) =>
 {
     try
     {
@@ -130,10 +130,14 @@ app.MapGet("/health", async (AppDbContext legacy, FinanceDbContext finance) =>
             {
                 status = "degraded",
                 application = "ATLAS Work",
-                database = "connected",
+                database = "unknown",
                 schema = "atlas-startup-error",
                 issue = atlasStartupIssue
             }, statusCode: 503);
+
+        using var healthScope = services.CreateScope();
+        var legacy = healthScope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var finance = healthScope.ServiceProvider.GetRequiredService<FinanceDbContext>();
 
         if (!await legacy.Database.CanConnectAsync() || !await finance.Database.CanConnectAsync())
             return Results.Json(new { status = "unhealthy", database = "unreachable" }, statusCode: 503);
@@ -155,7 +159,13 @@ app.MapGet("/health", async (AppDbContext legacy, FinanceDbContext finance) =>
     }
     catch (Exception ex)
     {
-        return Results.Json(new { status = "unhealthy", database = "error", message = ex.GetType().Name }, statusCode: 503);
+        return Results.Json(new
+        {
+            status = "unhealthy",
+            database = "error",
+            schema = "health-resolution-error",
+            issue = $"{ex.GetType().Name}: {ex.Message}"
+        }, statusCode: 503);
     }
 });
 
