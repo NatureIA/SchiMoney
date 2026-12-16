@@ -51,7 +51,7 @@
         <a class="@(path.StartsWith("/personal/dashboard")?"selected":"") " asp-area="Personal" asp-controller="Dashboard" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> Visão geral</a>
 <a class="@(path.StartsWith("/personal/transactions")?"selected":"") " asp-area="Personal" asp-controller="Transactions" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span> Lançamentos</a>
 <a class="@(path.StartsWith("/personal/accounts")?"selected":"") " asp-area="Personal" asp-controller="Accounts" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h15v14H3zM3 6l12-3v3M15 11h6v5h-6z"/></svg></span> Contas e cartões</a>
-<a class="@(path.StartsWith("/personal/goals")?"selected":"") atlas-extra-desktop" asp-area="Personal" asp-controller="Goals" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span> Metas</a>
+
 <a class="@(path.StartsWith("/personal/reports")?"selected":"") atlas-extra-desktop" asp-area="Personal" asp-controller="Reports" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 17v-4m4 4V8m4 9v-7"/></svg></span> Relatórios</a>
       }else{
               <a class="@(path=="/"||path.StartsWith("/home")?"selected":"")" asp-area="" asp-controller="Home" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> Visão geral</a>
@@ -60,7 +60,7 @@
       <a class="@(path.StartsWith("/expenses")?"selected":"")" asp-area="" asp-controller="Expenses" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 5 5 19M15 19H5V9"/></svg></span> Despesas</a>
 
         <a class="@(path.StartsWith("/items")?"selected":"") atlas-extra-desktop" asp-area="" asp-controller="Items" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3zM8 7V4h8v3M3 12h18"/></svg></span> @(businessEnabled?"Serviços":"Itens")</a>
-<a class="@(path.StartsWith("/goals")?"selected":"") atlas-extra-desktop" asp-area="" asp-controller="Goals" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span> Metas</a>
+
 <a class="@(path.StartsWith("/reports")?"selected":"") atlas-extra-desktop" asp-area="" asp-controller="Reports" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 17v-4m4 4V8m4 9v-7"/></svg></span> Relatórios</a>
       }
       <button id="atlasMobileAccountButton" class="atlas-mobile-account-button" type="button" aria-label="Minha conta" aria-controls="atlasMobileAccountPanel" aria-expanded="false">
@@ -104,9 +104,9 @@
     </header>
     <nav class="atlas-mobile-module-links" aria-label="Outras funções">
       @if(personal){
-        <a asp-area="Personal" asp-controller="Goals" asp-action="Index">Metas</a><a asp-area="Personal" asp-controller="Reports" asp-action="Index">Relatórios</a>
+        <a asp-area="Personal" asp-controller="Reports" asp-action="Index">Relatórios</a>
       }else{
-        <a asp-area="" asp-controller="Items" asp-action="Index">@(businessEnabled?"Serviços":"Itens")</a><a asp-area="" asp-controller="Goals" asp-action="Index">Metas</a><a asp-area="" asp-controller="Reports" asp-action="Index">Relatórios</a>
+        <a asp-area="" asp-controller="Items" asp-action="Index">@(businessEnabled?"Serviços":"Itens")</a><a asp-area="" asp-controller="Reports" asp-action="Index">Relatórios</a>
       }
     </nav>
     <section class="atlas-push-invite" id="atlasPushInvite" role="dialog" aria-modal="true" aria-labelledby="atlasPushInviteTitle" hidden>

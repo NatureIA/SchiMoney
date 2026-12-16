@@ -162,10 +162,8 @@ public sealed class FinancialService(FinanceDbContext db,RecurringService recurr
             .Concat(periodExpenses.Select(x=>new FinanceActivityVm(x.Id,false,x.Description,x.Date,x.Amount,x.Paid?"Pago":"Pendente")))
             .OrderByDescending(x=>x.Date).ThenByDescending(x=>x.Id).Take(8).ToList();
         var currentPeriod=!fullYear && year==today.Year && month==today.Month;
-        var targetGoal=fullYear?null:await db.Goals.AsNoTracking()
-            .Where(x=>x.UserId==userId && (x.Deadline==null || (x.Deadline>=start && x.Deadline<end)))
-            .OrderByDescending(x=>x.Id).FirstOrDefaultAsync();
-        var target=targetGoal?.TargetAmount??0m;
+        // Goals are temporarily disabled in this application; existing rows remain intact.
+        var target=0m;
         var remaining=Math.Max(0,target-revenue);
         var daysLeft=currentPeriod?DateTime.DaysInMonth(year,month)-today.Day+1:1;
         var dailyNeeded=currentPeriod&&target>0?remaining/daysLeft:0m;

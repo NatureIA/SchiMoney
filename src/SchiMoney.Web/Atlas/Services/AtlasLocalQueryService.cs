@@ -139,8 +139,7 @@ public sealed class AtlasLocalQueryService(
             .Select(x=>x.PaymentMethod).Distinct().Take(30).ToListAsync(ct);
         var incomeMethods=await db.Revenues.AsNoTracking().Where(x=>x.UserId==user.Id)
             .Select(x=>x.PaymentMethod).Distinct().Take(30).ToListAsync(ct);
-        var goalNames=await db.Goals.AsNoTracking().Where(x=>x.UserId==user.Id)
-            .Select(x=>x.Name).Distinct().Take(100).ToListAsync(ct);
+        var goalNames=Array.Empty<string>();
         var today=Today();
         var parsed=AtlasMacroParser.Interpret(question,previous,today,cats,
             expenseMethods.Concat(incomeMethods).Distinct().ToArray(),goalNames);
@@ -162,8 +161,8 @@ public sealed class AtlasLocalQueryService(
                 "expense"=>await Expenses(p,today,ct),
                 "revenue"=>await Revenues(p,ct),
                 "result"=>await FinancialResult(p,ct),
-                "goals"=>await Goals(p,ct),
-                _=>new{clarification="Você quer consultar despesas, receitas, resultado financeiro ou metas?"}
+                "goals"=>new{answer="O recurso de metas está temporariamente indisponível no ATLAS Business."},
+                _=>new{clarification="Você quer consultar despesas, receitas ou resultado financeiro?"}
             };
         }catch(InvalidOperationException ex){
             log.LogWarning(ex,"Consulta financeira com critérios incompatíveis");

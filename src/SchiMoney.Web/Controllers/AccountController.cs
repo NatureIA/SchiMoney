@@ -51,22 +51,9 @@ public class AccountController(SignInManager<ApplicationUser> signInManager, Use
         return View(new AccountProfileVm(current.Name,user.Email??"",user.CreatedAtUtc,hasPhoto));
     }
 
+    // Account names are managed by the administrator, never by the account holder.
     [Authorize, HttpPost("nome"),ValidateAntiForgeryToken]
-    public async Task<IActionResult> UpdateName(string? displayName,CancellationToken ct) {
-        var name=displayName?.Trim();
-        if(string.IsNullOrWhiteSpace(name)||name.Length<2||name.Length>120||name.Contains('@')||name.Any(char.IsControl)) {
-            TempData["Error"]="Informe um nome válido de 2 a 120 caracteres, sem utilizar o e-mail.";
-            return RedirectToAction(nameof(Index));
-        }
-        var user=await userManager.GetUserAsync(User);
-        if(user is null)return Forbid();
-        user.DisplayName=name;
-        var result=await userManager.UpdateAsync(user);
-        if(!result.Succeeded){TempData["Error"]="Não foi possível atualizar o nome.";return RedirectToAction(nameof(Index));}
-        await signInManager.RefreshSignInAsync(user);
-        TempData["Success"]="Nome atualizado com sucesso.";
-        return RedirectToAction(nameof(Index));
-    }
+    public IActionResult UpdateName() => Forbid();
 
     [Authorize, HttpGet("foto"), ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
     public async Task<IActionResult> Photo(CancellationToken ct) {

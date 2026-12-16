@@ -37,14 +37,14 @@ try {
         using var response=await client.GetAsync("/RenderProbe/Index"+query);
         var html=await response.Content.ReadAsStringAsync();
         if(!response.IsSuccessStatusCode)throw new InvalidOperationException("Dashboard render failed: "+(int)response.StatusCode+" "+html);
-        if(!html.Contains("Desempenho operacional")||!html.Contains("Ticket médio")||!html.Contains("Renato")||html.Contains("Ir para Pessoal")||html.Contains("Ir para Business"))throw new InvalidOperationException("Dashboard markup regression.");
+        if(!html.Contains("Desempenho operacional")||!html.Contains("Ticket médio")||!html.Contains("Renato")||html.Contains("Ir para Pessoal")||html.Contains("Ir para Business")||html.Contains("href=\"/Goals\"")||html.Contains("Meta de faturamento"))throw new InvalidOperationException("Dashboard markup regression.");
     }
     Console.WriteLine("Business dashboard: authenticated rendering with monthly, annual and empty data passed.");
-    foreach(var path in new[]{"Expense","Expense?edit=true","Revenue","Revenue?edit=true","Installments","Goals","Profile"}) {
+    foreach(var path in new[]{"Expense","Expense?edit=true","Revenue","Revenue?edit=true","Installments","Profile"}) {
         using var response=await client.GetAsync("/RenderProbe/"+path);
         var html=await response.Content.ReadAsStringAsync();
         if(!response.IsSuccessStatusCode)throw new InvalidOperationException("Form render failed: "+path+" "+(int)response.StatusCode+" "+html);
-        if(path=="Profile"&&(html.Contains("Importar dados financeiros")||html.Contains("id=\"atlasMigrationForm\"")))throw new InvalidOperationException("Business must not render migration form.");
+        if(path=="Profile"&&(html.Contains("Importar dados financeiros")||html.Contains("id=\"atlasMigrationForm\"")||html.Contains("Salvar nome")||html.Contains("name=\"displayName\"")))throw new InvalidOperationException("Business must not render migration or name editing forms.");
         if(path.StartsWith("Expense")&&!html.Contains("expenseForm"))throw new InvalidOperationException("Expense form missing.");
         if(path.StartsWith("Revenue")&&!html.Contains("revenueForm"))throw new InvalidOperationException("Revenue form missing.");
     }

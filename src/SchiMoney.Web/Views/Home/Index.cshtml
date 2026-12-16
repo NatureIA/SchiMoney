@@ -115,10 +115,9 @@
         <div><span>Margem operacional</span><strong>@Model.Margin.ToString("N1",pt)%</strong><small>Resultado ÷ faturamento</small></div>
         <div><span>Vendas / receitas</span><strong>@Model.SalesCount</strong><small>Registros no período</small></div>
         <div><span>Ticket médio</span><strong>@Model.Ticket.ToString("C",pt)</strong><small>Por registro de receita</small></div>
-        <div><span>@(Model.Target>0?"Meta de faturamento":"Projeção de faturamento")</span><strong>@(Model.Target>0?Model.Target.ToString("C",pt):Model.ProjectedRevenue.ToString("C",pt))</strong><small>@(Model.Target>0?$"Faltam {Model.Remaining.ToString("C",pt)}":"Baseada nos registros do período")</small></div>
+        <div><span>Projeção de faturamento</span><strong>@Model.ProjectedRevenue.ToString("C",pt)</strong><small>Baseada nos registros do período</small></div>
       </div>
       <p class="muted">@Model.Insight</p>
-      @if(Model.Target>0){<div class="rank-track"><div class="rank-fill" style="width:@(Math.Clamp(Model.Revenue/Model.Target*100m,0m,100m).ToString("0.##",CultureInfo.InvariantCulture))%"></div></div><p class="muted">Necessário por dia: @Model.DailyNeeded.ToString("C",pt)</p>}
       <div class="atlas-business-detail"><div><h3>Serviços por faturamento</h3>@if(Model.Sources.Count==0){<div class="empty-inline">Sem dados para esta competência.</div>}else{
       <div class="ranking">
       @foreach(var source in Model.Sources){

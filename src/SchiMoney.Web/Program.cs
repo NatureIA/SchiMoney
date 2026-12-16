@@ -136,6 +136,14 @@ app.Use(async (context, next) => {
     await next();
 });
 app.UseAuthorization();
+// Temporarily disable financial goals in ATLAS Business without deleting any data.
+app.Use(async (context, next) => {
+    if (string.Equals(context.GetRouteValue("controller")?.ToString(), "Goals", StringComparison.OrdinalIgnoreCase)) {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    await next();
+});
 // Retire duplicate write paths after the historical Business import. All current
 // professional transactions use the same ATLAS ledger; original rows stay intact.
 app.Use(async (context, next) => {
