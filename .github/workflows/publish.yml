@@ -62,12 +62,25 @@ jobs:
           for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
             try {
               Write-Host "Health check HTTPS $attempt/$maxAttempts -> $healthUrl"
-              $response = Invoke-WebRequest -Uri $healthUrl -UseBasicParsing -TimeoutSec 20 -MaximumRedirection 5
-              if ($response.StatusCode -eq 200) {
-                $body = $response.Content | ConvertFrom-Json
-                if ($body.status -eq "healthy" -and $body.database -eq "connected" -and $body.schema -eq "ready") {
-                  Write-Host "ATLAS Work publicado com HTTPS válido e banco validado."
-                  break
+              $response = Invoke-WebRequest -Uri $healthUrl -UseBasicParsing -TimeoutSec 20 -MaximumRedirection 5 -SkipHttpErrorCheck
+              $text = if ($response.Content -is [byte[]]) {
+                [System.Text.Encoding]::UTF8.GetString($response.Content)
+              } else {
+                [string]$response.Content
+              }
+              Write-Host "Health HTTP $($response.StatusCode): $text"
+              if ($text) {
+                try {
+                  $body = $text | ConvertFrom-Json
+                  if ($body.status -eq "healthy" -and $body.database -eq "connected" -and $body.schema -eq "ready") {
+                    Write-Host "ATLAS Work publicado com HTTPS válido e banco validado."
+                    break
+                  }
+                  if ($body.schema -eq "atlas-startup-error") {
+                    throw "Falha de inicialização ATLAS Work: $($body.issue)"
+                  }
+                } catch {
+                  if ($_.Exception.Message -like "Falha de inicialização ATLAS Work:*") { throw }
                 }
               }
             }

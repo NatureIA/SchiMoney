@@ -119,10 +119,22 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+string? atlasStartupIssue = null;
+
 app.MapGet("/health", async (AppDbContext legacy, FinanceDbContext finance) =>
 {
     try
     {
+        if (!string.IsNullOrWhiteSpace(atlasStartupIssue))
+            return Results.Json(new
+            {
+                status = "degraded",
+                application = "ATLAS Work",
+                database = "connected",
+                schema = "atlas-startup-error",
+                issue = atlasStartupIssue
+            }, statusCode: 503);
+
         if (!await legacy.Database.CanConnectAsync() || !await finance.Database.CanConnectAsync())
             return Results.Json(new { status = "unhealthy", database = "unreachable" }, statusCode: 503);
 
@@ -157,11 +169,17 @@ app.MapControllerRoute(
 
 await DbInitializer.InitializeAsync(app.Services, app.Configuration);
 
-using (var scope = app.Services.CreateScope())
+try
 {
+    using var scope = app.Services.CreateScope();
     var finance = scope.ServiceProvider.GetRequiredService<FinanceDbContext>();
     await AtlasSchema.EnsureAsync(finance);
     await scope.ServiceProvider.GetRequiredService<LegacySchiMoneyImporter>().ImportAsync();
+}
+catch (Exception ex)
+{
+    atlasStartupIssue = $"{ex.GetType().Name}: {ex.Message}";
+    app.Logger.LogCritical(ex, "Falha ao preparar o núcleo ATLAS Work. O processo continuará ativo para diagnóstico.");
 }
 
 app.Run();
