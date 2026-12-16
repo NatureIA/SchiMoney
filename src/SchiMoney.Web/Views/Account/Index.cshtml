@@ -43,6 +43,7 @@
     <div><dt>Conta criada em</dt><dd>@(Model.CreatedAt?.ToString("dd/MM/yyyy") ?? "Não registrada")</dd></div>
   </dl>
   <div class="atlas-profile-photo-section"><h3>Nome de usuário</h3><form asp-controller="Account" asp-action="UpdateName" asp-antiforgery="true" method="post" class="stack-form"><div class="field"><label for="displayName">Nome completo</label><input id="displayName" name="displayName" value="@Model.Name" maxlength="120" minlength="2" autocomplete="name" required /><small class="field-help">O nome aparece no perfil e no Chat. O e-mail continua sendo utilizado para login.</small></div><button class="btn dark" type="submit">Salvar nome</button></form></div>
+  @if(!User.HasClaim("atlas_business_enabled","true")){
   <div class="atlas-profile-photo-section" id="atlasProfileMigration">
     <h3>Importar dados financeiros</h3>
     <div class="atlas-profile-migration-icon" aria-hidden="true">
@@ -66,6 +67,7 @@
       <p class="atlas-profile-migration-note">A importação requer HTTPS.</p>
     }
   </div>
+  }
 </section>
 <style>
 #atlasProfileMigration{min-width:0;margin:0;text-align:center;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;align-items:stretch;gap:12px}

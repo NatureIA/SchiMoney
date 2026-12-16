@@ -14,10 +14,11 @@ public sealed class MigrationController(FinanceDbContext db,CurrentUser current,
  [RequestFormLimits(MultipartBodyLengthLimit=FinanceTransfer.MaxBytes+65536)]
  public async Task<IActionResult> Import(IFormFile? file,bool confirm,CancellationToken ct){
   IActionResult Fail(string msg){TempData["Error"]=msg;return RedirectToAction("Index","Account");}
+  var account=await users.GetUserAsync(User);
+  if(account is null||account.BusinessEnabled)return Forbid();
   if(!Request.IsHttps)return StatusCode(403,"A importação financeira requer uma conexão HTTPS segura.");
   if(!confirm)return Fail("Confirme que deseja importar para sua conta online.");
   if(file==null||file.Length<=40||file.Length>FinanceTransfer.MaxBytes)return Fail("Selecione um arquivo de migração .atlasmig válido (até 32 MB).");
-  if(await users.GetUserAsync(User) is null)return Forbid();
   // Validate the password-free file before writing. All ownership comes from the authenticated account.
   try{
    using var ms=new MemoryStream();await file.CopyToAsync(ms,ct);

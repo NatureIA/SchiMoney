@@ -17,7 +17,7 @@ public class RevenueInput {
     [Required,MaxLength(160)] public string ItemName {get;set;}="";
     [MaxLength(160)] public string? NewItemName {get;set;}
     [ModelBinder(BinderType=typeof(MoneyAmountModelBinder))]
-    [Range(typeof(decimal),"0.01","999999999999.99",ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal Amount {get;set;}
+    [Range(typeof(decimal),"0.01","999999999999.99",ParseLimitsInInvariantCulture=true,ConvertValueInInvariantCulture=true,ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal Amount {get;set;}
     [Required] public string PaymentMethod {get;set;}="Pix";
     [MaxLength(160)] public string? ReferenceName {get;set;}
     public bool Received {get;set;}=true;
@@ -37,7 +37,7 @@ public class ExpenseInput {
     [MaxLength(100)] public string? NewCategory {get;set;}
     [Required] public string ExpenseType {get;set;}="Variável";
     [ModelBinder(BinderType=typeof(MoneyAmountModelBinder))]
-    [Range(typeof(decimal),"0.01","999999999999.99",ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal Amount {get;set;}
+    [Range(typeof(decimal),"0.01","999999999999.99",ParseLimitsInInvariantCulture=true,ConvertValueInInvariantCulture=true,ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal Amount {get;set;}
     [Required] public string PaymentMethod {get;set;}="Pix";
     public bool Paid {get;set;}
     public bool IsRecurring {get;set;}
@@ -58,7 +58,7 @@ public class InstallmentGroupInput {
     [MaxLength(100)] public string? NewCategory {get;set;}
     [Required] public string ExpenseType {get;set;}="Variável";
     [ModelBinder(BinderType=typeof(MoneyAmountModelBinder))]
-    [Range(typeof(decimal),"0.01","999999999999.99",ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal Amount {get;set;}
+    [Range(typeof(decimal),"0.01","999999999999.99",ParseLimitsInInvariantCulture=true,ConvertValueInInvariantCulture=true,ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal Amount {get;set;}
     [Required] public string PaymentMethod {get;set;}="Crédito";
     [Range(1,120)] public int Installments {get;set;}=1;
     [Required,DataType(DataType.Date)] public DateTime FirstInstallmentDate {get;set;}
@@ -80,7 +80,7 @@ public class ItemInput {
 public class GoalInput {
     [Required,MaxLength(160)] public string Name {get;set;}="";
     [ModelBinder(BinderType=typeof(MoneyAmountModelBinder))]
-    [Range(typeof(decimal),"0.01","999999999999.99",ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal TargetAmount {get;set;}
+    [Range(typeof(decimal),"0.01","999999999999.99",ParseLimitsInInvariantCulture=true,ConvertValueInInvariantCulture=true,ErrorMessage="Informe um valor maior que zero, com até duas casas decimais.")] public decimal TargetAmount {get;set;}
     [DataType(DataType.Date)] public DateTime? Deadline {get;set;}
 }
 public record ReceiptBucketVm(string Key,string Label,int Count,decimal Amount);
