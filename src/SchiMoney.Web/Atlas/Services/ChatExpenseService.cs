@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using Atlas.Data;
 using Atlas.Domain;
+using SchiMoney.Web.Controllers;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -369,7 +370,7 @@ public sealed class ChatExpenseService(
         Intent? intent;
         try {
             var data=protector.Unprotect(x.IntentToken).Split('|');
-            intent=data.Length==3?new Intent(int.Parse(data[0],CultureInfo.InvariantCulture),
+            intent=data.Length==3?new Intent(data[0],
                 Guid.ParseExact(data[1],"N"),new DateTime(long.Parse(data[2],CultureInfo.InvariantCulture),DateTimeKind.Utc)):null;
         }catch(Exception ex)when(ex is System.Security.Cryptography.CryptographicException or FormatException or ArgumentException or OverflowException) {
             return new {error="Esta confirmação não é mais válida. Descreva a despesa novamente para gerar outra prévia."};

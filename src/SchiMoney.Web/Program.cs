@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 using SchiMoney.Web.Data;
 using SchiMoney.Web.Models;
+using SchiMoney.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
