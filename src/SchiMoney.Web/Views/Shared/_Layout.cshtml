@@ -67,7 +67,6 @@
         <span class="atlas-profile-avatar"><span>@initial</span><img data-atlas-avatar data-src="@Url.Action("Photo","Account",new { area="" })" alt="" hidden /></span>
       </button>
     </nav>
-    <div class="atlas-desktop-module-switch"><span class="atlas-module-caption">AMBIENTE ATUAL</span><strong>@(personal?"Pessoal":businessEnabled?"Business":"Financeiro")</strong><a asp-area="@(personal?"":"Personal")" asp-controller="@(personal?"Home":"Dashboard")" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></span> @(personal?(businessEnabled?"Ir para Business":"Ir para Financeiro"):"Ir para Pessoal")</a></div>
     <div class="sidebar-spacer"></div>
     <button id="atlasDesktopAccountButton" class="atlas-desktop-account-button" type="button" aria-label="Minha conta" aria-controls="atlasMobileAccountPanel" aria-expanded="false">
       <span class="atlas-profile-avatar"><span>@initial</span><img data-atlas-avatar data-src="@Url.Action("Photo","Account",new { area="" })" alt="" hidden /></span>
@@ -104,13 +103,10 @@
       </div>
     </header>
     <nav class="atlas-mobile-module-links" aria-label="Outras funções">
-      <span class="atlas-mobile-module-label">@(personal?"Pessoal":businessEnabled?"Business":"Financeiro")</span>
       @if(personal){
         <a asp-area="Personal" asp-controller="Goals" asp-action="Index">Metas</a><a asp-area="Personal" asp-controller="Reports" asp-action="Index">Relatórios</a>
-        <a asp-area="" asp-controller="Home" asp-action="Index">@(businessEnabled?"Business":"Financeiro")</a>
       }else{
         <a asp-area="" asp-controller="Items" asp-action="Index">@(businessEnabled?"Serviços":"Itens")</a><a asp-area="" asp-controller="Goals" asp-action="Index">Metas</a><a asp-area="" asp-controller="Reports" asp-action="Index">Relatórios</a>
-        <a asp-area="Personal" asp-controller="Dashboard" asp-action="Index">Pessoal</a>
       }
     </nav>
     <section class="atlas-push-invite" id="atlasPushInvite" role="dialog" aria-modal="true" aria-labelledby="atlasPushInviteTitle" hidden>

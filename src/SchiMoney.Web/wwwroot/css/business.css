@@ -1,9 +1,5 @@
 /* Business extends the original ATLAS theme; original desktop/mobile geometry remains. */
 .atlas-mobile-module-links{display:none}
-.atlas-desktop-module-switch{display:flex;flex-direction:column;gap:5px;padding:12px 10px;margin-top:8px;border-top:1px solid var(--line);color:var(--text);font-size:13px}
-.atlas-module-caption{font-size:10px;color:var(--muted);letter-spacing:.06em;font-weight:700}
-.atlas-desktop-module-switch a{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;padding:8px 0}
-.atlas-desktop-module-switch svg{width:18px;height:18px}
 .atlas-business-performance{grid-column:1/-1;margin:0;min-width:0}
 .atlas-business-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
 .atlas-business-metrics>div{display:grid;gap:6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
@@ -27,7 +23,7 @@
 .atlas-personal-legacy .table-card{overflow:auto}
 .atlas-personal-legacy .filter-panel{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){
-  .app-body .main-nav .atlas-extra-desktop,.app-body .atlas-desktop-module-switch{display:none!important}
+  .app-body .main-nav .atlas-extra-desktop{display:none!important}
   .atlas-mobile-module-links{display:flex;align-items:center;gap:8px;overflow:auto;padding:8px 12px;white-space:nowrap}
   .atlas-mobile-module-label{font-size:12px;font-weight:800;color:var(--muted)}
   .atlas-mobile-module-links a{font-size:12px;font-weight:650;color:var(--text);padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none}

@@ -1,5 +1,5 @@
 /* ATLAS PWA: never cache authenticated HTML, forms, financial endpoints or SQL data. */
-const CACHE_NAME = 'atlas-business-static-v3';
+const CACHE_NAME = 'atlas-business-static-v4';
 const STATIC_ASSETS = ['/css/site.css', '/css/theme.css', '/css/business.css', '/js/site.js', '/js/theme.js', '/js/mobile-account.js', '/js/toast.js', '/js/intelligence.js', '/js/atlas-manual.js', '/js/atlas-management.js', '/js/atlas-capabilities.js', '/js/notifications.js', '/js/notification-center.js', '/js/pwa.js', '/manifest.webmanifest', '/icons/atlas-lockup.svg', '/icons/atlas-lockup-light.svg', '/icons/atlas-app.svg', '/icons/atlas-192.png', '/icons/atlas-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting()));

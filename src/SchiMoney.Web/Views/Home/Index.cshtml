@@ -119,7 +119,15 @@
       </div>
       <p class="muted">@Model.Insight</p>
       @if(Model.Target>0){<div class="rank-track"><div class="rank-fill" style="width:@(Math.Clamp(Model.Revenue/Model.Target*100m,0m,100m).ToString("0.##",CultureInfo.InvariantCulture))%"></div></div><p class="muted">Necessário por dia: @Model.DailyNeeded.ToString("C",pt)</p>}
-      <div class="atlas-business-detail"><div><h3>Serviços por faturamento</h3><partial name="_Ranking" model="Model.Sources" /></div><div><h3>Vendas recentes</h3>
+      <div class="atlas-business-detail"><div><h3>Serviços por faturamento</h3>@if(Model.Sources.Count==0){<div class="empty-inline">Sem dados para esta competência.</div>}else{
+      <div class="ranking">
+      @foreach(var source in Model.Sources){
+        var percent=Model.Revenue>0?Math.Clamp(source.Amount/Model.Revenue*100m,0m,100m):0m;
+        <div class="rank-item"><div class="rank-head"><span>@source.Name</span><strong>@source.Amount.ToString("C",pt)</strong></div>
+        <div class="rank-track"><div class="rank-fill" style="width:@(percent.ToString("0.##",CultureInfo.InvariantCulture))%"></div></div></div>
+      }
+      </div>
+      }</div><div><h3>Vendas recentes</h3>
       @if(Model.Recent.Count==0){<p class="muted">Nenhuma venda registrada.</p>}
       @foreach(var sale in Model.Recent){<div class="atlas-business-sale"><a asp-controller="Revenue" asp-action="Edit" asp-route-id="@sale.Id"><strong>@sale.RevenueItemName</strong><small>@sale.Date.ToString("dd/MM/yyyy") · @sale.PaymentMethod @if(!string.IsNullOrWhiteSpace(sale.ReferenceName)){<text> · @sale.ReferenceName</text>}</small></a><strong>@sale.Amount.ToString("C",pt)</strong></div>}
       </div></div>

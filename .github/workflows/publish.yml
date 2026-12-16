@@ -41,6 +41,9 @@ jobs:
       - name: Build
         run: dotnet build src/SchiMoney.Web/SchiMoney.Web.csproj --configuration Release --no-restore
 
+      - name: Validate authenticated Business dashboard rendering
+        run: dotnet run --project tests/BusinessRenderSmoke/BusinessRenderSmoke.csproj --configuration Release
+
       - name: Publish
         run: dotnet publish src/SchiMoney.Web/SchiMoney.Web.csproj --configuration Release --output ./publish --runtime win-x86 --self-contained false
 

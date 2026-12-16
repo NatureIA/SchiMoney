@@ -37,6 +37,13 @@ public class HomeController(FinancialService finance, CurrentUser user, ILogger<
         if(feature?.Error is { } error){
             logger.LogError(error,"ATLAS request failed. TraceId={TraceId} Method={Method} OriginalPath={Path}",
                 trace,Request.Method,feature.Path);
+            // Expose only the exception category; never stack traces, data or connection details.
+            ViewData["DiagnosticCategory"]=error switch {
+                InvalidOperationException => "Falha de estado ou renderização da aplicação (InvalidOperationException).",
+                ArgumentException => "Falha de argumento da aplicação (ArgumentException).",
+                NullReferenceException => "Falha de referência da aplicação (NullReferenceException).",
+                _ => "Falha interna ao processar a operação."
+            };
             SqlException? sql=error as SqlException;
             if(sql is null && error is DbUpdateException update)sql=update.InnerException as SqlException;
             sql??=error.InnerException as SqlException;
