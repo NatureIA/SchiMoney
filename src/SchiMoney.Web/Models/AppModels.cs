@@ -7,6 +7,7 @@ public class ApplicationUser : IdentityUser
 {
     [MaxLength(120)]
     public string DisplayName { get; set; } = "Administrador";
+    public DateTime? CreatedAtUtc { get; set; }
 }
 
 public class PersonalTransaction

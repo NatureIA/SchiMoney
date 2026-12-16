@@ -8,7 +8,7 @@ public sealed class CurrentUser(IHttpContextAccessor http)
 {
     public string Id => http.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier)
         ?? throw new UnauthorizedAccessException("Sessão inválida");
-    public string Name => http.HttpContext?.User.Identity?.Name ?? "Usuário";
+    public string Name => http.HttpContext?.User.FindFirstValue("atlas_display_name") ?? "Usuário";
 }
 
 public sealed class AuditService(FinanceDbContext db, CurrentUser user)

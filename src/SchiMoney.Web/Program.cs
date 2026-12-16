@@ -66,6 +66,7 @@ builder.Services.AddScoped<LegacySchiMoneyImporter>();
 builder.Services.AddScoped<BarbershopRecurringSaleService>();
 builder.Services.AddScoped<BarbershopRecurringExpenseService>();
 
+builder.Services.AddAtlasAvailabilityGuards(builder.Configuration);
 builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
@@ -117,6 +118,21 @@ app.UseStaticFiles(new StaticFileOptions
 
 app.UseRouting();
 app.UseAuthentication();
+app.UseRateLimiter();
+// Preserve Identity login/owner IDs; the display name is separate from the email and refreshed for existing sessions.
+app.Use(async (context, next) => {
+    if (context.User.Identity is System.Security.Claims.ClaimsIdentity identity && identity.IsAuthenticated) {
+        var users = context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await users.GetUserAsync(context.User);
+        if (user is not null) {
+            var display = user.DisplayName?.Trim();
+            if (string.IsNullOrWhiteSpace(display) || string.Equals(display, user.Email, StringComparison.OrdinalIgnoreCase) || display.Contains("@")) display = "Usuário";
+            foreach (var claim in identity.FindAll("atlas_display_name").ToArray()) identity.RemoveClaim(claim);
+            identity.AddClaim(new System.Security.Claims.Claim("atlas_display_name", display));
+        }
+    }
+    await next();
+});
 app.UseAuthorization();
 
 string? atlasStartupIssue = null;
@@ -129,7 +145,7 @@ app.MapGet("/health", async (IServiceProvider services) =>
             return Results.Json(new
             {
                 status = "degraded",
-                application = "ATLAS Work",
+                application = "ATLAS Business",
                 database = "unknown",
                 schema = "atlas-startup-error",
                 issue = atlasStartupIssue
@@ -150,7 +166,7 @@ app.MapGet("/health", async (IServiceProvider services) =>
         return Results.Ok(new
         {
             status = "healthy",
-            application = "ATLAS Work",
+            application = "ATLAS Business",
             repository = "SchiMoney",
             database = "connected",
             schema = "ready",
@@ -189,7 +205,7 @@ try
 catch (Exception ex)
 {
     atlasStartupIssue = $"{ex.GetType().Name}: {ex.Message}";
-    app.Logger.LogCritical(ex, "Falha ao preparar o núcleo ATLAS Work. O processo continuará ativo para diagnóstico.");
+    app.Logger.LogCritical(ex, "Falha ao preparar o núcleo ATLAS Business. O processo continuará ativo para diagnóstico.");
 }
 
 app.Run();

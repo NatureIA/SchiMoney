@@ -1,6 +1,6 @@
 @{
   ViewData["Title"] = "Chat";
-  var firstName = (User.Identity?.Name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+  var firstName = (User.FindFirst("atlas_display_name")?.Value ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
   var initialGreeting = string.IsNullOrWhiteSpace(firstName) ? "Olá!" : $"Olá, {firstName}!";
 }
 <section class="atlas-ai-page" aria-labelledby="atlasAiHeading">
@@ -76,7 +76,7 @@
     <form id="atlasAiForm" class="atlas-ai-composer" autocomplete="off">
       @Html.AntiForgeryToken()
       <div class="atlas-ai-inputline">
-        <textarea id="atlasAiQuestion" name="question" rows="2" maxlength="1000" aria-label="Sua pergunta" placeholder="Pergunte sobre suas finanças ou como usar o ATLAS..." required></textarea>
+        <textarea id="atlasAiQuestion" name="question" rows="2" maxlength="1000" aria-label="Sua pergunta" placeholder="Pergunte sobre suas finanças ou como usar o ATLAS Business..." required></textarea>
         <button id="atlasAiSubmit" type="submit" aria-label="Enviar pergunta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14-8-4.5 16-3.1-6.4L5 12Z"/><path d="m11.4 13.6 7.6-9.6"/></svg>
         </button>

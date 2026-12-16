@@ -1,31 +1,42 @@
 @model SchiMoney.Web.Models.LoginViewModel
 @{ ViewData["Title"]="Entrar"; }
-<section class="atlas-login" aria-label="Acesso ao ATLAS Work">
+<section class="atlas-login" aria-label="Acesso ao ATLAS Business">
   <div class="atlas-login-visual">
-    <div class="atlas-login-brand" aria-label="ATLAS Work">
+    <div class="atlas-login-brand" aria-label="ATLAS Business">
       <img class="atlas-login-lockup" src="@Url.Content("~/icons/atlas-lockup.svg")" alt="ATLAS" width="146" height="108" />
-      <span>WORK · FINANCIAL INTELLIGENCE</span>
+      <span>BUSINESS · FINANCIAL INTELLIGENCE</span>
     </div>
     <div class="atlas-login-message">
       <h1>Clareza para<br />decidir.<br />Controle para<br />crescer.</h1>
     </div>
-    <p class="atlas-login-footer">Gestão financeira profissional em um único ambiente.</p>
+    <p class="atlas-login-footer">Uma nova perspectiva sobre as suas finanças.</p>
   </div>
   <div class="atlas-login-panel">
     <div class="atlas-login-content">
-      <h2>Bem-vindo ao ATLAS Work</h2>
-      <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" class="atlas-login-form">
+      <h2>Bem-vindo ao ATLAS Business</h2>
+      <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post" asp-antiforgery="true" class="atlas-login-form">
         <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
         <div class="atlas-login-field">
           <label asp-for="Email">E-mail</label>
-          <input asp-for="Email" type="text" autocomplete="username" inputmode="email" placeholder="Seu e-mail cadastrado" required />
+          <input asp-for="Email" type="text" autocomplete="username" inputmode="text" maxlength="180" placeholder="Seu e-mail cadastrado" required />
           <span asp-validation-for="Email" class="validation"></span>
         </div>
         <div class="atlas-login-field">
           <label asp-for="Password">Senha</label>
           <div class="atlas-login-password-wrap">
             <input asp-for="Password" type="password" autocomplete="current-password" required />
-            <button class="atlas-login-password-toggle" id="atlasPasswordToggle" type="button" aria-controls="Password" aria-label="Mostrar senha" aria-pressed="false">◉</button>
+            <button class="atlas-login-password-toggle" id="atlasPasswordToggle" type="button" aria-controls="Password" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha">
+              <svg class="atlas-password-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="atlas-password-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 3 21 21" />
+                <path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3.3 4.1" />
+                <path d="M6.1 6.2C3.4 8.1 2 12 2 12s3.5 7 10 7a10.5 10.5 0 0 0 4.2-.9" />
+                <path d="M10 10a3 3 0 0 0 4 4" />
+              </svg>
+            </button>
           </div>
           <span asp-validation-for="Password" class="validation"></span>
         </div>
@@ -35,16 +46,20 @@
     </div>
   </div>
 </section>
+
 <script>
-(() => {
-  const password=document.getElementById('Password');
-  const toggle=document.getElementById('atlasPasswordToggle');
-  if(!password||!toggle)return;
-  toggle.addEventListener('click',()=>{
-    const visible=password.type==='password';
-    password.type=visible?'text':'password';
-    toggle.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');
-    toggle.setAttribute('aria-pressed',String(visible));
-  });
-})();
+  (() => {
+    const password = document.getElementById('Password');
+    const toggle = document.getElementById('atlasPasswordToggle');
+    if (!password || !toggle) return;
+    toggle.addEventListener('click', () => {
+      const visible = password.type === 'password';
+      password.type = visible ? 'text' : 'password';
+      const label = visible ? 'Ocultar senha' : 'Mostrar senha';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+      // One accessible state drives both the input and the displayed eye icon.
+      toggle.setAttribute('aria-pressed', String(visible));
+    });
+  })();
 </script>

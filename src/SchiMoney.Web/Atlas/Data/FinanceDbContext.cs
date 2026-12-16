@@ -5,6 +5,7 @@ namespace Atlas.Data;
 
 public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options) : DbContext(options)
 {
+    public DbSet<AtlasProfilePhoto> ProfilePhotos => Set<AtlasProfilePhoto>();
     public DbSet<PushDeviceSubscription> PushDevices => Set<PushDeviceSubscription>();
     public DbSet<AtlasUserNotification> Notifications => Set<AtlasUserNotification>();
     public DbSet<AtlasNotificationPreference> NotificationPreferences => Set<AtlasNotificationPreference>();
@@ -19,6 +20,8 @@ public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options)
 
     protected override void OnModelCreating(ModelBuilder b)
     {
+        var profile=b.Entity<AtlasProfilePhoto>();
+        profile.ToTable("AtlasProfilePhotos"); profile.HasKey(x=>x.UserId); profile.Property(x=>x.UserId).HasMaxLength(450); profile.Property(x=>x.Image).HasColumnType("varbinary(max)");
         var push=b.Entity<PushDeviceSubscription>();
         push.ToTable("AtlasPushSubscriptions"); push.HasKey(x=>x.Id);
         push.Property(x=>x.UserId).HasMaxLength(450);

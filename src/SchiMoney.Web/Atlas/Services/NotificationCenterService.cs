@@ -9,7 +9,7 @@ namespace Atlas.Services;
 // A unique (UserId,DedupeKey) constraint plus a locked conditional insert makes
 // concurrent page visits and scheduled retries safe.
 public sealed class NotificationCenterService(
-    FinanceDbContext db, RecurringService recurring, ILogger<NotificationCenterService> logger)
+    FinanceDbContext db, RecurringService recurring, ILogger<NotificationCenterService> logger, SchiMoney.Web.Data.AppDbContext identityDb)
 {
     private static readonly CultureInfo Pt = CultureInfo.GetCultureInfo("pt-BR");
     private static readonly TimeZoneInfo Brasilia =
@@ -128,11 +128,7 @@ public sealed class NotificationCenterService(
     // Scheduled dispatch also creates in-app history for users without push devices.
     public async Task<int> SyncAllActiveUsersAsync(CancellationToken ct=default)
     {
-        var userIds=(await db.Expenses.AsNoTracking().Select(x=>x.UserId)
-            .Concat(db.Revenues.AsNoTracking().Select(x=>x.UserId))
-            .Concat(db.PushDevices.AsNoTracking().Select(x=>x.UserId))
-            .Distinct().ToListAsync(ct))
-            .OrderBy(x=>x,StringComparer.Ordinal).ToList();
+        var userIds=(await identityDb.Users.AsNoTracking().Select(x=>x.Id).ToListAsync(ct)).OrderBy(x=>x,StringComparer.Ordinal).ToList();
         var added=0;
         foreach(var userId in userIds)
         {

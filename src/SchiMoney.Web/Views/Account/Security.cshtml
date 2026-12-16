@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"]="Segurança";
+}
+<div class="section-heading"><div><div class="eyebrow">MINHA CONTA / CONFIGURAÇÕES</div><h2>Alterar senha</h2><p class="muted">Mantenha sua conta protegida.</p></div><a class="btn ghost" asp-controller="Home" asp-action="Index">← Voltar</a></div>
+<section class="card atlas-profile-card">
+  <form asp-controller="Account" asp-action="ChangePassword" asp-antiforgery="true" method="post" class="stack-form">
+    <div class="field"><label for="currentPassword">Senha atual</label><input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password" maxlength="512" required /></div>
+    <div class="field"><label for="newPassword">Nova senha</label><input type="password" id="newPassword" name="newPassword" autocomplete="new-password" minlength="12" maxlength="128" required /><small class="field-help">Use pelo menos 12 caracteres.</small></div>
+    <div class="field"><label for="confirmPassword">Confirmar nova senha</label><input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required /></div>
+    <button class="btn dark" type="submit">Alterar senha</button>
+  </form>
+</section>

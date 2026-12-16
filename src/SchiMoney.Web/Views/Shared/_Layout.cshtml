@@ -2,10 +2,10 @@
   var path=Context.Request.Path.ToString().ToLowerInvariant();
   var authenticated=User.Identity?.IsAuthenticated==true;
   var title=ViewData["Title"]?.ToString()??"Visão geral";
-  var userName=User.Identity?.Name??"Usuário";
+  var userName=User.FindFirst("atlas_display_name")?.Value??"Usuário";
   var initial=userName.Length>0?userName[0].ToString().ToUpperInvariant():"U";
-  var userId=User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value??"0";
-  var mobileThemeKey="atlas-work-mobile-ui-theme:"+userId;
+  var userId=User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+  var mobileThemeKey="atlas-work-mobile-ui-theme:"+(userId??"0");
 }
 <!DOCTYPE html>
 <html lang="pt-BR" data-atlas-mobile-theme-key="@(authenticated?mobileThemeKey:"")" data-atlas-desktop-layout="@(authenticated?"modern":null)">
@@ -14,11 +14,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#6350e8" />
-  <meta name="application-name" content="ATLAS Work" />
+  <meta name="application-name" content="ATLAS Business" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="ATLAS Work" />
+  <meta name="apple-mobile-web-app-title" content="ATLAS Business" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="/icons/atlas-app.svg" />
   <link rel="apple-touch-icon" href="/icons/atlas-192.png" />
@@ -33,64 +33,66 @@
       } catch (_) {}
     </script>
   }
-  <title>@title · ATLAS Work</title>
+  <title>@title · ATLAS Business</title>
   <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
   <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+  <style>.atlas-business-subbrand{display:block;text-align:center;color:var(--text);font-size:10px;font-weight:800;letter-spacing:.24em;line-height:1.2}.atlas-brand-identity{flex-direction:column;gap:0}.atlas-business-subbrand{margin-top:-4px}[data-account-layer=modules]{max-height:65dvh;overflow-y:auto}</style>
 </head>
 <body class="@(authenticated?"app-body":"auth-body")">
 @if(authenticated){
   <button class="menu-backdrop" id="menuBackdrop" type="button" aria-label="Fechar menu"></button>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" asp-controller="Home" asp-action="Index" asp-area="">
-      <span class="brand-mark">A</span>
-      <span><strong>ATLAS</strong><small>WORK</small></span>
-    </a>
-    <div class="nav-caption">GESTÃO FINANCEIRA</div>
+    <div class="brand atlas-brand-identity"><img class="atlas-brand-lockup" src="@Url.Content("~/icons/atlas-lockup.svg")" alt="ATLAS Business" width="178" height="132" /><span class="atlas-business-subbrand">BUSINESS</span></div>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a class="@(path=="/"||path.StartsWith("/home")?"selected":"")" asp-controller="Home" asp-action="Index"><span class="nav-icon">⌂</span>Visão geral</a>
-      <a class="@(path.StartsWith("/intelligence")?"selected":"")" asp-controller="Intelligence" asp-action="Index"><span class="nav-icon">◇</span>Chat</a>
-      <a class="@(path.StartsWith("/revenue")?"selected":"")" asp-controller="Revenue" asp-action="Index"><span class="nav-icon">↗</span>Receitas</a>
-      <a class="@(path.StartsWith("/expenses")?"selected":"")" asp-controller="Expenses" asp-action="Index"><span class="nav-icon">↙</span>Despesas</a>
-      <a class="@(path.StartsWith("/items")?"selected":"")" asp-controller="Items" asp-action="Index"><span class="nav-icon">▦</span>Itens</a>
-      <a class="@(path.StartsWith("/goals")?"selected":"")" asp-controller="Goals" asp-action="Index"><span class="nav-icon">◎</span>Metas</a>
-      <a class="@(path.StartsWith("/reports")?"selected":"")" asp-controller="Reports" asp-action="Index"><span class="nav-icon">▥</span>Relatórios</a>
+      <a class="@(path=="/"||path.StartsWith("/home")?"selected":"")" asp-area="" asp-controller="Home" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span> Visão geral</a>
+      <a class="@(path.StartsWith("/intelligence")?"selected":"")" asp-area="" asp-controller="Intelligence" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></span> Chat</a>
+      <a class="@(path.StartsWith("/revenue")?"selected":"")" asp-area="" asp-controller="Revenue" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 19 19 5M9 5h10v10"/></svg></span> Receitas</a>
+      <a class="@(path.StartsWith("/expenses")?"selected":"")" asp-area="" asp-controller="Expenses" asp-action="Index"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 5 5 19M15 19H5V9"/></svg></span> Despesas</a>
+      <button id="atlasMobileAccountButton" class="atlas-mobile-account-button" type="button" aria-label="Minha conta" aria-controls="atlasMobileAccountPanel" aria-expanded="false">
+        <span class="atlas-profile-avatar"><span>@initial</span><img data-atlas-avatar data-src="@Url.Action("Photo","Account")" alt="" hidden /></span>
+      </button>
     </nav>
     <div class="sidebar-spacer"></div>
-    <button id="atlasThemeToggle" class="atlas-theme-toggle" type="button" aria-pressed="false" aria-label="Ativar tema escuro">
-      <span class="theme-toggle-icon">☾</span><span class="theme-toggle-text">Tema escuro</span><span class="theme-toggle-state">CLARO</span>
+    <button id="atlasDesktopAccountButton" class="atlas-desktop-account-button" type="button" aria-label="Minha conta" aria-controls="atlasMobileAccountPanel" aria-expanded="false">
+      <span class="atlas-profile-avatar"><span>@initial</span><img data-atlas-avatar data-src="@Url.Action("Photo","Account")" alt="" hidden /></span>
+      <span class="atlas-desktop-account-copy"><strong>Minha conta</strong><small>@userName</small></span>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </button>
-    <div class="sidebar-foot">
-      <span class="sidebar-status"><i class="status-dot"></i>ATLAS Work</span>
-      <small>@userName</small>
-    </div>
+    <button id="atlasThemeToggle" class="atlas-theme-toggle" type="button" aria-pressed="false" aria-label="Ativar tema escuro">
+      <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+      <span class="theme-toggle-text">Tema escuro</span>
+      <span class="theme-toggle-state" aria-hidden="true">CLARO</span>
+    </button>
   </aside>
-
+  @await Html.PartialAsync("_MobileAccountMenu")
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-content">
         <div class="topbar-left">
-          <button id="menuButton" class="mobile-menu" type="button" aria-label="Abrir navegação">☰</button>
+          <button id="menuButton" class="mobile-menu" type="button" aria-label="Abrir navegação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
           <div><h1>@title</h1></div>
         </div>
         <div class="account">
-          <button id="atlasMobileThemeToggle" class="atlas-mobile-theme-toggle" type="button" aria-pressed="false" aria-label="Ativar tema escuro">☾</button>
-          <a class="atlas-notification-bell" asp-controller="Notifications" asp-action="Index" aria-label="Central de Notificações" title="Central de Notificações">
-            <span aria-hidden="true">●</span><span id="atlasNotificationBadge" class="atlas-notification-badge" hidden>0</span>
+          <button id="atlasMobileThemeToggle" class="atlas-mobile-theme-toggle" type="button" aria-pressed="false" aria-label="Ativar tema escuro">
+            <svg class="atlas-theme-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+            <svg class="atlas-theme-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+          <a class="atlas-notification-bell" asp-area="" asp-controller="Notifications" asp-action="Index" aria-label="Abrir Central de Notificações" title="Central de Notificações">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path>
+            </svg>
+            <span id="atlasNotificationBadge" class="atlas-notification-badge" hidden>0</span>
           </a>
-          <span class="avatar">@initial</span>
-          <form asp-controller="Account" asp-action="Logout" asp-area="" method="post">
-            <button class="signout" type="submit">Sair</button>
-          </form>
+          <form class="atlas-desktop-account-logout" asp-area="" asp-controller="Account" asp-action="Logout" method="post"><button class="signout" title="Sair da conta" type="submit">Sair</button></form>
         </div>
       </div>
     </header>
-
     <section class="atlas-push-invite" id="atlasPushInvite" role="dialog" aria-modal="true" aria-labelledby="atlasPushInviteTitle" hidden>
       <div class="atlas-push-invite-panel">
         @Html.AntiForgeryToken()
         <div class="atlas-push-invite-symbol" aria-hidden="true">A</div>
         <h2 id="atlasPushInviteTitle">Receber alertas financeiros?</h2>
-        <p>O ATLAS Work pode avisar sobre despesas pendentes e recebimentos previstos mesmo quando o aplicativo estiver fechado.</p>
+        <p>O ATLAS Business pode avisar sobre despesas pendentes mesmo quando o aplicativo estiver fechado. Você poderá receber até quatro resumos diários, conforme a urgência das despesas.</p>
         <p class="atlas-push-invite-feedback" id="atlasPushInviteFeedback" role="status"></p>
         <div class="atlas-push-invite-actions">
           <button type="button" id="atlasPushAccept" class="btn dark">Ativar notificações</button>
@@ -98,18 +100,17 @@
         </div>
       </div>
     </section>
-
     <main class="content">
       @if(TempData["Success"] is string success){
         <div role="status" class="toast success atlas-undo-toast">
           <span>@success</span>
           @if(TempData["UndoExpenseId"] is string undoExpenseId){
-            <form asp-controller="Expenses" asp-action="UndoPay" asp-route-id="@undoExpenseId" method="post">
+            <form asp-area="" asp-controller="Expenses" asp-action="UndoPay" asp-route-id="@undoExpenseId" method="post" asp-antiforgery="true">
               <button class="atlas-undo-button" type="submit">Desfazer pagamento</button>
             </form>
           }
           @if(TempData["UndoRevenueId"] is string undoRevenueId){
-            <form asp-controller="Revenue" asp-action="UndoReceive" asp-route-id="@undoRevenueId" method="post">
+            <form asp-area="" asp-controller="Revenue" asp-action="UndoReceive" asp-route-id="@undoRevenueId" method="post" asp-antiforgery="true">
               <button class="atlas-undo-button" type="submit">Desfazer recebimento</button>
             </form>
           }
@@ -125,6 +126,7 @@
 <script src="~/js/notifications.js" asp-append-version="true"></script>
 <script src="~/js/notification-center.js" asp-append-version="true"></script>
 <script src="~/js/theme.js" asp-append-version="true"></script>
+<script src="~/js/mobile-account.js" asp-append-version="true"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
 <script src="~/js/toast.js" asp-append-version="true"></script>
 <script src="~/js/pwa.js" asp-append-version="true"></script>

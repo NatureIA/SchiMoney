@@ -26,7 +26,8 @@ public static class DbInitializer
                 UserName = email,
                 Email = email,
                 EmailConfirmed = true,
-                DisplayName = "Administrador"
+                DisplayName = configuration["SCHIMONEY_ADMIN_NAME"] ?? "Administrador",
+                CreatedAtUtc = DateTime.UtcNow
             };
 
             var result = await userManager.CreateAsync(user, password);

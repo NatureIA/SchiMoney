@@ -1,6 +1,6 @@
 {
-  "name": "ATLAS Work — Gestão Financeira",
-  "short_name": "ATLAS Work",
+  "name": "ATLAS Business — Gestão Financeira",
+  "short_name": "ATLAS Business",
   "id": "/schimoney-app-v2",
   "start_url": "/",
   "scope": "/",
@@ -8,7 +8,7 @@
   "display_override": ["standalone"],
   "background_color": "#f4f5f3",
   "theme_color": "#6350e8",
-  "description": "Gestão financeira profissional ATLAS Work",
+  "description": "Gestão financeira profissional ATLAS Business",
   "lang": "pt-BR",
   "prefer_related_applications": false,
   "icons": [

@@ -1,4 +1,4 @@
-name: Automatic SchiMoney deploy
+name: ATLAS Business - deploy automático
 
 on:
   push:
@@ -73,14 +73,14 @@ jobs:
                 try {
                   $body = $text | ConvertFrom-Json
                   if ($body.status -eq "healthy" -and $body.database -eq "connected" -and $body.schema -eq "ready") {
-                    Write-Host "ATLAS Work publicado com HTTPS válido e banco validado."
+                    Write-Host "ATLAS Business publicado com HTTPS válido e banco validado."
                     break
                   }
                   if ($body.schema -eq "atlas-startup-error") {
-                    throw "Falha de inicialização ATLAS Work: $($body.issue)"
+                    throw "Falha de inicialização ATLAS Business: $($body.issue)"
                   }
                 } catch {
-                  if ($_.Exception.Message -like "Falha de inicialização ATLAS Work:*") { throw }
+                  if ($_.Exception.Message -like "Falha de inicialização ATLAS Business:*") { throw }
                 }
               }
             }
@@ -89,7 +89,7 @@ jobs:
             }
 
             if ($attempt -eq $maxAttempts) {
-              throw "ATLAS Work foi publicado, mas HTTPS ainda não está válido."
+              throw "ATLAS Business foi publicado, mas HTTPS ainda não está válido."
             }
 
             Start-Sleep -Seconds 10
@@ -129,8 +129,8 @@ jobs:
           if ($manifestResponse.Headers["Content-Type"] -notlike "application/manifest+json*") {
             throw "Manifest com MIME incorreto: $($manifestResponse.Headers["Content-Type"])"
           }
-          if ($manifestBody.name -ne "ATLAS Work — Gestão Financeira") { throw "Manifest sem nome válido." }
-          if ($manifestBody.short_name -ne "ATLAS Work") { throw "Manifest sem short_name válido." }
+          if ($manifestBody.name -ne "ATLAS Business — Gestão Financeira") { throw "Manifest sem nome válido." }
+          if ($manifestBody.short_name -ne "ATLAS Business") { throw "Manifest sem short_name válido." }
           if ($manifestBody.id -ne "/schimoney-app-v2") { throw "Manifest com id inválido." }
           if ($manifestBody.start_url -ne "/") { throw "Manifest com start_url inválido." }
           if ($manifestBody.scope -ne "/") { throw "Manifest com scope inválido." }
@@ -152,6 +152,6 @@ jobs:
             throw "Raiz do PWA não referencia manifest.webmanifest."
           }
 
-          Write-Host "PWA ATLAS Work validado: HTTPS, manifest, MIME, start_url, scope, ícones e service worker."
+          Write-Host "PWA ATLAS Business validado: HTTPS, manifest, MIME, start_url, scope, ícones e service worker."
 
 

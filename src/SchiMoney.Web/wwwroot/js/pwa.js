@@ -9,7 +9,7 @@
   if ('serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/service-worker.js', { scope: '/', updateViaCache: 'none' })
-        .catch(error => console.warn('ATLAS Work PWA: service worker indisponível', error));
+        .catch(error => console.warn('ATLAS Business PWA: service worker indisponível', error));
     });
   }
 
@@ -28,13 +28,13 @@
     if (!dialog) return;
     const message = dialog.querySelector('[data-install-help]');
     if (isIOS && !isSafari) {
-      message.textContent = 'No iPhone ou iPad, abra o ATLAS no Safari. Toque em Compartilhar e selecione Adicionar à Tela de Início.';
+      message.textContent = 'No iPhone ou iPad, abra o ATLAS Business no Safari. Toque em Compartilhar e selecione Adicionar à Tela de Início.';
     } else if (isIOS) {
       message.textContent = 'No Safari, toque no botão Compartilhar e selecione Adicionar à Tela de Início. Confirme em Adicionar.';
     } else if (isAndroid) {
       message.textContent = 'Abra o menu do navegador (⋮) e selecione Instalar aplicativo ou Adicionar à tela inicial, se disponível.';
     } else {
-      message.textContent = 'Abra o menu do navegador e procure Instalar ATLAS Work ou Instalar aplicativo. A instalação depende do suporte do navegador e de acesso HTTPS.';
+      message.textContent = 'Abra o menu do navegador e procure Instalar ATLAS Business ou Instalar aplicativo. A instalação depende do suporte do navegador e de acesso HTTPS.';
     }
     dialog.hidden = false;
     dialog.querySelector('[data-install-close]')?.focus();
@@ -50,17 +50,17 @@
     button.type = 'button';
     button.id = 'atlasInstallButton';
     button.className = 'atlas-install-button';
-    button.textContent = 'Instalar ATLAS Work';
-    button.setAttribute('aria-label', 'Instalar o aplicativo ATLAS Work');
+    button.textContent = 'Instalar ATLAS Business';
+    button.setAttribute('aria-label', 'Instalar o aplicativo ATLAS Business');
 
     dialog = document.createElement('section');
     dialog.className = 'atlas-install-help';
     dialog.hidden = true;
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-modal', 'true');
-    dialog.setAttribute('aria-label', 'Como instalar o ATLAS');
+    dialog.setAttribute('aria-label', 'Como instalar o ATLAS Business');
     const title = document.createElement('strong');
-    title.textContent = 'Instalar ATLAS Work';
+    title.textContent = 'Instalar ATLAS Business';
     const message = document.createElement('p');
     message.setAttribute('data-install-help', '');
     const close = document.createElement('button');
@@ -82,7 +82,7 @@
         await prompt.prompt();
         await prompt.userChoice;
       } catch (error) {
-        console.warn('ATLAS Work PWA: prompt não disponível', error);
+        console.warn('ATLAS Business PWA: prompt não disponível', error);
         showHelp();
       }
     });

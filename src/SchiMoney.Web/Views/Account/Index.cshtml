@@ -1,0 +1,102 @@
+@model AccountProfileVm
+@{
+    ViewData["Title"]="Meu perfil";
+    var initial=string.IsNullOrWhiteSpace(Model.Name)?"U":Model.Name.Trim()[0].ToString().ToUpperInvariant();
+}
+<div class="section-heading atlas-profile-page-heading"><div><div class="eyebrow">MINHA CONTA</div><h2>Meu perfil</h2><p class="muted">Suas informações pessoais no ATLAS Business.</p></div><a class="btn ghost" asp-controller="Home" asp-action="Index">← Voltar</a></div>
+<section class="card atlas-profile-card" id="atlasProfileCard" data-has-photo="@(Model.HasPhoto?"true":"false")">
+  <div class="atlas-profile-photo-section">
+  <h3>Foto de perfil</h3>
+  <div class="atlas-profile-photo-row">
+    <span class="atlas-profile-avatar"><span>@initial</span>@if(Model.HasPhoto){<img src="@Url.Action("Photo","Account")" alt="Sua foto de perfil" />}<img id="atlasProfilePhotoPreview" alt="Prévia da foto selecionada" hidden /></span>
+    <div class="atlas-profile-photo-identity"><strong>@Model.Name</strong><p class="muted">Personalize sua conta.</p></div>
+  </div>
+  <form asp-controller="Account" asp-action="UploadPhoto" asp-antiforgery="true" method="post" enctype="multipart/form-data" id="atlasProfilePhotoForm">
+    <div class="field atlas-profile-native-picker">
+      <label for="atlasProfilePhotoFile">@(Model.HasPhoto?"Alterar foto":"Adicionar foto")</label>
+      <input type="file" id="atlasProfilePhotoFile" name="photo" accept="image/jpeg,image/png,image/webp" required />
+      <small class="field-help">JPG, PNG ou WebP. A foto será recortada em formato quadrado e compactada automaticamente.</small>
+    </div>
+    <div class="atlas-profile-mobile-picker">
+      <div id="atlasProfilePhotoStatus" class="atlas-profile-photo-status" role="status" aria-live="polite">@(Model.HasPhoto?"Foto de perfil salva":"Adicione uma foto para personalizar seu perfil.")</div>
+      <p id="atlasProfilePhotoHint" class="atlas-profile-photo-hint" hidden></p>
+      <button class="btn dark atlas-profile-choose" id="atlasProfilePhotoChoose" type="button">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span id="atlasProfilePhotoChooseText">@(Model.HasPhoto?"Alterar foto":"Adicionar foto de perfil")</span>
+      </button>
+    </div>
+    <p class="atlas-profile-error" id="atlasProfilePhotoError" role="alert" hidden></p>
+    <div class="atlas-profile-actions atlas-profile-save-actions"><button class="btn dark" type="submit">Salvar foto</button></div>
+    <button class="btn ghost atlas-profile-mobile-cancel" id="atlasProfilePhotoCancel" type="button" hidden>Cancelar seleção</button>
+  </form>
+  @if(Model.HasPhoto){
+    <form asp-controller="Account" asp-action="RemovePhoto" asp-antiforgery="true" method="post" class="atlas-profile-remove-form" data-confirm="Remover sua foto de perfil?">
+      <div class="atlas-profile-actions"><button class="btn ghost" type="submit">Remover foto</button></div>
+    </form>
+  }
+  </div>
+  <dl class="atlas-profile-details">
+    <div class="atlas-profile-mobile-details-heading"><h3>Informações pessoais</h3></div>
+    <div><dt>Nome completo</dt><dd>@Model.Name</dd></div>
+    <div><dt>E-mail cadastrado</dt><dd>@Model.Email</dd></div>
+    <div><dt>Informações da conta</dt><dd>Conta ativa</dd></div>
+    <div><dt>Conta criada em</dt><dd>@(Model.CreatedAt?.ToString("dd/MM/yyyy") ?? "Não registrada")</dd></div>
+  </dl>
+  <div class="atlas-profile-photo-section"><h3>Nome de usuário</h3><form asp-controller="Account" asp-action="UpdateName" asp-antiforgery="true" method="post" class="stack-form"><div class="field"><label for="displayName">Nome completo</label><input id="displayName" name="displayName" value="@Model.Name" maxlength="120" minlength="2" autocomplete="name" required /><small class="field-help">O nome aparece no perfil e no Chat. O e-mail continua sendo utilizado para login.</small></div><button class="btn dark" type="submit">Salvar nome</button></form></div>
+  <div class="atlas-profile-photo-section" id="atlasProfileMigration">
+    <h3>Importar dados financeiros</h3>
+    <div class="atlas-profile-migration-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 17v-6m-3 3 3-3 3 3"/></svg>
+    </div>
+    <p class="atlas-profile-migration-copy">Traga suas receitas, despesas, parcelas e recorrências do ATLAS Offline para sua conta.</p>
+    @if(Context.Request.IsHttps){
+      <form asp-controller="Migration" asp-action="Import" asp-antiforgery="true" method="post" enctype="multipart/form-data" id="atlasMigrationForm">
+        <input type="file" id="migrationFile" name="file" accept=".atlasmig,application/octet-stream" required hidden />
+        <p id="atlasMigrationStatus" class="atlas-profile-migration-status" role="status" aria-live="polite" hidden></p>
+        <button class="btn dark atlas-profile-choose" id="atlasMigrationChoose" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg>
+          <span id="atlasMigrationChooseText">Selecionar arquivo</span>
+        </button>
+        <button class="btn dark" id="atlasMigrationSubmit" type="submit" name="confirm" value="true" hidden>Importar dados</button>
+        <button class="btn ghost" id="atlasMigrationCancel" type="button" hidden>Cancelar seleção</button>
+      </form>
+      <p class="atlas-profile-migration-note">Arquivo .atlasmig · até 32 MB<br />Importação única, em conta sem movimentações.</p>
+    }else{
+      <a class="btn dark" href="https://schimoney.runasp.net/conta/perfil">Abrir em conexão segura</a>
+      <p class="atlas-profile-migration-note">A importação requer HTTPS.</p>
+    }
+  </div>
+</section>
+<style>
+#atlasProfileMigration{min-width:0;margin:0;text-align:center;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#atlasProfileMigration>h3{font-size:inherit;font-weight:750;margin:0}
+#atlasProfileMigration .atlas-profile-migration-icon{width:64px;height:64px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:var(--surface2);border:1px solid var(--line);color:var(--text)}
+#atlasProfileMigration .atlas-profile-migration-copy,#atlasProfileMigration .atlas-profile-migration-note{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+#atlasProfileMigration .atlas-profile-migration-note{font-size:11px}
+#atlasProfileMigration .atlas-profile-migration-status{margin:0;font-size:12px;line-height:1.5;font-weight:600;color:var(--green);overflow-wrap:anywhere}
+#atlasMigrationForm{display:flex;flex-direction:column;gap:10px}
+#atlasProfileMigration .btn{width:100%;min-height:48px;font-size:13px;white-space:normal;justify-content:center;gap:8px}
+#atlasProfileMigration [hidden]{display:none!important}
+#atlasProfileMigration .atlas-profile-migration-status[data-invalid="true"]{color:var(--red)}
+</style>
+@section Scripts {
+<script>
+(()=>{'use strict';
+ const form=document.getElementById('atlasMigrationForm');
+ if(!form)return;
+ const file=document.getElementById('migrationFile'),choose=document.getElementById('atlasMigrationChoose'),chooseText=document.getElementById('atlasMigrationChooseText'),status=document.getElementById('atlasMigrationStatus'),save=document.getElementById('atlasMigrationSubmit'),cancel=document.getElementById('atlasMigrationCancel');
+ const reset=()=>{file.value='';status.textContent='';status.hidden=true;status.removeAttribute('data-invalid');save.hidden=true;cancel.hidden=true;chooseText.textContent='Selecionar arquivo';};
+ choose.addEventListener('click',()=>file.click());
+ file.addEventListener('change',()=>{
+  const selected=file.files[0];if(!selected){reset();return;}
+  const valid=selected.name.toLowerCase().endsWith('.atlasmig')&&selected.size>40&&selected.size<=32*1024*1024;
+  status.hidden=false;status.textContent=valid?selected.name:'Selecione um arquivo .atlasmig válido (até 32 MB).';
+  status.dataset.invalid=String(!valid);save.hidden=!valid;cancel.hidden=false;chooseText.textContent='Alterar arquivo';
+ });
+ cancel.addEventListener('click',reset);
+ form.addEventListener('submit',event=>{
+  if(save.hidden||!file.files[0])event.preventDefault();
+ });
+})();
+</script>
+}

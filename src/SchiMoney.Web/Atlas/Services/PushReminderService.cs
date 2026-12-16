@@ -147,7 +147,7 @@ public sealed class PushReminderService(
             if(preferences.RevenuePending && revenueWeek>0 && slot==8)parts.Add($"{revenueWeek} recebimento(s) nos próximos 7 dias");
             if(parts.Count==0)continue;
             var title=(preferences.ExpenseOverdue&&overdue>0) || (preferences.ExpenseToday&&dueToday>0) || (preferences.RevenuePending&&revenueLate>0)
-                ?"ATLAS — Seu financeiro precisa de atenção":"ATLAS — Próximos compromissos";
+                ?"ATLAS Business — Seu financeiro precisa de atenção":"ATLAS Business — Próximos compromissos";
             var body=string.Join("; ",parts)+". Confira sua Central de Notificações.";
             foreach(var device in devices.Where(x=>x.UserId==userId))
             {
@@ -219,7 +219,7 @@ public sealed class PushReminderService(
                 config["ATLAS_VAPID_PUBLIC_KEY"]!,config["ATLAS_VAPID_PRIVATE_KEY"]!);
             await new WebPushClient().SendNotificationAsync(
                 new PushSubscription(device.Endpoint,device.P256dh,device.Auth),
-                JsonSerializer.Serialize(new {title="ATLAS — Teste de notificação",
+                JsonSerializer.Serialize(new {title="ATLAS Business — Teste de notificação",
                     body="Esta notificação confirma que o dispositivo recebeu o teste.",
                     url="/Home",tag="atlas-push-test"}),vapid,ct);
             await db.PushDevices.Where(x=>x.Id==device.Id&&x.UserId==userId).ExecuteUpdateAsync(set=>set

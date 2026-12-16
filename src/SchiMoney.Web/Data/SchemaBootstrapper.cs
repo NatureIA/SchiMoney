@@ -6,6 +6,7 @@ public static class SchemaBootstrapper
 {
     public static async Task EnsureAsync(AppDbContext db)
     {
+        await db.Database.ExecuteSqlRawAsync("IF COL_LENGTH(N'dbo.AspNetUsers',N'CreatedAtUtc') IS NULL ALTER TABLE dbo.AspNetUsers ADD CreatedAtUtc datetime2 NULL;");
         var sql = """
 IF OBJECT_ID(N'[PersonalTransactions]', N'U') IS NULL
 BEGIN
