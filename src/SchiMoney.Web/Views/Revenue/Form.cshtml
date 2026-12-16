@@ -1,20 +1,20 @@
 @model RevenueInput
-@{ var edit=Model.Id.HasValue; ViewData["Title"]=edit?"Editar receita":"Nova receita"; }
+@{ var edit=Model.Id.HasValue; var business=User.HasClaim("atlas_business_enabled","true"); ViewData["Title"]=business?(edit?"Editar venda":"Registrar venda"):(edit?"Editar receita":"Nova receita"); }
 <div class="card form-card"><form asp-controller="Revenue" asp-action="@(edit?"Update":"Save")" asp-route-id="@Model.Id" method="post" asp-antiforgery="true" class="finance-form" id="revenueForm" data-edit="@(edit?"true":"false")" data-existing-recurring="@(Model.ExistingRecurring?"true":"false")" data-original-reference="@(Model.ReferenceDate?.ToString("yyyy-MM-dd")??"")">
 <div asp-validation-summary="All" class="validation"></div>
-<div class="field-grid"><div class="field"><label asp-for="ItemName">Item de receita <b>*</b></label><select asp-for="ItemName" id="itemSelect" required>
+<div class="field-grid"><div class="field"><label asp-for="ItemName">@(business?"Serviço / produto":"Item de receita") <b>*</b></label><select asp-for="ItemName" id="itemSelect" required>
 <option value="">Selecione</option>
 @foreach(var item in Model.Items.Where(x=>x.Active||x.Name==Model.ItemName)) {<option value="@item.Name">@item.Name</option>}
 @if(!string.IsNullOrWhiteSpace(Model.ItemName)&&Model.ItemName!="__new__"&&!Model.Items.Any(x=>x.Name==Model.ItemName)){<option value="@Model.ItemName">@Model.ItemName</option>}
 <option value="__new__">+ Criar novo item</option>
 </select><span asp-validation-for="ItemName" class="validation"></span></div>
-<div id="newItemField" class="field conditional hidden"><label asp-for="NewItemName">Nome do novo item</label><input asp-for="NewItemName" maxlength="160" placeholder="Ex.: Consultoria mensal" /></div>
+<div id="newItemField" class="field conditional hidden"><label asp-for="NewItemName">@(business?"Nome do novo serviço / produto":"Nome do novo item")</label><input asp-for="NewItemName" maxlength="160" placeholder="Ex.: Consultoria mensal" /></div>
 <div class="field"><div class="atlas-help-row"><label asp-for="ReferenceDate">Data de referência <b>*</b></label><details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: data de referência">?</summary><div class="atlas-help-panel">É a data à qual a receita pertence para os relatórios. Pode ser diferente da previsão e da data em que você recebeu o dinheiro.</div></details></div><input asp-for="ReferenceDate" type="date" min="2000-01-01" max="2100-12-31" required /><small class="field-help">Escolha o mês em que esta receita será contabilizada.</small><span asp-validation-for="ReferenceDate" class="validation"></span></div>
 <div class="field"><label asp-for="Amount">Valor <b>*</b></label><div class="currency-input"><span>R$</span><input asp-for="Amount" type="text" inputmode="decimal" autocomplete="off" data-money-input maxlength="48" placeholder="Ex.: 1.250,50" required /></div><span asp-validation-for="Amount" class="validation"></span><small class="field-help">Aceita valores como 1250,50 ou 1.250,50.</small></div>
 <div class="field"><label asp-for="PaymentMethod">Forma de recebimento</label><select asp-for="PaymentMethod">
 @foreach(var method in new[]{"Pix","Dinheiro","Débito","Crédito","Transferência"}){<option value="@method">@method</option>}
 </select></div>
-<div class="field"><label asp-for="ReferenceName">Referência (opcional)</label><input asp-for="ReferenceName" maxlength="160" placeholder="Origem ou descrição complementar" /></div>
+<div class="field"><label asp-for="ReferenceName">@(business?"Cliente / referência (opcional)":"Referência (opcional)")</label><input asp-for="ReferenceName" maxlength="160" placeholder="@(business?"Nome do cliente ou referência":"Origem ou descrição complementar")" /></div>
 <div class="field"><div class="atlas-help-row"><label asp-for="ExpectedReceiptDate">Data prevista para receber</label><details class="atlas-help atlas-help-align-right"><summary aria-label="Ajuda: data prevista para receber">?</summary><div class="atlas-help-panel">É quando você espera receber o dinheiro. Não altera o mês de referência da receita. Informe esta data se o recebimento ainda estiver pendente ou se a receita se repetir todo mês.</div></details></div><input asp-for="ExpectedReceiptDate" type="date" /><small class="field-help">Obrigatória para receitas a receber ou que se repetem mensalmente.</small></div>
 <div class="field"><label asp-for="ReceivedDate">Data em que recebeu</label><input asp-for="ReceivedDate" type="date" /><small class="field-help">Opcional para receitas já recebidas. Sem preenchimento, uma nova receita recebida usa a data de hoje.</small></div>
 <div class="field full"><label asp-for="Received">Situação do recebimento</label><select asp-for="Received" id="revenueReceived"><option value="true">Recebido</option><option value="false">A receber</option></select></div>

@@ -2,6 +2,7 @@
 @{
   ViewData["Title"]="Visão geral";
   var pt=CultureInfo.GetCultureInfo("pt-BR");
+  var business=User.HasClaim("atlas_business_enabled","true");
   var selected=new DateTime(Model.Year,Model.Month==0?1:Model.Month,1);
   var previous=selected.AddMonths(-1);
   var following=selected.AddMonths(1);
@@ -62,7 +63,7 @@
     <span class="atlas-quick-label">REGISTRAR MOVIMENTAÇÃO</span>
     <div class="atlas-quick-links">
       <a asp-controller="Expenses" asp-action="Create" class="btn dark atlas-quick-link"><span aria-hidden="true">＋</span> Nova despesa</a>
-      <a asp-controller="Revenue" asp-action="Create" class="btn ghost atlas-quick-link"><span aria-hidden="true">＋</span> Nova receita</a>
+      <a asp-controller="Revenue" asp-action="Create" class="btn ghost atlas-quick-link"><span aria-hidden="true">＋</span> @(business?"Registrar venda":"Nova receita")</a>
     </div>
   </nav>
 
@@ -81,7 +82,7 @@
   <div class="atlas-v2-summary" aria-label="Resumo de receitas e despesas">
     <a asp-controller="Revenue" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month" class="atlas-v2-finance-card atlas-v2-finance-revenue">
       <span class="atlas-v2-finance-icon" aria-hidden="true">↑</span>
-      <span class="atlas-v2-finance-content"><span class="atlas-v2-kicker">Receitas</span><strong>@Model.Revenue.ToString("C",pt)</strong><small>Registradas no período</small></span>
+      <span class="atlas-v2-finance-content"><span class="atlas-v2-kicker">@(business?"Faturamento":"Receitas")</span><strong>@Model.Revenue.ToString("C",pt)</strong><small>Registradas no período</small></span>
       <svg class="atlas-v2-sparkline" viewBox="0 0 100 55" preserveAspectRatio="none" aria-hidden="true"><polyline points="@revenueSpark"/></svg>
     </a>
     @if(!Model.FullYear){
@@ -107,6 +108,23 @@
     <strong class="@(Model.AccumulatedResult<0?"atlas-v2-negative":null)">@Model.AccumulatedResult.ToString("C",pt)</strong>
   </section>
 
+  @if(business){
+    <section class="card atlas-business-performance" aria-label="Indicadores Business">
+      <div class="card-title"><div><div class="eyebrow">BUSINESS</div><h3>Desempenho operacional</h3></div><a asp-controller="Reports" asp-action="Index" asp-route-year="@Model.Year" class="btn ghost">Relatórios</a></div>
+      <div class="atlas-business-metrics">
+        <div><span>Margem operacional</span><strong>@Model.Margin.ToString("N1",pt)%</strong><small>Resultado ÷ faturamento</small></div>
+        <div><span>Vendas / receitas</span><strong>@Model.SalesCount</strong><small>Registros no período</small></div>
+        <div><span>Ticket médio</span><strong>@Model.Ticket.ToString("C",pt)</strong><small>Por registro de receita</small></div>
+        <div><span>@(Model.Target>0?"Meta de faturamento":"Projeção de faturamento")</span><strong>@(Model.Target>0?Model.Target.ToString("C",pt):Model.ProjectedRevenue.ToString("C",pt))</strong><small>@(Model.Target>0?$"Faltam {Model.Remaining.ToString("C",pt)}":"Baseada nos registros do período")</small></div>
+      </div>
+      <p class="muted">@Model.Insight</p>
+      @if(Model.Target>0){<div class="rank-track"><div class="rank-fill" style="width:@(Math.Clamp(Model.Revenue/Model.Target*100m,0m,100m).ToString("0.##",CultureInfo.InvariantCulture))%"></div></div><p class="muted">Necessário por dia: @Model.DailyNeeded.ToString("C",pt)</p>}
+      <div class="atlas-business-detail"><div><h3>Serviços por faturamento</h3><partial name="_Ranking" model="Model.Sources" /></div><div><h3>Vendas recentes</h3>
+      @if(Model.Recent.Count==0){<p class="muted">Nenhuma venda registrada.</p>}
+      @foreach(var sale in Model.Recent){<div class="atlas-business-sale"><a asp-controller="Revenue" asp-action="Edit" asp-route-id="@sale.Id"><strong>@sale.RevenueItemName</strong><small>@sale.Date.ToString("dd/MM/yyyy") · @sale.PaymentMethod @if(!string.IsNullOrWhiteSpace(sale.ReferenceName)){<text> · @sale.ReferenceName</text>}</small></a><strong>@sale.Amount.ToString("C",pt)</strong></div>}
+      </div></div>
+    </section>
+  }
   <details class="atlas-v2-pending">
     <summary>
       <span class="atlas-v2-pending-icon" aria-hidden="true">!</span>

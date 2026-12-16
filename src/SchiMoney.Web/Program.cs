@@ -129,11 +129,40 @@ app.Use(async (context, next) => {
             if (string.IsNullOrWhiteSpace(display) || string.Equals(display, user.Email, StringComparison.OrdinalIgnoreCase) || display.Contains("@")) display = "Usuário";
             foreach (var claim in identity.FindAll("atlas_display_name").ToArray()) identity.RemoveClaim(claim);
             identity.AddClaim(new System.Security.Claims.Claim("atlas_display_name", display));
+            foreach (var claim in identity.FindAll("atlas_business_enabled").ToArray()) identity.RemoveClaim(claim);
+            if (user.BusinessEnabled) identity.AddClaim(new System.Security.Claims.Claim("atlas_business_enabled", "true"));
         }
     }
     await next();
 });
 app.UseAuthorization();
+// Retire duplicate write paths after the historical Business import. All current
+// professional transactions use the same ATLAS ledger; original rows stay intact.
+app.Use(async (context, next) => {
+    if (string.Equals(context.GetRouteValue("area")?.ToString(), "Barbershop", StringComparison.OrdinalIgnoreCase)
+        && context.User.Identity?.IsAuthenticated == true) {
+        if (!context.User.HasClaim("atlas_business_enabled","true")) { context.Response.StatusCode=403; return; }
+        if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method)) {
+            context.Response.StatusCode=409;
+            await context.Response.WriteAsync("Use o módulo Business atual para registrar ou alterar movimentações.");
+            return;
+        }
+        var controller=context.GetRouteValue("controller")?.ToString();
+        var action=context.GetRouteValue("action")?.ToString();
+        var target=controller switch {
+            "Sales" => action=="Create"?"/Revenue/Create":"/Revenue",
+            "Expenses" => action=="Create"?"/Expenses/Create":"/Expenses",
+            "Services" => "/Items",
+            "Goals" => "/Goals",
+            "Reports" => "/Reports",
+            _ => "/"
+        };
+        // Old record IDs are not valid identifiers in the new ledger.
+        context.Response.Redirect(target);
+        return;
+    }
+    await next();
+});
 
 string? atlasStartupIssue = null;
 

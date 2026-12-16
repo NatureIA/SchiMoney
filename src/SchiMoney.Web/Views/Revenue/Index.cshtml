@@ -1,9 +1,9 @@
 @model RevenueListVm
-@{ ViewData["Title"]="Receitas"; var competenceLabel=Model.Month==0?$"Ano de {Model.Year}":new DateTime(Model.Year!.Value,Model.Month!.Value,1).ToString("MMMM yyyy",CultureInfo.GetCultureInfo("pt-BR")); var filtersActive=!string.IsNullOrWhiteSpace(Model.Search)||!string.IsNullOrWhiteSpace(Model.PaymentMethod)||!string.IsNullOrWhiteSpace(Model.Status)||!string.IsNullOrWhiteSpace(Model.Group); }
+@{ var business=User.HasClaim("atlas_business_enabled","true"); ViewData["Title"]=business?"Faturamento":"Receitas"; var competenceLabel=Model.Month==0?$"Ano de {Model.Year}":new DateTime(Model.Year!.Value,Model.Month!.Value,1).ToString("MMMM yyyy",CultureInfo.GetCultureInfo("pt-BR")); var filtersActive=!string.IsNullOrWhiteSpace(Model.Search)||!string.IsNullOrWhiteSpace(Model.PaymentMethod)||!string.IsNullOrWhiteSpace(Model.Status)||!string.IsNullOrWhiteSpace(Model.Group); }
 <section class="expense-due-section" aria-label="Central de recebimentos">
   <div class="expense-due-heading">
     <div class="expense-due-title"><h3>Recebimentos</h3><span class="expense-due-period">@competenceLabel</span></div>
-    <div class="expense-due-actions"><a class="expense-due-reset" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month">Ver todas do período</a><a class="btn dark" asp-action="Create">+ Nova receita</a></div>
+    <div class="expense-due-actions"><a class="expense-due-reset" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month">Ver todas do período</a><a class="btn dark" asp-action="Create">+ @(business?"Registrar venda":"Nova receita")</a></div>
   </div>
   <div class="revenue-period-shortcuts"><a class="btn ghost" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="0" aria-current="@(Model.Month==0?"page":null)">Visualizar ano inteiro</a><a class="btn ghost" asp-action="Index" asp-route-year="@Model.Today.Year" asp-route-month="@Model.Today.Month" aria-current="@(Model.Month==Model.Today.Month && Model.Year==Model.Today.Year?"page":null)">Mês atual</a></div>
   <div class="expense-due-grid revenue-due-grid">
@@ -23,7 +23,7 @@
 <details class="expense-filter-disclosure">
   <summary class="expense-filter-trigger"><span class="expense-filter-trigger-name"><span class="expense-filter-trigger-icon" aria-hidden="true">☷</span><span class="expense-filter-closed-label">Exibir filtros</span><span class="expense-filter-open-label">Ocultar filtros</span></span>@if(filtersActive){<span class="expense-filter-active">Filtros ativos</span>}<span class="expense-filter-chevron" aria-hidden="true">⌄</span></summary>
 <form method="get" class="card filter-card"><input name="group" type="hidden" value="@Model.Group" /><div class="filter-grid">
-<div class="field"><label>Pesquisar</label><input name="search" value="@Model.Search" placeholder="Item ou referência" /></div>
+<div class="field"><label>Pesquisar</label><input name="search" value="@Model.Search" placeholder="@(business?"Buscar serviço ou cliente":"Item ou referência")" /></div>
 <div class="field"><label>Situação</label><select name="status"><option value="">Todas</option><option value="received" selected="@(Model.Status=="received")">Recebidas</option><option value="pending" selected="@(Model.Status=="pending")">A receber</option></select></div>
 <div class="field"><label>Forma de recebimento</label><select name="paymentMethod"><option value="">Todas</option>
 @foreach(var method in new[]{"Pix","Dinheiro","Débito","Crédito","Transferência"}){<option value="@method" selected="@(Model.PaymentMethod==method)">@method</option>}
@@ -35,7 +35,7 @@
 <section class="card table-card"><div class="card-title"><div><h3>Receitas registradas — @competenceLabel</h3></div><span class="card-meta">@Model.TotalRows registro(s) · página @Model.Page de @Model.TotalPages</span></div>
 @if(Model.Rows.Count==0){<div class="empty-inline">Nenhuma receita encontrada para os filtros selecionados.</div>}
 else{<div class="table-scroll mobile-transaction-scroll"><table class="mobile-transaction-table"><thead><tr><th>Item / origem</th><th>Data de referência</th><th>Previsão</th><th>Recebido em</th><th>Forma</th><th>Referência</th><th>Tipo</th><th>Situação</th><th class="align-right">Valor</th><th>Ações</th></tr></thead><tbody>
-@foreach(var row in Model.Rows){<tr><td class="strong-cell mobile-entry-title" data-label="Item / origem">@row.RevenueItemName</td><td data-label="Data de referência">@row.Date.ToString("dd/MM/yyyy")</td><td data-label="Previsão">@(row.ExpectedReceiptDate?.ToString("dd/MM/yyyy")??"—")</td><td data-label="Recebido em">@(row.ReceivedDate?.ToString("dd/MM/yyyy")??"—")</td><td data-label="Forma">@row.PaymentMethod</td><td data-label="Referência">@(row.ReferenceName??"—")</td>
+@foreach(var row in Model.Rows){<tr><td class="strong-cell mobile-entry-title" data-label="@(business?"Serviço":"Item / origem")">@row.RevenueItemName</td><td data-label="Data de referência">@row.Date.ToString("dd/MM/yyyy")</td><td data-label="Previsão">@(row.ExpectedReceiptDate?.ToString("dd/MM/yyyy")??"—")</td><td data-label="Recebido em">@(row.ReceivedDate?.ToString("dd/MM/yyyy")??"—")</td><td data-label="Forma">@row.PaymentMethod</td><td data-label="@(business?"Cliente / referência":"Referência")">@(row.ReferenceName??"—")</td>
 <td data-label="Tipo">@if(row.RecurringSeriesId!=null){<span class="pill lavender">Repete mensalmente</span>}else{<span class="pill neutral">Avulsa</span>}</td>
 <td class="mobile-entry-status" data-label="Situação"><span class="pill @(row.Received?"paid":"pending")">@(row.Received?"Recebido":row.ExpectedReceiptDate<Model.Today?"Em atraso":"A receber")</span></td>
 <td class="align-right amount-positive mobile-entry-amount" data-label="Valor">@row.Amount.ToString("C")</td><td class="mobile-entry-actions" data-label="Ações"><div class="row-actions">

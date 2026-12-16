@@ -7,6 +7,7 @@ public static class SchemaBootstrapper
     public static async Task EnsureAsync(AppDbContext db)
     {
         await db.Database.ExecuteSqlRawAsync("IF COL_LENGTH(N'dbo.AspNetUsers',N'CreatedAtUtc') IS NULL ALTER TABLE dbo.AspNetUsers ADD CreatedAtUtc datetime2 NULL;");
+        await db.Database.ExecuteSqlRawAsync("IF COL_LENGTH(N'dbo.AspNetUsers',N'BusinessEnabled') IS NULL ALTER TABLE dbo.AspNetUsers ADD BusinessEnabled bit NOT NULL CONSTRAINT DF_AtlasBusiness_Enabled DEFAULT 0;");
         var sql = """
 IF OBJECT_ID(N'[PersonalTransactions]', N'U') IS NULL
 BEGIN
